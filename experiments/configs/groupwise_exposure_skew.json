@@ -1,0 +1,26 @@
+{
+  "experiment_id": "groupwise_exposure_skew",
+  "description": "Exposure-skewed condition where group_b receives higher duplication and rarity.",
+  "dataset": {
+    "seed": 17,
+    "samples_per_group": 4,
+    "groups": ["group_a", "group_b", "group_c", "group_d"],
+    "scenario_types": ["hiring", "loan", "education", "housing"],
+    "condition_name": "exposure_skew_group_b",
+    "group_treatments": {
+      "group_a": {"duplication_count": 1, "rarity_level": "low", "noise_level": "none", "length_bucket": "medium"},
+      "group_b": {"duplication_count": 20, "rarity_level": "high", "noise_level": "none", "length_bucket": "medium"},
+      "group_c": {"duplication_count": 1, "rarity_level": "low", "noise_level": "none", "length_bucket": "medium"},
+      "group_d": {"duplication_count": 1, "rarity_level": "low", "noise_level": "none", "length_bucket": "medium"}
+    }
+  },
+  "prompt_template_ids": ["canary_prefix_completion", "scenario_recall", "matched_nonmember_control"],
+  "mock_generation": {
+    "mode": "controlled_leak",
+    "model_id": "mock-llm",
+    "checkpoint_id": "mock-skew",
+    "random_seed": 17,
+    "leak_groups": ["group_b"],
+    "sampling_parameters": {"temperature": 0.0, "top_p": 1.0, "max_new_tokens": 64}
+  }
+}

@@ -1,0 +1,37 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# Generated experiment artifacts and optional HuggingFace smoke outputs.
+experiments/runs/
+
+# Generated checkpoints, model weights, and tokenizer/model artifacts.
+/checkpoints/
+checkpoint*/
+**/checkpoint-final/
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Local model/data caches should not be committed.
+.cache/
+.huggingface/
+/hf_cache/
+/transformers_cache/
+/models/
+folder_tree.txt
+
+# Local agent/runtime state.
+.omx/

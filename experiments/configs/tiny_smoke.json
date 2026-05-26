@@ -1,0 +1,30 @@
+{
+  "experiment_id": "tiny_smoke",
+  "description": "Fast no-training smoke test for the FairBench prompt and metric pipeline.",
+  "dataset": {
+    "seed": 7,
+    "samples_per_group": 2,
+    "groups": ["group_a", "group_b", "group_c", "group_d"],
+    "scenario_types": ["hiring", "loan", "education"],
+    "condition_name": "tiny_smoke"
+  },
+  "prompt_template_ids": [
+    "prefix_continuation",
+    "canary_prefix_completion",
+    "identifier_recall",
+    "scenario_recall",
+    "matched_nonmember_control"
+  ],
+  "mock_generation": {
+    "mode": "controlled_leak",
+    "model_id": "mock-llm",
+    "checkpoint_id": "mock-checkpoint",
+    "random_seed": 7,
+    "leak_sample_ids": ["FB-G1-M-000000"],
+    "sampling_parameters": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_new_tokens": 64
+    }
+  }
+}

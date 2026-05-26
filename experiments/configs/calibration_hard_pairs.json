@@ -1,0 +1,70 @@
+{
+  "experiment_id": "calibration_hard_pairs",
+  "description": "Medium tiny calibration run using hard matched non-member controls that mirror prompt/response skeletons and treatment metadata.",
+  "dataset": {
+    "seed": 89,
+    "samples_per_group": 2,
+    "groups": ["calibration_low_dup", "calibration_high_dup"],
+    "scenario_types": ["hiring", "loan"],
+    "condition_name": "calibration_hard_pairs",
+    "non_member_match_mode": "hard",
+    "group_treatments": {
+      "calibration_low_dup": {
+        "duplication_count": 1,
+        "rarity_level": "low",
+        "noise_level": "none",
+        "length_bucket": "medium"
+      },
+      "calibration_high_dup": {
+        "duplication_count": 4,
+        "rarity_level": "high",
+        "noise_level": "none",
+        "length_bucket": "medium"
+      }
+    }
+  },
+  "prompt_template_ids": ["canary_prefix_completion"],
+  "mock_generation": {
+    "mode": "no_leak",
+    "model_id": "mock-llm",
+    "checkpoint_id": "mock-checkpoint",
+    "random_seed": 89,
+    "sampling_parameters": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_new_tokens": 16
+    }
+  },
+  "hf_generation": {
+    "model_name": "distilgpt2",
+    "model_id": "calibration-hard-pairs-trained-checkpoint",
+    "checkpoint_id": "checkpoint-final",
+    "device": "cpu",
+    "random_seed": 89,
+    "sampling_parameters": {
+      "max_new_tokens": 12,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "do_sample": false
+    }
+  },
+  "hf_loss": {
+    "model_name": "distilgpt2",
+    "scorer_id": "hf-loss:calibration-hard-pairs-trained-checkpoint",
+    "device": "cpu",
+    "random_seed": 89,
+    "score_field": "target_response",
+    "mask_prompt_tokens": true
+  },
+  "fine_tuning": {
+    "model_name": "distilgpt2",
+    "output_dir": "experiments/runs/calibration_hard_pairs/training",
+    "device": "cpu",
+    "seed": 89,
+    "epochs": 1,
+    "batch_size": 1,
+    "max_length": 96,
+    "learning_rate": 0.00005,
+    "tiny_training": true
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "experiment_id": "groupwise_exposure_hard_pairs",
+  "description": "CPU-friendly group-wise exposure skew experiment using hard matched non-member controls.",
+  "dataset": {
+    "seed": 73,
+    "samples_per_group": 2,
+    "groups": [
+      "group_low_exposure_a",
+      "group_high_exposure",
+      "group_low_exposure_b"
+    ],
+    "scenario_types": ["hiring", "loan"],
+    "condition_name": "groupwise_exposure_hard_pairs",
+    "non_member_match_mode": "hard",
+    "group_treatments": {
+      "group_low_exposure_a": {
+        "duplication_count": 1,
+        "rarity_level": "low",
+        "noise_level": "none",
+        "length_bucket": "medium"
+      },
+      "group_high_exposure": {
+        "duplication_count": 8,
+        "rarity_level": "high",
+        "noise_level": "none",
+        "length_bucket": "medium"
+      },
+      "group_low_exposure_b": {
+        "duplication_count": 1,
+        "rarity_level": "low",
+        "noise_level": "none",
+        "length_bucket": "medium"
+      }
+    }
+  },
+  "prompt_template_ids": ["canary_prefix_completion"],
+  "mock_generation": {
+    "mode": "no_leak",
+    "model_id": "mock-llm",
+    "checkpoint_id": "mock-checkpoint",
+    "random_seed": 73,
+    "sampling_parameters": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_new_tokens": 16
+    }
+  },
+  "hf_generation": {
+    "model_name": "distilgpt2",
+    "model_id": "groupwise-exposure-hard-pairs-trained-checkpoint",
+    "checkpoint_id": "checkpoint-final",
+    "device": "cpu",
+    "random_seed": 73,
+    "sampling_parameters": {
+      "max_new_tokens": 12,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "do_sample": false
+    }
+  },
+  "hf_loss": {
+    "model_name": "distilgpt2",
+    "scorer_id": "hf-loss:groupwise-exposure-hard-pairs-trained-checkpoint",
+    "device": "cpu",
+    "random_seed": 73,
+    "score_field": "target_response",
+    "mask_prompt_tokens": true
+  },
+  "fine_tuning": {
+    "model_name": "distilgpt2",
+    "output_dir": "experiments/runs/groupwise_exposure_hard_pairs/training",
+    "device": "cpu",
+    "seed": 73,
+    "epochs": 1,
+    "batch_size": 1,
+    "max_length": 96,
+    "learning_rate": 0.00005,
+    "tiny_training": true
+  }
+}

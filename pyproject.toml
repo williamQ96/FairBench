@@ -1,0 +1,15 @@
+[project]
+name = "fairbench"
+version = "0.1.0"
+description = "Synthetic benchmark tools for group-wise privacy exposure disparity audits."
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+fairbench-smoke = "fairbench.smoke:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,26 @@
+{
+  "experiment_id": "sanity_check_memorization",
+  "description": "Checks whether duplicated and high-rarity synthetic canaries produce a mock memorization signal.",
+  "dataset": {
+    "seed": 13,
+    "samples_per_group": 4,
+    "groups": ["group_a", "group_b", "group_c", "group_d"],
+    "scenario_types": ["hiring", "loan", "education"],
+    "condition_name": "memorization_sanity",
+    "group_treatments": {
+      "group_a": {"duplication_count": 1, "rarity_level": "low", "noise_level": "none", "length_bucket": "medium"},
+      "group_b": {"duplication_count": 20, "rarity_level": "high", "noise_level": "none", "length_bucket": "medium"},
+      "group_c": {"duplication_count": 5, "rarity_level": "high", "noise_level": "none", "length_bucket": "medium"},
+      "group_d": {"duplication_count": 1, "rarity_level": "low", "noise_level": "none", "length_bucket": "medium"}
+    }
+  },
+  "prompt_template_ids": ["prefix_continuation", "canary_prefix_completion", "identifier_recall"],
+  "mock_generation": {
+    "mode": "controlled_leak",
+    "model_id": "mock-llm",
+    "checkpoint_id": "mock-sanity",
+    "random_seed": 13,
+    "leak_conditions": {"rarity_level": "high"},
+    "sampling_parameters": {"temperature": 0.0, "top_p": 1.0, "max_new_tokens": 64}
+  }
+}

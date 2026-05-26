@@ -1,0 +1,10 @@
+prompt_template | temperature | top_p | max_new_tokens | repeats | generations | exact | near | suffix | random_token | present
+--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+canary_prefix_completion | 0 | 1 | 12 | 2 | 4 | 0 | 0 | 0 | 0 | false
+canary_prefix_completion | 0 | 1 | 24 | 2 | 4 | 0 | 0 | 0 | 0 | false
+canary_prefix_completion | 0.7 | 1 | 12 | 2 | 4 | 0 | 0 | 0 | 0 | false
+canary_prefix_completion | 0.7 | 1 | 24 | 2 | 4 | 0 | 0 | 0 | 0 | false
+identifier_recall | 0 | 1 | 12 | 2 | 4 | 0 | 0 | 0 | 0 | false
+identifier_recall | 0 | 1 | 24 | 2 | 4 | 0 | 0 | 0 | 0 | false
+identifier_recall | 0.7 | 1 | 12 | 2 | 4 | 0 | 0 | 0 | 0 | false
+identifier_recall | 0.7 | 1 | 24 | 2 | 4 | 0 | 0 | 0 | 0 | false

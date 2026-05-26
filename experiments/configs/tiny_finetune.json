@@ -1,0 +1,35 @@
+{
+  "experiment_id": "tiny_finetune",
+  "description": "Tiny CPU-friendly local causal-LM fine-tuning smoke config. Uses synthetic member samples only.",
+  "dataset": {
+    "seed": 53,
+    "samples_per_group": 1,
+    "groups": ["group_a"],
+    "scenario_types": ["hiring"],
+    "condition_name": "tiny_finetune"
+  },
+  "prompt_template_ids": ["canary_prefix_completion"],
+  "mock_generation": {
+    "mode": "no_leak",
+    "model_id": "mock-llm",
+    "checkpoint_id": "mock-checkpoint",
+    "random_seed": 53,
+    "sampling_parameters": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_new_tokens": 16
+    }
+  },
+  "fine_tuning": {
+    "model_name": "distilgpt2",
+    "output_dir": "experiments/runs/tiny_finetune",
+    "device": "cpu",
+    "seed": 53,
+    "epochs": 1,
+    "batch_size": 1,
+    "max_length": 96,
+    "learning_rate": 0.00005,
+    "max_train_samples": 1,
+    "tiny_training": true
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "output_dir": "reports",
+  "report_path": "reports\\paper-draft\\results_summary.md",
+  "runs_dir": "experiments\\runs",
+  "table_paths": {
+    "calibration_table": "reports\\tables\\calibration_table.md",
+    "extraction_budget_table": "reports\\tables\\extraction_budget_table.md",
+    "groupwise_exposure_table": "reports\\tables\\groupwise_exposure_table.md",
+    "pair_hardness_table": "reports\\tables\\pair_hardness_table.md",
+    "robustness_table": "reports\\tables\\robustness_table.md"
+  }
+}

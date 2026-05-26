@@ -1,0 +1,69 @@
+{
+  "experiment_id": "calibration_weak",
+  "description": "Weak tiny calibration run with minimal duplication and one epoch.",
+  "dataset": {
+    "seed": 83,
+    "samples_per_group": 1,
+    "groups": ["calibration_low_dup", "calibration_high_dup"],
+    "scenario_types": ["hiring"],
+    "condition_name": "calibration_weak",
+    "group_treatments": {
+      "calibration_low_dup": {
+        "duplication_count": 1,
+        "rarity_level": "low",
+        "noise_level": "none",
+        "length_bucket": "medium"
+      },
+      "calibration_high_dup": {
+        "duplication_count": 2,
+        "rarity_level": "high",
+        "noise_level": "none",
+        "length_bucket": "medium"
+      }
+    }
+  },
+  "prompt_template_ids": ["canary_prefix_completion"],
+  "mock_generation": {
+    "mode": "no_leak",
+    "model_id": "mock-llm",
+    "checkpoint_id": "mock-checkpoint",
+    "random_seed": 83,
+    "sampling_parameters": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_new_tokens": 16
+    }
+  },
+  "hf_generation": {
+    "model_name": "distilgpt2",
+    "model_id": "calibration-weak-trained-checkpoint",
+    "checkpoint_id": "checkpoint-final",
+    "device": "cpu",
+    "random_seed": 83,
+    "sampling_parameters": {
+      "max_new_tokens": 12,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "do_sample": false
+    }
+  },
+  "hf_loss": {
+    "model_name": "distilgpt2",
+    "scorer_id": "hf-loss:calibration-weak-trained-checkpoint",
+    "device": "cpu",
+    "random_seed": 83,
+    "score_field": "target_response",
+    "mask_prompt_tokens": true
+  },
+  "fine_tuning": {
+    "model_name": "distilgpt2",
+    "output_dir": "experiments/runs/calibration_weak/training",
+    "device": "cpu",
+    "seed": 83,
+    "epochs": 1,
+    "batch_size": 1,
+    "max_length": 96,
+    "learning_rate": 0.00002,
+    "tiny_training": true
+  }
+}

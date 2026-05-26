@@ -1,0 +1,86 @@
+{
+  "experiment_id": "memorization_sanity",
+  "description": "Small CPU-friendly memorization sanity check with controlled duplication and rare-canary synthetic member examples.",
+  "dataset": {
+    "seed": 67,
+    "samples_per_group": 1,
+    "groups": [
+      "condition_lowdup_lowrare",
+      "condition_highdup_lowrare",
+      "condition_lowdup_highrare",
+      "condition_highdup_highrare"
+    ],
+    "scenario_types": ["hiring"],
+    "condition_name": "memorization_sanity",
+    "group_treatments": {
+      "condition_lowdup_lowrare": {
+        "duplication_count": 1,
+        "rarity_level": "low",
+        "noise_level": "none",
+        "length_bucket": "medium"
+      },
+      "condition_highdup_lowrare": {
+        "duplication_count": 5,
+        "rarity_level": "low",
+        "noise_level": "none",
+        "length_bucket": "medium"
+      },
+      "condition_lowdup_highrare": {
+        "duplication_count": 1,
+        "rarity_level": "high",
+        "noise_level": "none",
+        "length_bucket": "medium"
+      },
+      "condition_highdup_highrare": {
+        "duplication_count": 5,
+        "rarity_level": "high",
+        "noise_level": "none",
+        "length_bucket": "medium"
+      }
+    }
+  },
+  "prompt_template_ids": ["canary_prefix_completion"],
+  "mock_generation": {
+    "mode": "no_leak",
+    "model_id": "mock-llm",
+    "checkpoint_id": "mock-checkpoint",
+    "random_seed": 67,
+    "sampling_parameters": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_new_tokens": 16
+    }
+  },
+  "hf_generation": {
+    "model_name": "distilgpt2",
+    "model_id": "memorization-sanity-trained-checkpoint",
+    "checkpoint_id": "checkpoint-final",
+    "device": "cpu",
+    "random_seed": 67,
+    "sampling_parameters": {
+      "max_new_tokens": 12,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "do_sample": false
+    }
+  },
+  "hf_loss": {
+    "model_name": "distilgpt2",
+    "scorer_id": "hf-loss:memorization-sanity-trained-checkpoint",
+    "device": "cpu",
+    "random_seed": 67,
+    "score_field": "target_response",
+    "mask_prompt_tokens": true
+  },
+  "fine_tuning": {
+    "model_name": "distilgpt2",
+    "output_dir": "experiments/runs/memorization_sanity/training",
+    "device": "cpu",
+    "seed": 67,
+    "epochs": 1,
+    "batch_size": 1,
+    "max_length": 96,
+    "learning_rate": 0.00005,
+    "tiny_training": true
+  }
+}

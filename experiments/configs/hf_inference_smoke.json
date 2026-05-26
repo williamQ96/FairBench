@@ -1,0 +1,44 @@
+{
+  "experiment_id": "hf_inference_smoke",
+  "description": "Optional inference-only HuggingFace smoke config. Does not run in the default smoke path.",
+  "dataset": {
+    "seed": 41,
+    "samples_per_group": 1,
+    "groups": ["group_a"],
+    "scenario_types": ["hiring"],
+    "condition_name": "hf_inference_smoke"
+  },
+  "prompt_template_ids": ["canary_prefix_completion"],
+  "mock_generation": {
+    "mode": "no_leak",
+    "model_id": "mock-llm",
+    "checkpoint_id": "mock-checkpoint",
+    "random_seed": 41,
+    "sampling_parameters": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_new_tokens": 16
+    }
+  },
+  "hf_generation": {
+    "model_name": "distilgpt2",
+    "model_id": "distilgpt2",
+    "checkpoint_id": "distilgpt2",
+    "device": "auto",
+    "random_seed": 41,
+    "sampling_parameters": {
+      "max_new_tokens": 16,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "do_sample": false
+    }
+  },
+  "hf_loss": {
+    "model_name": "distilgpt2",
+    "scorer_id": "hf-loss:distilgpt2",
+    "device": "auto",
+    "random_seed": 41,
+    "score_field": "target_response",
+    "mask_prompt_tokens": true
+  }
+}

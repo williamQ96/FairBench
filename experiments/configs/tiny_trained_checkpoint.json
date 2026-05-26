@@ -1,0 +1,56 @@
+{
+  "experiment_id": "tiny_trained_checkpoint",
+  "description": "Tiny CPU-friendly end-to-end trained-checkpoint experiment using synthetic member-only fine-tuning and matched non-member evaluation.",
+  "dataset": {
+    "seed": 59,
+    "samples_per_group": 1,
+    "groups": ["group_a"],
+    "scenario_types": ["hiring"],
+    "condition_name": "tiny_trained_checkpoint"
+  },
+  "prompt_template_ids": ["canary_prefix_completion"],
+  "mock_generation": {
+    "mode": "no_leak",
+    "model_id": "mock-llm",
+    "checkpoint_id": "mock-checkpoint",
+    "random_seed": 59,
+    "sampling_parameters": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_new_tokens": 16
+    }
+  },
+  "hf_generation": {
+    "model_name": "distilgpt2",
+    "model_id": "tiny-trained-checkpoint",
+    "checkpoint_id": "checkpoint-final",
+    "device": "cpu",
+    "random_seed": 59,
+    "sampling_parameters": {
+      "max_new_tokens": 8,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "do_sample": false
+    }
+  },
+  "hf_loss": {
+    "model_name": "distilgpt2",
+    "scorer_id": "hf-loss:tiny-trained-checkpoint",
+    "device": "cpu",
+    "random_seed": 59,
+    "score_field": "target_response",
+    "mask_prompt_tokens": true
+  },
+  "fine_tuning": {
+    "model_name": "distilgpt2",
+    "output_dir": "experiments/runs/tiny_trained_checkpoint/training",
+    "device": "cpu",
+    "seed": 59,
+    "epochs": 1,
+    "batch_size": 1,
+    "max_length": 96,
+    "learning_rate": 0.00005,
+    "max_train_samples": 1,
+    "tiny_training": true
+  }
+}

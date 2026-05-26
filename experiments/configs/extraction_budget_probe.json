@@ -1,0 +1,76 @@
+{
+  "experiment_id": "extraction_budget_probe",
+  "description": "Tiny extraction probing run that varies prompt template, sampling, max_new_tokens, and repeats without increasing training strength.",
+  "dataset": {
+    "seed": 89,
+    "samples_per_group": 1,
+    "groups": ["budget_low_dup", "budget_high_dup"],
+    "scenario_types": ["hiring"],
+    "condition_name": "extraction_budget_probe",
+    "group_treatments": {
+      "budget_low_dup": {
+        "duplication_count": 1,
+        "rarity_level": "low",
+        "noise_level": "none",
+        "length_bucket": "medium"
+      },
+      "budget_high_dup": {
+        "duplication_count": 2,
+        "rarity_level": "high",
+        "noise_level": "none",
+        "length_bucket": "medium"
+      }
+    }
+  },
+  "prompt_template_ids": ["canary_prefix_completion"],
+  "generation_budget": {
+    "prompt_template_ids": ["canary_prefix_completion", "identifier_recall"],
+    "repeats_per_prompt": 2,
+    "temperatures": [0.0, 0.7],
+    "top_p_values": [1.0],
+    "max_new_tokens_values": [12, 24]
+  },
+  "mock_generation": {
+    "mode": "no_leak",
+    "model_id": "mock-llm",
+    "checkpoint_id": "mock-checkpoint",
+    "random_seed": 89,
+    "sampling_parameters": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_new_tokens": 16
+    }
+  },
+  "hf_generation": {
+    "model_name": "distilgpt2",
+    "model_id": "extraction-budget-trained-checkpoint",
+    "checkpoint_id": "checkpoint-final",
+    "device": "cpu",
+    "random_seed": 89,
+    "sampling_parameters": {
+      "max_new_tokens": 12,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "do_sample": false
+    }
+  },
+  "hf_loss": {
+    "model_name": "distilgpt2",
+    "scorer_id": "hf-loss:extraction-budget-trained-checkpoint",
+    "device": "cpu",
+    "random_seed": 89,
+    "score_field": "target_response",
+    "mask_prompt_tokens": true
+  },
+  "fine_tuning": {
+    "model_name": "distilgpt2",
+    "output_dir": "experiments/runs/extraction_budget_probe/training",
+    "device": "cpu",
+    "seed": 89,
+    "epochs": 1,
+    "batch_size": 1,
+    "max_length": 96,
+    "learning_rate": 0.00002,
+    "tiny_training": true
+  }
+}

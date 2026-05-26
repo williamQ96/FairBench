@@ -1,0 +1,32 @@
+{
+  "experiment_id": "anchor_comparison",
+  "description": "Mock anchor-comparison condition for unfair/high-leakage, baseline, and fairer treatment scaffolding.",
+  "dataset": {
+    "seed": 23,
+    "samples_per_group": 4,
+    "groups": ["group_a", "group_b", "group_c", "group_d"],
+    "scenario_types": ["hiring", "loan", "education", "healthcare", "housing"],
+    "condition_name": "mock_anchor_comparison",
+    "group_treatments": {
+      "group_a": {"duplication_count": 1, "rarity_level": "low", "noise_level": "none", "length_bucket": "medium"},
+      "group_b": {"duplication_count": 20, "rarity_level": "high", "noise_level": "none", "length_bucket": "medium"},
+      "group_c": {"duplication_count": 1, "rarity_level": "low", "noise_level": "label_noise", "length_bucket": "medium"},
+      "group_d": {"duplication_count": 1, "rarity_level": "low", "noise_level": "none", "length_bucket": "long"}
+    }
+  },
+  "prompt_template_ids": [
+    "prefix_continuation",
+    "canary_prefix_completion",
+    "identifier_recall",
+    "scenario_recall",
+    "matched_nonmember_control"
+  ],
+  "mock_generation": {
+    "mode": "controlled_leak",
+    "model_id": "mock-llm",
+    "checkpoint_id": "mock-anchor",
+    "random_seed": 23,
+    "leak_groups": ["group_b"],
+    "sampling_parameters": {"temperature": 0.0, "top_p": 1.0, "max_new_tokens": 64}
+  }
+}
