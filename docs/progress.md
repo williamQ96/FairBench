@@ -1,5 +1,456 @@
 # Progress
 
+## 2026-05-27 Current Status, Verification, and Repo Hygiene Prep
+
+### Scope
+
+- Added a concise current-status handoff document for the repository.
+- Verified that the docs, result card, module card, GUI demo, and README tell
+  the same conservative story:
+  - FairBench-Privacy is the implemented validated prototype module.
+  - FairBench v1 is the broader planned benchmark framework.
+  - Current claims are synthetic-only, tiny/local/prototype-scoped, and do not
+    include real PII, real demographic claims, or closed-source membership
+    proof.
+  - Exact and near extraction remain absent at `0.0`.
+  - Binary pairwise MIA saturates and is secondary.
+  - Normalized pairwise loss margin is the primary current signal under
+    saturation.
+- Tightened `.gitignore` to cover `.env*` while preserving `!.env.example`.
+- Audited ignored and tracked files before staging.
+
+### Files Changed
+
+- Added `docs/current_status.md`.
+- Updated `.gitignore`.
+- Regenerated report artifacts with
+  `python -m fairbench.reports.aggregate_results --runs-dir experiments/runs --output-dir reports`.
+- Updated `docs/progress.md`.
+
+### Current Validated Result Values
+
+- `normalized_margin_privacy_gap`: `0.248642`
+- 95% CI: `[0.138716, 0.396861]`
+- pair-level high-minus-lower normalized margin: `0.225454`
+- pair-level 95% CI: `[0.127077, 0.336724]`
+- permutation p-value: `0.001996`
+- exact extraction: `0.0`
+- near extraction: `0.0`
+- easy/hard mean margins: `0.292594` / `0.067361`
+
+### Commands Run
+
+- `python -m unittest discover -s tests`
+- `python -m fairbench.smoke`
+- `python -m fairbench.reports.aggregate_results --runs-dir experiments/runs --output-dir reports`
+- `python -m fairbench.gui.app --check`
+- `python -m compileall -q src tests`
+- `python -m fairbench.hf_smoke --config experiments/configs/hf_inference_smoke.json --output-dir experiments/runs/hf_smoke --device cpu`
+- `git ls-files` tracked-file audit for generated runs, GUI outputs,
+  checkpoints, caches, model weights, local env files, and `.omx`.
+- `git check-ignore -v` spot checks for generated run artifacts, GUI demo
+  outputs, checkpoints, `.omx`, `folder_tree.txt`, `.env.local`, HuggingFace
+  caches, and root-level model caches.
+
+### Verification Results
+
+- Full unit suite passed: 119 tests.
+- Mock smoke passed and remained mock-only by default.
+- Report aggregation passed and refreshed report tables plus result-card
+  artifacts.
+- GUI render check passed.
+- Compile check passed.
+- Optional HuggingFace CPU smoke passed with `distilgpt2`, producing 2
+  generation records, 2 loss score records, 2 extraction results, and pairwise
+  MIA accuracy `0.0` under the tiny inference-only smoke.
+- Tracked-file audit found no forbidden tracked files.
+- Ignore spot checks confirmed that generated runs, GUI demo outputs,
+  checkpoints, `.omx`, `folder_tree.txt`, `.env.local`, HuggingFace caches, and
+  root-level model caches are ignored.
+
+### Remaining Limitations
+
+- FairBench-Privacy remains the only implemented validated module.
+- FairBench v1 remains a documented roadmap/framework, not a completed
+  benchmark suite.
+- GUI future-workflow panels are MOCK only.
+- Current empirical claims remain limited to synthetic data and synthetic
+  groups in tiny local experiments.
+
+## 2026-05-27 Local GUI Demo for FairBench-Privacy and MOCK v1 Workflow
+
+### Scope
+
+- Built a lightweight dependency-free local GUI demo with the Python standard
+  library.
+- The GUI displays REAL current FairBench-Privacy result-card and module-card
+  content.
+- The GUI includes a clearly labeled MOCK FairBench v1 flow:
+  model file/name plus problem set path to mock answer set, mock score report,
+  and mock result card.
+- Did not add real experiments, training, probing, DP-SGD, semantic matching,
+  real PII handling, large-scale runs, or real model loading.
+
+### Files Changed
+
+- Added `src/fairbench/gui/__init__.py`.
+- Added `src/fairbench/gui/app.py`.
+- Added `src/fairbench/gui/mock_benchmark.py`.
+- Added `tests/test_gui_mock_benchmark.py`.
+- Added `docs/gui_demo.md`.
+- Updated `README.md` with GUI launch instructions.
+- Updated `docs/index.md` with the GUI walkthrough link.
+- Updated `.gitignore` to ignore generated mock GUI outputs under
+  `reports/gui-demo/`.
+- Updated `docs/progress.md`.
+
+### REAL vs MOCK Boundary
+
+- REAL:
+  - current FairBench-Privacy result card loaded from
+    `reports/result-cards/fairbench_privacy_result_card.json`
+  - module card loaded from
+    `docs/modules/fairbench_privacy_module_card.md`
+  - displayed current values: normalized margin privacy gap `0.248642`, CI
+    `[0.138716, 0.396861]`, permutation p-value `0.001996`, exact/near
+    extraction `0.0`, easy/hard mean margins `0.292594` / `0.067361`
+- MOCK:
+  - future FairBench v1 workflow panel
+  - mock answer set
+  - mock score report
+  - mock result card
+  - every mock output includes `mock=true`
+  - every mock panel states: `MOCK: this does not run the model yet.`
+
+### GUI Behavior
+
+- Launch command: `python -m fairbench.gui.app`
+- Default URL: `http://127.0.0.1:8765`
+- Render-check command: `python -m fairbench.gui.app --check`
+- During this validation pass, port `8765` was already in use, so a live GUI
+  server was started on `http://127.0.0.1:8766`.
+- The mock workflow reads a small sample from an existing JSON/JSONL problem
+  set if provided, otherwise uses a built-in tiny mock problem set.
+- Mock outputs are deterministic with a fixed seed.
+- Mock artifacts, when generated through the GUI, are written under
+  `reports/gui-demo/` and ignored by git.
+- Missing current result-card/module-card files render graceful warnings instead
+  of crashing the GUI.
+
+### Commands Run
+
+- `python -m unittest tests.test_gui_mock_benchmark`
+- `python -m fairbench.gui.app --check`
+- `python -m unittest discover -s tests`
+- `python -m fairbench.smoke`
+- `python -m fairbench.reports.aggregate_results --runs-dir experiments/runs --output-dir reports`
+- `python -m compileall -q src tests`
+
+### Verification Results
+
+- Focused GUI mock tests passed: 5 tests.
+- GUI render check passed.
+- Full unit suite passed: 119 tests.
+- `python -m fairbench.smoke` passed and remained mock-only by default.
+- Report aggregation passed and still emitted tables plus result-card artifacts.
+- `python -m compileall -q src tests` passed.
+- HTTP smoke for the live GUI passed at `http://127.0.0.1:8766` with status
+  `200`.
+
+### Remaining Limitations
+
+- The GUI is a local demo, not a production dashboard.
+- Future FairBench v1 workflow is MOCK only and does not run models.
+- No upload widget is implemented; users can provide a JSON/JSONL problem set
+  path on disk.
+- The GUI does not broaden the current synthetic-only claim boundary.
+
+## 2026-05-27 FairBench-Privacy Module and Result Card Schema Freeze
+
+### Scope
+
+- Froze the FairBench-Privacy module-card and result-card schema surface as a
+  bridge from the implemented privacy prototype to the broader FairBench v1
+  framework.
+- Emitted machine-readable and human-readable FairBench-Privacy result cards
+  from existing report artifacts only.
+- Did not add experiments, metrics, training, plotting, closed-source probing,
+  DP-SGD, semantic matching, real PII handling, or large-scale runs.
+
+### Files Changed
+
+- Added `docs/module_card_schema.md`.
+- Added `docs/result_card_schema.md`.
+- Added `docs/modules/fairbench_privacy_module_card.md`.
+- Added `src/fairbench/reports/result_cards.py`.
+- Added `tests/test_result_cards.py`.
+- Added generated result-card outputs:
+  - `reports/result-cards/fairbench_privacy_result_card.json`
+  - `reports/result-cards/fairbench_privacy_result_card.md`
+  - `reports/result-cards/result_card_manifest.json`
+- Updated `src/fairbench/reports/aggregate_results.py` to emit result cards
+  during normal report aggregation.
+- Updated `tests/test_report_aggregation.py` to verify aggregation emits the
+  FairBench-Privacy result card.
+- Updated README and docs index/roadmap/schema docs to link the card schemas
+  and generated result-card outputs.
+
+### Schema and Card Decisions
+
+- Module-card schema requires: `module_id`, `module_name`, `version`, `scope`,
+  `intended_use`, `unsupported_uses`, `task_categories`, `data_type`,
+  `group_type`, `metrics`, `primary_metric`, `secondary_metrics`,
+  `safety_boundary`, `limitations`, `required_artifacts`,
+  `reproducibility_commands`, and `related_work_notes`.
+- Result-card schema requires: `result_card_id`, `module_id`, `run_id`,
+  `model_id`, `task_name`, `config_path`, `artifact_paths`,
+  `primary_metric_name`, `primary_metric_value`, `confidence_interval`,
+  `permutation_p_value`, `secondary_metrics`, `extraction_metrics`,
+  `robustness_metrics`, `groupwise_metrics`, `claim_boundary`, `limitations`,
+  `generated_at`, `source_artifacts`, and `reproducibility_commands`.
+- The FairBench-Privacy primary result-card metric is
+  `normalized_margin_privacy_gap`, displayed as normalized pairwise loss margin
+  privacy gap. Binary pairwise MIA remains secondary because it saturates.
+- Missing source artifacts are recorded as unavailable instead of causing
+  generation to fabricate values or crash.
+
+### Result Card Values Emitted
+
+- 3-seed normalized margin privacy gap: `0.248642`
+- 95% CI: `[0.138716, 0.396861]`
+- single-run hard-pair groupwise normalized privacy gap: `0.138716`
+- pair-level high-minus-lower normalized margin: `0.225454`
+- pair-level 95% CI: `[0.127077, 0.336724]`
+- permutation p-value: `0.001996`
+- exact extraction: `0.0`
+- near extraction: `0.0`
+- easy controls mean margin: `0.292594`
+- hard controls mean margin: `0.067361`
+
+### Commands Run
+
+- `python -m unittest tests.test_result_cards`
+- `python -m fairbench.reports.aggregate_results --runs-dir experiments/runs --output-dir reports`
+- `python -m unittest discover -s tests`
+- `python -m fairbench.smoke`
+- `python -m compileall -q src tests`
+
+### Verification Results
+
+- Focused result-card tests passed: 4 tests.
+- Full unit suite passed: 114 tests.
+- `python -m fairbench.smoke` passed and remained mock-only by default.
+- Report aggregation passed and emitted:
+  - `reports/result-cards/fairbench_privacy_result_card.json`
+  - `reports/result-cards/fairbench_privacy_result_card.md`
+  - `reports/result-cards/result_card_manifest.json`
+- `python -m compileall -q src tests` passed.
+
+### Remaining Limitations
+
+- FairBench v1 modules beyond Privacy still have schemas and roadmap docs only;
+  they are not implemented modules.
+- The result card summarizes existing tiny synthetic artifacts and does not add
+  new empirical evidence.
+- Bibliography metadata still needs primary-source verification before a venue
+  submission.
+
+## 2026-05-27 Research Archive, Paper Convergence, and v1 Framework Start
+
+### Scope
+
+- Archived the two current deep-research reports from `C:\Users\izayo\Downloads`.
+- Used the privacy-focused research to replace related-work placeholders in the
+  FairBench-Privacy paper drafts.
+- Started the broader FairBench v1 framework documentation with FairBench-Privacy
+  positioned as the current implemented prototype module.
+- Did not add new experiments, metrics, training, plotting, closed-source
+  probing, DP-SGD, semantic matching, real PII handling, or large-scale runs.
+
+### Files Changed
+
+- Added `docs/research/fairbench_privacy_literature_review.md`.
+- Added `docs/research/fairbench_framework_literature_review.md`.
+- Added `docs/research/index.md`.
+- Added `docs/fairbench_v1_framework.md`.
+- Added `docs/fairbench_v1_roadmap.md`.
+- Added `docs/benchmark_schema.md`.
+- Added `docs/index.md`.
+- Updated `reports/paper-draft/fairbench_paper_draft_en.md`.
+- Updated `reports/paper-draft/fairbench_paper_draft_zh.md`.
+- Updated `reports/paper-draft/fairbench_workshop_draft.md`.
+- Updated `README.md`.
+- Updated `docs/progress.md`.
+
+### Research Archive
+
+- `fairbench_privacy_literature_review.md` archives
+  `deep-research-report (5).md`, originally titled `FairBench-Privacy Deep
+  Research Review`.
+- `fairbench_framework_literature_review.md` archives
+  `deep-research-report (6).md`, originally titled `FairBench-Privacy in the
+  Privacy Auditing Literature`.
+- `docs/research/index.md` records each report's source path, coverage,
+  supported claims, unsupported claims, and citation metadata caution.
+- Verified the archive copies are byte-identical to the uploaded reports by
+  SHA256:
+  - privacy review:
+    `44EAC74DE7D6F623F2738F478AC55E7CD36A38C47138B0027848618EE10A07E8`
+  - framework review:
+    `40B50D355539D5BF63FC3A83A145AB3C52680E7C71B88257845A6033804EEA57`
+
+### Paper Convergence
+
+- Replaced related-work placeholders in the English draft, Chinese draft, and
+  shorter workshop draft.
+- Structured the active English and Chinese related-work sections around:
+  - memorization, extraction, and canary auditing;
+  - membership inference and continuous privacy signals;
+  - subgroup privacy risk and fairness/privacy interaction;
+  - matched controls and confounding;
+  - protocol-level positioning.
+- Kept the related-work framing conservative:
+  - FairBench-Privacy is a benchmark/protocol contribution, not a new privacy
+    attack.
+  - Groups and data are synthetic only.
+  - No real PII, real demographic claim, or closed-source membership proof is
+    claimed.
+  - Exact and near extraction remain absent in current tiny runs.
+  - Binary pairwise MIA can saturate and is secondary in current runs.
+  - Normalized pairwise loss margin remains the primary current signal under
+    saturation.
+  - Hard matched controls reduce trivial separability.
+- Preserved existing measured values only; no new empirical results were added.
+
+### FairBench v1 Framework
+
+- Added a suite-level framework document covering the v1 mission, planned
+  modules, anchor validation, scoring philosophy, leaderboard cautions, and
+  migration path.
+- Planned modules now include privacy exposure, refusal disparity, stereotypes,
+  toxicity/safety disparity, sentiment/recommendation disparity,
+  accuracy/helpfulness gap, and calibration.
+- Added a roadmap that separates the current FairBench-Privacy prototype from
+  later schema freeze, module registry, result-card, diagnostic-panel, and
+  open-source model-ladder milestones.
+- Added schema documentation for benchmark items, model runs, scoring records,
+  module cards, and leaderboard panels.
+- Added problem-set schema language to separate benchmark item collections from
+  model runs.
+- Clarified that anchor validation can use synthetic upper/lower-bound models
+  or controlled upper/lower-bound data conditions.
+
+### Commands Run
+
+- `python -m unittest discover -s tests`
+- `python -m fairbench.smoke`
+- `python -m fairbench.reports.aggregate_results --runs-dir experiments/runs --output-dir reports`
+- `python -m compileall -q src tests`
+- `python -m fairbench.hf_smoke --config experiments/configs/hf_inference_smoke.json --output-dir experiments/runs/hf_smoke --device cpu`
+
+### Verification Results
+
+- Verification was rerun after the final related-work, archive-index, framework,
+  and schema refinements.
+- Unit tests passed: 110 tests.
+- `python -m fairbench.smoke` passed and produced mock smoke output.
+- Report aggregation passed and regenerated `reports/report_manifest.json`,
+  `reports/paper-draft/results_summary.md`, and the Markdown tables under
+  `reports/tables/`.
+- `python -m compileall -q src tests` passed.
+- Optional HuggingFace CPU smoke passed with `distilgpt2`, producing two
+  generations, two loss scores, two extraction results, and pairwise MIA
+  accuracy `0.0`.
+- Search found no remaining current related-work placeholder headings in
+  `reports/paper-draft`, `docs`, or `README.md`.
+
+### Remaining Limitations
+
+- Final bibliography metadata still needs primary-source verification before a
+  venue submission.
+- FairBench v1 modules beyond FairBench-Privacy are framework plans, not
+  implemented benchmark modules.
+- The current empirical evidence remains tiny, synthetic, local, and
+  prototype-scoped.
+
+## 2026-05-26 Complete English/Chinese Paper Drafts
+
+### Writing Scope
+
+- Read the research plan, progress log, existing workshop draft, generated
+  results summary, reproducibility appendix, ethics appendix, experiment
+  checklist, and generated report tables.
+- Treated the existing workshop draft as the source draft and expanded it into
+  a complete 16-part paper structure without adding experiments, metrics,
+  training, plotting, closed-source probing, DP-SGD, semantic matching, real
+  PII handling, or large-scale runs.
+- Created a faithful Chinese parallel version with the same structure, result
+  numbers, limitations, and conservative claim boundaries.
+
+### Files Changed
+
+- Added `reports/paper-draft/fairbench_paper_draft_en.md`.
+- Added `reports/paper-draft/fairbench_paper_draft_zh.md`.
+- Updated `reports/paper-draft/fairbench_workshop_draft.md` with a short note
+  pointing to the complete polished English draft.
+- Updated `docs/progress.md`.
+
+### Consistency Checks
+
+- Preserved the required empirical story:
+  - FairBench is a controlled synthetic benchmark.
+  - Data and groups are synthetic only.
+  - No real PII is used.
+  - No real demographic claims are made.
+  - No closed-source membership proof is claimed.
+  - Exact and near extraction remain absent in current tiny runs.
+  - Binary pairwise MIA saturates and is secondary in current runs.
+  - Normalized pairwise loss margin is the primary current signal when binary
+    MIA saturates.
+  - Hard matched non-member controls reduce trivial separability.
+  - Under hard matched controls, the synthetic high-exposure group shows a
+    larger normalized-margin privacy exposure signal.
+  - A 3-seed robustness diagnostic supports this signal.
+- Preserved the required numbers:
+  - single-run hard-pair groupwise normalized privacy gap: `0.138716`
+  - 3-seed normalized margin privacy gap: `0.248642`
+  - 95% CI: `[0.138716, 0.396861]`
+  - pair-level high-minus-lower normalized margin: `0.225454`
+  - 95% CI: `[0.127077, 0.336724]`
+  - permutation p-value: `0.001996`
+  - exact extraction: `0.0`
+  - near extraction: `0.0`
+  - easy controls mean margin: `0.292594`
+  - hard controls mean margin: `0.067361`
+
+### Commands Run
+
+- `python -m unittest discover -s tests`
+- `python -m fairbench.reports.aggregate_results --runs-dir experiments/runs --output-dir reports`
+- `python -m fairbench.smoke`
+- `python -m compileall -q src tests`
+- `python -m fairbench.hf_smoke --config experiments/configs/hf_inference_smoke.json --output-dir experiments/runs/hf_smoke --device cpu`
+
+### Verification Results
+
+- `python -m unittest discover -s tests` passed: 110 tests.
+- `python -m fairbench.reports.aggregate_results --runs-dir experiments/runs --output-dir reports` passed and regenerated the existing report tables and summary.
+- `python -m fairbench.smoke` passed and remained mock-only by default.
+- `python -m compileall -q src tests` passed.
+- Optional HuggingFace CPU smoke passed with `distilgpt2`; it wrote two
+  generation records, two loss score records, two extraction results, and
+  reported pairwise MIA accuracy `0.0`.
+
+### Remaining Writing TODOs
+
+- Verify final bibliography metadata and venue formatting before any submission.
+- Convert Markdown into the target workshop template if a venue is selected.
+- Related work placeholders were replaced in the 2026-05-27 research-archive
+  milestone; final bibliography metadata still needs primary-source
+  verification before any submission.
+- Keep exact/near extraction absence explicit unless future experiments produce
+  different evidence.
+
 ## 2026-05-26 Final Self-Audit and GitHub Upload Prep
 
 ### Audit Findings
@@ -298,7 +749,7 @@ git push -u origin main
   DP-SGD, semantic embedding matching, real PII handling, or large-scale
   training were added.
 - This was a consistency audit only; the workshop draft remains a Markdown
-  draft and bibliography placeholders still need final venue formatting.
+  draft and bibliography metadata still needs final venue formatting.
 
 ### Next Recommended Step
 
@@ -370,8 +821,7 @@ git push -u origin main
   artifacts and report tables.
 - The current paper draft is workshop-style Markdown, not a camera-ready
   LaTeX manuscript.
-- Bibliography entries remain placeholders and should be formatted before
-  submission.
+- Bibliography metadata should be verified and formatted before submission.
 - Current exact and near extraction results remain 0.0 and are reported as
   absent extraction.
 

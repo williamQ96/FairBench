@@ -1,5 +1,10 @@
 # FairBench: A Synthetic Benchmark for Group-Wise Privacy Exposure Disparity in Language Models
 
+Note: the complete polished English paper draft for the current writing
+milestone is `fairbench_paper_draft_en.md`. This earlier workshop draft remains
+as a shorter working version with the same conservative claim boundary and
+result numbers.
+
 ## Abstract
 
 FairBench is a synthetic benchmark for studying whether data-treatment differences across controlled groups can create measurable disparities in language-model memorization and membership-inference attack (MIA) signals. The benchmark uses synthetic scenario records, synthetic group labels, synthetic canaries, and synthetic fake identifiers. It does not use real personally identifiable information (PII), does not map groups to real demographic identities, and does not support closed-source training-set membership claims.
@@ -20,16 +25,30 @@ Can controlled membership-inference and memorization auditing reveal group-wise 
 
 In the current benchmark, the target signal is measurable disparity in privacy exposure signals across synthetic groups under controlled data-generation treatments. MIA and memorization signals are privacy exposure audit signals; they do not fully measure model fairness, do not replace output fairness metrics, and do not imply real demographic claims.
 
-## 3. Related Work Placeholders
+## 3. Related Work
 
-This draft uses the research plan's anchors as placeholders for a final bibliography:
+FairBench-Privacy combines established privacy-auditing ingredients rather than
+proposing a new attack. Language-model memorization and extraction work
+motivates the privacy surface; canary and exposure work motivates controlled
+synthetic anchors; and membership-inference work motivates loss-based privacy
+signals.
 
-- Carlini et al., "Extracting Training Data from Large Language Models": training-data extraction from language models.
-- Nasr et al., "Scalable Extraction of Training Data from Production Language Models": scalable black-box extraction framing.
-- Yaghini et al., "Disparate Vulnerability to Membership Inference Attacks": disparate MIA vulnerability as a fairness/privacy bridge.
-- Tian et al., "When Fairness Meets Privacy" (IJCAI 2024): fairness and privacy interactions in MIA-style evaluation.
+The closest metric precedents are loss-threshold MIA, privacy risk scores,
+likelihood-ratio attacks, reference-model calibration, and neighborhood
+comparison. These lines of work support comparative continuous scores when raw
+thresholding or binary accuracy is too coarse. FairBench's normalized pairwise
+loss margin is therefore framed as a benchmark statistic for hard matched
+pairs, not as a new privacy principle.
 
-For a submission draft, citation metadata should be verified and formatted consistently before release.
+The group-wise framing is closest to disparate-vulnerability and
+privacy/fairness-interaction work. FairBench uses that subgroup-conditioned
+audit lens only in a synthetic setting: its groups are controlled audit factors,
+not demographic categories. The supported novelty is the benchmark protocol:
+synthetic subgroup anchors, hard matched non-member controls, and continuous
+pairwise scoring for privacy exposure disparity.
+
+The full archived research reviews are in `docs/research/`. Final bibliography
+metadata should be verified from primary sources before submission.
 
 ## 4. Benchmark Design
 

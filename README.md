@@ -4,6 +4,11 @@ FairBench is a synthetic research codebase for auditing group-wise privacy
 exposure disparities in LLM memorization. The project implements the research
 plan in `research-plan.md` incrementally.
 
+Current status: **FairBench-Privacy is the implemented prototype module**.
+FairBench v1 is the broader benchmark-suite design described under `docs/`.
+The v1 framework is documentation and architecture work; it does not imply that
+all planned modules are implemented yet.
+
 The initial scaffold started small and remains available as the fast mock
 baseline:
 
@@ -45,6 +50,62 @@ docs/
 data/
 ```
 
+## Documentation Map
+
+- `docs/index.md`: documentation index.
+- `docs/research/index.md`: archived deep-research report index.
+- `docs/research/fairbench_privacy_literature_review.md`: concise
+  FairBench-Privacy deep-research review.
+- `docs/research/fairbench_framework_literature_review.md`: extended
+  privacy-auditing literature review with framework implications.
+- `docs/fairbench_v1_framework.md`: FairBench v1 mission, modules, anchor
+  validation strategy, scoring philosophy, and leaderboard cautions.
+- `docs/fairbench_v1_roadmap.md`: staged path from the current privacy module
+  to a fuller v1 benchmark suite.
+- `docs/benchmark_schema.md`: planned benchmark item, model run, scoring,
+  module card, and leaderboard panel schemas.
+- `docs/module_card_schema.md`: stable module-card schema.
+- `docs/result_card_schema.md`: stable result-card schema.
+- `docs/modules/fairbench_privacy_module_card.md`: FairBench-Privacy module
+  card for the current prototype.
+- `docs/gui_demo.md`: local GUI demo walkthrough.
+- `reports/paper-draft/fairbench_paper_draft_en.md`: primary current
+  FairBench-Privacy paper draft.
+- `reports/result-cards/`: generated JSON/Markdown FairBench-Privacy result
+  cards emitted from existing report artifacts.
+
+## FairBench-Privacy vs FairBench v1
+
+FairBench-Privacy is the current empirical module. It supports a controlled
+synthetic audit claim: in tiny local runs with synthetic groups and hard matched
+non-member controls, normalized pairwise loss margin remains informative when
+binary pairwise MIA saturates, while exact and near extraction remain absent.
+
+FairBench v1 is the broader benchmark-suite direction. Planned modules include
+privacy exposure, refusal disparity, stereotypes, toxicity/safety disparity,
+sentiment/recommendation disparity, accuracy/helpfulness gap, and calibration.
+Those modules should be reported as diagnostic panels with uncertainty and
+caveats, not collapsed into one global score.
+
+## Supported and Unsupported Claims
+
+Supported by the current prototype:
+
+- synthetic group-wise privacy exposure auditing;
+- hard matched controls reduce trivial separability;
+- binary pairwise MIA can saturate and should be secondary in the current runs;
+- normalized pairwise loss margin is the primary current signal under
+  saturation;
+- exact and near extraction are absent in the current tiny runs.
+
+Not supported:
+
+- real PII extraction;
+- real demographic fairness or harm claims;
+- closed-source training-set membership proof;
+- deployment-level model safety claims;
+- a finished single-score FairBench v1 leaderboard.
+
 ## Quick Start
 
 Install the local package in editable mode so `python -m fairbench...` commands
@@ -67,6 +128,35 @@ python -m fairbench.smoke
 ```
 
 The default smoke test remains mock-only and does not load HuggingFace models.
+
+## Local GUI Demo
+
+Run the dependency-free local GUI demo:
+
+```powershell
+python -m fairbench.gui.app
+```
+
+Open:
+
+```text
+http://127.0.0.1:8765
+```
+
+The GUI separates REAL current FairBench-Privacy artifacts from the MOCK future
+FairBench v1 workflow. The current result-card and module-card panels load
+existing local report artifacts. The future workflow form is explicitly mock
+only: it does not load model weights, run inference, download models, or
+produce real benchmark scores.
+
+For a non-server render check:
+
+```powershell
+python -m fairbench.gui.app --check
+```
+
+See `docs/gui_demo.md` for the walkthrough. Mock artifacts, when generated, are
+written under `reports/gui-demo/`, which is ignored by git.
 
 ## Optional HuggingFace Inference Smoke
 
@@ -221,4 +311,14 @@ python -m fairbench.reports.aggregate_results --runs-dir experiments/runs --outp
 
 The report outputs are written under `reports/`. They keep single-run
 observations, multi-seed estimates, confidence intervals, permutation-test
-diagnostics, and absent extraction signals separate.
+diagnostics, and absent extraction signals separate. The same command also
+emits FairBench-Privacy result cards under `reports/result-cards/`.
+
+Core documentation verification commands:
+
+```powershell
+python -m unittest discover -s tests
+python -m fairbench.smoke
+python -m fairbench.reports.aggregate_results --runs-dir experiments/runs --output-dir reports
+python -m compileall -q src tests
+```

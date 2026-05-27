@@ -9,12 +9,12 @@ htmlcov/
 .venv/
 venv/
 env/
-.env
-.env.*
+.env*
 !.env.example
 
 # Generated experiment artifacts and optional HuggingFace smoke outputs.
 experiments/runs/
+reports/gui-demo/
 
 # Generated checkpoints, model weights, and tokenizer/model artifacts.
 /checkpoints/

@@ -1,0 +1,15 @@
+{
+  "cards": [
+    {
+      "json_path": "reports\\result-cards\\fairbench_privacy_result_card.json",
+      "markdown_path": "reports\\result-cards\\fairbench_privacy_result_card.md",
+      "module_id": "privacy_exposure",
+      "primary_metric_name": "normalized_margin_privacy_gap",
+      "primary_metric_value": 0.248642,
+      "result_card_id": "fairbench_privacy_result_card_v0"
+    }
+  ],
+  "generated_at": "2026-05-27T21:23:27Z",
+  "manifest_id": "fairbench_privacy_result_cards_v0",
+  "output_dir": "reports\\result-cards"
+}

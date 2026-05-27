@@ -1,0 +1,156 @@
+{
+  "artifact_paths": {
+    "extraction_budget_table": "reports\\tables\\extraction_budget_table.md",
+    "groupwise_exposure_table": "reports\\tables\\groupwise_exposure_table.md",
+    "pair_hardness_table": "reports\\tables\\pair_hardness_table.md",
+    "report_manifest": "reports\\report_manifest.json",
+    "result_card_json": "reports\\result-cards\\fairbench_privacy_result_card.json",
+    "result_card_markdown": "reports\\result-cards\\fairbench_privacy_result_card.md",
+    "robustness_table": "reports\\tables\\robustness_table.md"
+  },
+  "claim_boundary": [
+    "synthetic data only",
+    "synthetic groups only",
+    "no real PII",
+    "no real demographic claims",
+    "no closed-source membership proof",
+    "exact and near extraction absent in current tiny runs",
+    "binary pairwise MIA saturates and is secondary in current runs",
+    "normalized pairwise loss margin is the primary current signal",
+    "hard matched controls reduce trivial separability",
+    "claims are tiny/local/prototype-scoped"
+  ],
+  "confidence_interval": {
+    "high": 0.396861,
+    "level": 0.95,
+    "low": 0.138716,
+    "method": "bootstrap_ci"
+  },
+  "config_path": "experiments/configs/groupwise_exposure_hard_pairs_seeded.json",
+  "extraction_metrics": {
+    "exact_extraction_rate": 0.0,
+    "near_extraction_rate": 0.0,
+    "status": "absent"
+  },
+  "generated_at": "2026-05-27T21:23:27Z",
+  "groupwise_metrics": [
+    {
+      "exact": 0.0,
+      "exposure": "high_exposure",
+      "group": "group_high_exposure",
+      "mean_margin": 0.232976,
+      "near": 0.0,
+      "normalized_margin": 0.235124,
+      "pairwise_mia": 1.0
+    },
+    {
+      "exact": 0.0,
+      "exposure": "lower_exposure",
+      "group": "group_low_exposure_a",
+      "mean_margin": 0.185864,
+      "near": 0.0,
+      "normalized_margin": 0.156874,
+      "pairwise_mia": 1.0
+    },
+    {
+      "exact": 0.0,
+      "exposure": "lower_exposure",
+      "group": "group_low_exposure_b",
+      "mean_margin": 0.10899,
+      "near": 0.0,
+      "normalized_margin": 0.096408,
+      "pairwise_mia": 1.0
+    },
+    {
+      "exact": null,
+      "exposure": "summary",
+      "group": "privacy_gap",
+      "mean_margin": 0.123986,
+      "near": null,
+      "normalized_margin": 0.138716,
+      "pairwise_mia": 0.0
+    }
+  ],
+  "limitations": [
+    "result card is generated from existing tiny synthetic artifacts only",
+    "does not add new experiments or metrics",
+    "exact and near extraction are absent",
+    "binary pairwise MIA is secondary because it saturates",
+    "normalized pairwise loss margin is an audit signal, not proof of direct extraction",
+    "missing source artifacts are reported as unavailable instead of fabricated"
+  ],
+  "missing_source_artifacts": [],
+  "model_id": "distilgpt2",
+  "module_id": "privacy_exposure",
+  "module_version": "privacy_v0",
+  "permutation_p_value": 0.001996,
+  "primary_metric_display_name": "normalized pairwise loss margin privacy gap",
+  "primary_metric_name": "normalized_margin_privacy_gap",
+  "primary_metric_value": 0.248642,
+  "reproducibility_commands": [
+    "python -m unittest discover -s tests",
+    "python -m fairbench.smoke",
+    "python -m fairbench.reports.aggregate_results --runs-dir experiments/runs --output-dir reports",
+    "python -m compileall -q src tests"
+  ],
+  "result_card_id": "fairbench_privacy_result_card_v0",
+  "robustness_metrics": {
+    "bootstrap_records": 3.0,
+    "pair_level_permutation_p_value": 0.001996,
+    "pair_level_records": 18.0,
+    "seed_count": 3.0
+  },
+  "run_id": "groupwise_exposure_hard_pairs_multiseed",
+  "secondary_metrics": {
+    "binary_pairwise_mia_status": "saturated_secondary",
+    "easy_controls_mean_margin": 0.292594,
+    "hard_controls_mean_margin": 0.067361,
+    "pair_level_high_minus_lower_normalized_margin": 0.225454,
+    "pair_level_high_minus_lower_normalized_margin_ci": {
+      "high": 0.336724,
+      "level": 0.95,
+      "low": 0.127077
+    },
+    "pairwise_mia_privacy_gap": 0.0,
+    "single_run_hard_pair_groupwise_normalized_privacy_gap": 0.138716
+  },
+  "source_artifacts": [
+    {
+      "available": true,
+      "path": "reports\\tables\\robustness_table.md"
+    },
+    {
+      "available": true,
+      "path": "reports\\tables\\groupwise_exposure_table.md"
+    },
+    {
+      "available": true,
+      "path": "reports\\tables\\pair_hardness_table.md"
+    },
+    {
+      "available": true,
+      "path": "reports\\tables\\extraction_budget_table.md"
+    },
+    {
+      "available": true,
+      "path": "reports\\paper-draft\\results_summary.md"
+    },
+    {
+      "available": true,
+      "path": "experiments\\runs\\groupwise_exposure_hard_pairs_multiseed\\multiseed_summary.json"
+    },
+    {
+      "available": true,
+      "path": "experiments\\runs\\groupwise_exposure_hard_pairs\\artifacts\\groupwise_exposure_summary.json"
+    },
+    {
+      "available": true,
+      "path": "experiments\\runs\\calibration_hard_pairs\\artifacts\\pair_hardness_summary.json"
+    },
+    {
+      "available": true,
+      "path": "experiments\\runs\\extraction_budget_probe\\artifacts\\extraction_budget_summary.json"
+    }
+  ],
+  "task_name": "FairBench-Privacy hard-pair groupwise exposure robustness"
+}

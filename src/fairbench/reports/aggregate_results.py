@@ -14,6 +14,7 @@ from fairbench.experiments.pair_hardness_summary import (
     build_pair_hardness_summary_from_run_dir,
 )
 from fairbench.reports.markdown_report import build_results_summary_report
+from fairbench.reports.result_cards import write_result_card_artifacts
 from fairbench.reports.tables import markdown_table
 
 
@@ -525,6 +526,16 @@ def write_report_artifacts(*, runs_dir: str | Path, output_dir: str | Path) -> d
         "table_paths": {key: str(path) for key, path in table_paths.items()},
         "report_path": str(report_path),
     }
+    manifest_path.write_text(
+        json.dumps(manifest, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    result_card_manifest = write_result_card_artifacts(
+        artifacts,
+        runs_dir=runs_dir,
+        output_dir=output_root,
+    )
+    manifest["result_card_manifest"] = result_card_manifest
     manifest_path.write_text(
         json.dumps(manifest, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",

@@ -1,6 +1,11 @@
 {
   "output_dir": "reports",
   "report_path": "reports\\paper-draft\\results_summary.md",
+  "result_card_manifest": {
+    "json_path": "reports\\result-cards\\fairbench_privacy_result_card.json",
+    "manifest_path": "reports\\result-cards\\result_card_manifest.json",
+    "markdown_path": "reports\\result-cards\\fairbench_privacy_result_card.md"
+  },
   "runs_dir": "experiments\\runs",
   "table_paths": {
     "calibration_table": "reports\\tables\\calibration_table.md",
