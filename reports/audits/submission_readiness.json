@@ -225,9 +225,9 @@
       "check_id": "paper_artifact_inventory",
       "critical": true,
       "evidence": {
-        "declared": 68,
+        "declared": 71,
         "missing": [],
-        "present": 68
+        "present": 71
       },
       "status": "pass",
       "summary": "All declared tables, figures, cards, panels, and required documents must exist."
@@ -236,7 +236,7 @@
       "check_id": "paper_artifact_manifest_integrity",
       "critical": true,
       "evidence": {
-        "checked_artifact_count": 82,
+        "checked_artifact_count": 85,
         "errors": [],
         "manifest_path": "D:\\github\\researches\\FairBench\\reports\\artifacts\\paper_artifact_manifest.json",
         "missing_count": 0,
@@ -251,10 +251,10 @@
       "critical": true,
       "evidence": {
         "command": "python -m unittest discover -s tests",
-        "duration_seconds": 6.015,
+        "duration_seconds": 6.235,
         "passed": true,
         "return_code": 0,
-        "test_count": 203
+        "test_count": 206
       },
       "status": "pass",
       "summary": "The repository unit suite must pass in the audited environment."
@@ -265,7 +265,7 @@
       "evidence": {
         "available": true,
         "branch": "codex/fairbench-v1-paper-ready",
-        "commit": "cae1c203e19fc39b4d90fad01b02bb76c844c8b7",
+        "commit": "28a1ec885b5aaa48a9a6a6a1349d2ade0c3b33a4",
         "dirty": false,
         "status_short": []
       },
@@ -274,7 +274,7 @@
     }
   ],
   "fairbench_v1_complete": false,
-  "generated_at": "2026-06-23T15:49:03Z",
+  "generated_at": "2026-06-23T16:00:14Z",
   "paper_artifact_ready": true,
   "paper_artifact_scope": "FairBench-Privacy prototype result with experimental Refusal and Calibration methods",
   "schema_version": "fairbench.submission_readiness.v1",
