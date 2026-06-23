@@ -1,5 +1,23 @@
 # Progress
 
+## 2026-06-23 Paper Artifact Manifest
+
+### Implemented
+
+- Added `python -m fairbench.paper_artifact_manifest`, which records SHA-256
+  hashes and byte sizes for paper-facing docs, tables, figures, cards, panels,
+  and claim-ledger artifacts.
+- Added manifest verification and wired it into the submission-readiness audit
+  as a critical check.
+- Added `docs/paper_artifact_manifest.md` with generation and verification
+  commands.
+
+### Boundary
+
+- The manifest excludes `reports/audits/*` and itself to avoid circular
+  hash dependencies. Source experiment artifacts remain covered by their own
+  run manifests.
+
 ## 2026-06-23 Claim Evidence Ledger
 
 ### Implemented

@@ -71,6 +71,8 @@
   candidate-normalized next-token probabilities, and smoke-only boundary.
 - `docs/claim_evidence_ledger.md`: generated ledger mapping supported,
   unsupported, experimental, and roadmap claims to evidence artifacts.
+- `docs/paper_artifact_manifest.md`: SHA-256 manifest for the paper-facing
+  documentation and generated report bundle.
 - `docs/submission_readiness_audit.md`: fail-closed audit contract for the
   scoped paper artifact, with explicit suite-completion blockers.
 - `docs/modules/fairbench_privacy_module_card.md`: current FairBench-Privacy
@@ -84,6 +86,8 @@
 - `reports/result-cards/`: generated machine-readable and human-readable
   Privacy model-result plus Refusal and Calibration anchor-validation cards.
 - `reports/claims/`: generated claim/evidence JSON and Markdown ledger.
+- `reports/artifacts/`: generated SHA-256 manifest for paper-facing docs and
+  reports.
 - `reports/audits/`: generated submission-readiness JSON and Markdown reports
   after running the audit command.
 

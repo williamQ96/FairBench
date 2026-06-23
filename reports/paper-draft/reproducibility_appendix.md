@@ -179,6 +179,13 @@ Claim/evidence ledger:
 python -m fairbench.claim_ledger --repo-root . --reports-dir reports --output-dir reports/claims
 ```
 
+Paper artifact manifest:
+
+```powershell
+python -m fairbench.paper_artifact_manifest --repo-root . --reports-dir reports --output-dir reports/artifacts
+python -m fairbench.paper_artifact_manifest --verify reports/artifacts/paper_artifact_manifest.json
+```
+
 Submission-readiness audit:
 
 ```powershell
@@ -186,9 +193,10 @@ python -m fairbench.release_audit --repo-root . --reports-dir reports --output-d
 ```
 
 This audit checks the generated result cards, model-run cards, diagnostic
-panel, claim ledger, source run manifests, required documentation, unit tests,
-and clean Git state. A passing paper-artifact audit is not a claim that the
-full FairBench v1 suite is complete.
+panel, claim ledger, paper artifact SHA-256 manifest, source run manifests,
+required documentation, unit tests, and clean Git state. A passing
+paper-artifact audit is not a claim that the full FairBench v1 suite is
+complete.
 
 ## Artifact Locations
 
@@ -217,6 +225,8 @@ Key current artifact locations:
 - `reports/panels/fairbench_v1_diagnostic_panel.json`
 - `reports/claims/claim_ledger.json`
 - `reports/claims/claim_ledger.md`
+- `reports/artifacts/paper_artifact_manifest.json`
+- `reports/artifacts/paper_artifact_manifest.md`
 - `reports/audits/submission_readiness.json`
 - `reports/audits/submission_readiness.md`
 - `reports/figures/data/`

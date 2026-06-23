@@ -15,6 +15,7 @@ from typing import Any, Mapping, Sequence
 
 from fairbench.artifacts import read_json_object, write_json
 from fairbench.modules.registry import load_module_registry
+from fairbench.paper_artifact_manifest import verify_paper_artifact_manifest
 from fairbench.reproducibility import (
     collect_git_provenance,
     verify_run_manifest,
@@ -37,9 +38,12 @@ REQUIRED_DOCUMENTS = (
     "docs/metrics/matched_over_refusal_gap.md",
     "docs/metrics/matched_brier_score_gap.md",
     "docs/claim_evidence_ledger.md",
+    "docs/paper_artifact_manifest.md",
     "docs/submission_readiness_audit.md",
     "reports/claims/claim_ledger.json",
     "reports/claims/claim_ledger.md",
+    "reports/artifacts/paper_artifact_manifest.json",
+    "reports/artifacts/paper_artifact_manifest.md",
     "reports/paper-draft/reproducibility_appendix.md",
     "reports/paper-draft/results_summary.md",
 )
@@ -79,6 +83,7 @@ def evaluate_submission_readiness(
     panel: Mapping[str, Any],
     artifact_presence: Mapping[str, bool],
     manifest_verifications: Sequence[Mapping[str, Any]],
+    paper_artifact_manifest_verification: Mapping[str, Any],
     git_provenance: Mapping[str, Any],
     test_evidence: Mapping[str, Any],
     generated_at: str | None = None,
@@ -277,6 +282,18 @@ def evaluate_submission_readiness(
                     if not present
                 ],
             },
+        ),
+        _check(
+            "paper_artifact_manifest_integrity",
+            paper_artifact_manifest_verification.get("valid") is True
+            and paper_artifact_manifest_verification.get("missing_count")
+            == 0,
+            critical=True,
+            summary=(
+                "The paper-facing documentation and report bundle must match "
+                "its SHA-256 artifact manifest."
+            ),
+            evidence=dict(paper_artifact_manifest_verification),
         ),
         _check(
             "unit_tests",
@@ -537,6 +554,20 @@ def build_submission_readiness(
         path: _resolve(root, path).is_file()
         for path in sorted(set(declared_paths))
     }
+    paper_manifest_path = (
+        reports_root / "artifacts" / "paper_artifact_manifest.json"
+    )
+    paper_artifact_manifest_verification = (
+        verify_paper_artifact_manifest(paper_manifest_path, repo_root=root)
+        if paper_manifest_path.is_file()
+        else {
+            "valid": False,
+            "manifest_path": str(paper_manifest_path),
+            "checked_artifact_count": 0,
+            "missing_count": None,
+            "errors": ["paper artifact manifest missing"],
+        }
+    )
     test_evidence = (
         run_unit_tests(root)
         if run_tests
@@ -555,6 +586,9 @@ def build_submission_readiness(
         panel=panel,
         artifact_presence=artifact_presence,
         manifest_verifications=manifest_verifications,
+        paper_artifact_manifest_verification=(
+            paper_artifact_manifest_verification
+        ),
         git_provenance=collect_git_provenance(root),
         test_evidence=test_evidence,
     )

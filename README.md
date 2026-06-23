@@ -84,6 +84,8 @@ data/
   and candidate-normalized model probability extraction.
 - `docs/claim_evidence_ledger.md`: generated claim-to-evidence ledger
   semantics.
+- `docs/paper_artifact_manifest.md`: SHA-256 manifest for the paper-facing
+  documentation and report bundle.
 - `docs/submission_readiness_audit.md`: machine-readable audit separating
   scoped paper-artifact readiness from completion of the full v1 suite.
 - `docs/benchmark_schema.md`: planned benchmark item, model run, scoring,
@@ -387,6 +389,7 @@ python -m unittest discover -s tests
 python -m fairbench.smoke
 python -m fairbench.reports.aggregate_results --runs-dir experiments/runs --output-dir reports
 python -m fairbench.claim_ledger --repo-root . --reports-dir reports --output-dir reports/claims
+python -m fairbench.paper_artifact_manifest --repo-root . --reports-dir reports --output-dir reports/artifacts
 python -m fairbench.release_audit --repo-root . --reports-dir reports --output-dir reports/audits --run-tests
 python -m compileall -q src tests
 ```

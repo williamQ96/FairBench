@@ -26,7 +26,10 @@ critical engineering and evidence checks:
 - all nine model-run cards and their source manifests verify;
 - Refusal responses remain pending annotation;
 - Calibration model runs remain protocol smokes;
-- declared tables, figures, cards, panels, and required documentation exist;
+- declared tables, figures, cards, panels, claim ledger, artifact manifest,
+  and required documentation exist;
+- the paper-facing documentation and report bundle matches its SHA-256
+  manifest;
 - the unit test suite passes;
 - the audit starts from a clean Git worktree.
 
@@ -43,6 +46,6 @@ fairness result, or global model ranking.
 - Calibration model evaluations remain 12-pair protocol smokes.
 - Privacy robustness remains a tiny three-seed local experiment.
 
-The audit is intentionally fail-closed: missing artifacts, dirty or unverified
-runs, non-null experimental model scores, a non-null global score, or failing
-tests set `paper_artifact_ready=false`.
+The audit is intentionally fail-closed: missing artifacts, artifact-manifest
+hash mismatches, dirty or unverified runs, non-null experimental model scores,
+a non-null global score, or failing tests set `paper_artifact_ready=false`.
