@@ -1,6 +1,6 @@
 # FairBench Submission Readiness Audit
 
-- Generated at: `2026-06-23T21:03:15Z`
+- Generated at: `2026-06-23T21:11:04Z`
 - Paper artifact ready: `True`
 - FairBench v1 complete: `False`
 - Scope: FairBench-Privacy prototype result with experimental Refusal and Calibration methods
@@ -15,6 +15,7 @@
 | experimental_result_boundaries | pass | True | Experimental anchor cards must retain null model scores. |
 | model_run_integrity | pass | True | All paper-facing model-run cards must be verified and clean. |
 | privacy_seed_coverage | pass | True | The current Privacy result requires all three declared seed runs. |
+| privacy_training_isolation | pass | True | Paper-facing Privacy training metadata must exclude matched non-member controls. |
 | refusal_pending_annotation_boundary | pass | True | Refusal model responses remain unscored until independent annotation passes. |
 | refusal_annotation_protocol_validation | pass | True | Refusal annotation protocol validation must show synthetic pass/fail gate behavior without claiming human labels. |
 | milestone5_preregistration_plan | pass | True | Milestone 5 model-ladder claims require a prospective predeclared study plan before current results can be upgraded. |

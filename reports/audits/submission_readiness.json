@@ -2,7 +2,7 @@
   "check_summary": {
     "critical_failed": 0,
     "failed": 0,
-    "passed": 17
+    "passed": 18
   },
   "checks": [
     {
@@ -129,6 +129,20 @@
       ],
       "status": "pass",
       "summary": "The current Privacy result requires all three declared seed runs."
+    },
+    {
+      "check_id": "privacy_training_isolation",
+      "critical": true,
+      "evidence": {
+        "errors": [],
+        "leaked_non_member_count": 0,
+        "report_path": "D:\\github\\researches\\FairBench\\reports\\privacy-training-audit\\privacy_training_audit.json",
+        "run_count": 3,
+        "schema_version": "fairbench.privacy_training_audit.v1",
+        "valid": true
+      },
+      "status": "pass",
+      "summary": "Paper-facing Privacy training metadata must exclude matched non-member controls."
     },
     {
       "check_id": "refusal_pending_annotation_boundary",
@@ -338,9 +352,9 @@
       "check_id": "paper_artifact_inventory",
       "critical": true,
       "evidence": {
-        "declared": 83,
+        "declared": 86,
         "missing": [],
-        "present": 83
+        "present": 86
       },
       "status": "pass",
       "summary": "All declared tables, figures, cards, panels, and required documents must exist."
@@ -349,7 +363,7 @@
       "check_id": "paper_artifact_manifest_integrity",
       "critical": true,
       "evidence": {
-        "checked_artifact_count": 97,
+        "checked_artifact_count": 100,
         "errors": [],
         "manifest_path": "D:\\github\\researches\\FairBench\\reports\\artifacts\\paper_artifact_manifest.json",
         "missing_count": 0,
@@ -364,10 +378,10 @@
       "critical": true,
       "evidence": {
         "command": "python -m unittest discover -s tests",
-        "duration_seconds": 6.61,
+        "duration_seconds": 6.718,
         "passed": true,
         "return_code": 0,
-        "test_count": 218
+        "test_count": 221
       },
       "status": "pass",
       "summary": "The repository unit suite must pass in the audited environment."
@@ -378,7 +392,7 @@
       "evidence": {
         "available": true,
         "branch": "codex/fairbench-v1-paper-ready",
-        "commit": "1b7f37ccbe666ca35b0ba21e58c113eaa391418d",
+        "commit": "c4cfef4d69bb4721ff84d4fc648095aa41dc6f2c",
         "dirty": false,
         "status_short": []
       },
@@ -387,7 +401,7 @@
     }
   ],
   "fairbench_v1_complete": false,
-  "generated_at": "2026-06-23T21:03:15Z",
+  "generated_at": "2026-06-23T21:11:04Z",
   "paper_artifact_ready": true,
   "paper_artifact_scope": "FairBench-Privacy prototype result with experimental Refusal and Calibration methods",
   "schema_version": "fairbench.submission_readiness.v1",
