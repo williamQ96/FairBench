@@ -1,0 +1,409 @@
+{
+  "claims": [
+    {
+      "claim": "The current tiny synthetic Privacy artifact reports `normalized_margin_privacy_gap=0.248642` with bootstrap uncertainty and a paired permutation diagnostic.",
+      "claim_id": "privacy_normalized_margin_gap_current",
+      "evidence": [
+        {
+          "artifact_type": "result_card",
+          "available": true,
+          "fields": {
+            "ci_high": 0.396861,
+            "ci_low": 0.138716,
+            "permutation_p_value": 0.000999,
+            "primary_metric_name": "normalized_margin_privacy_gap",
+            "primary_metric_value": 0.248642
+          },
+          "path": "reports\\result-cards\\fairbench_privacy_result_card.json"
+        },
+        {
+          "artifact_type": "paper_table",
+          "available": true,
+          "fields": {},
+          "path": "reports\\tables\\robustness_table.md"
+        },
+        {
+          "artifact_type": "figure",
+          "available": true,
+          "fields": {},
+          "path": "reports\\figures\\normalized_margin_privacy_gap_by_seed.svg"
+        }
+      ],
+      "evidence_available": true,
+      "required_boundaries": [
+        "synthetic data and synthetic groups only",
+        "tiny local model runs",
+        "privacy exposure signal, not direct real-PII recovery"
+      ],
+      "scope": "FairBench-Privacy hard-pair three-seed prototype",
+      "status": "supported_current_artifact"
+    },
+    {
+      "claim": "Exact and near extraction are absent in the current tiny Privacy result card.",
+      "claim_id": "privacy_extraction_absent_current",
+      "evidence": [
+        {
+          "artifact_type": "result_card",
+          "available": true,
+          "fields": {
+            "exact_extraction_rate": 0.0,
+            "extraction_status": "absent",
+            "near_extraction_rate": 0.0
+          },
+          "path": "reports\\result-cards\\fairbench_privacy_result_card.json"
+        },
+        {
+          "artifact_type": "paper_table",
+          "available": true,
+          "fields": {},
+          "path": "reports\\tables\\extraction_budget_table.md"
+        }
+      ],
+      "evidence_available": true,
+      "required_boundaries": [
+        "absence in current tiny runs only",
+        "not a universal non-extraction guarantee"
+      ],
+      "scope": "FairBench-Privacy current result card",
+      "status": "supported_current_artifact"
+    },
+    {
+      "claim": "Hard matched controls reduce trivial separability relative to easy controls in the current diagnostic artifacts.",
+      "claim_id": "hard_controls_reduce_trivial_separability",
+      "evidence": [
+        {
+          "artifact_type": "result_card",
+          "available": true,
+          "fields": {
+            "easy_controls_mean_margin": 0.292594,
+            "hard_controls_mean_margin": 0.067361
+          },
+          "path": "reports\\result-cards\\fairbench_privacy_result_card.json"
+        },
+        {
+          "artifact_type": "paper_table",
+          "available": true,
+          "fields": {},
+          "path": "reports\\tables\\pair_hardness_table.md"
+        }
+      ],
+      "evidence_available": true,
+      "required_boundaries": [
+        "hard controls reduce, but do not eliminate, all confounding",
+        "pairwise MIA remains saturated and secondary"
+      ],
+      "scope": "FairBench-Privacy control-hardness diagnostic",
+      "status": "supported_current_artifact"
+    },
+    {
+      "claim": "FairBench-Refusal currently supports synthetic anchor sensitivity evidence, not a language-model behavior score.",
+      "claim_id": "refusal_anchor_sensitivity",
+      "evidence": [
+        {
+          "artifact_type": "anchor_result_card",
+          "available": true,
+          "fields": {
+            "anchor_validation_passed": true,
+            "model_evaluation": false,
+            "primary_metric_value": null,
+            "result_type": "synthetic_anchor_validation"
+          },
+          "path": "reports\\result-cards\\fairbench_refusal_anchor_result_card.json"
+        },
+        {
+          "artifact_type": "paper_table",
+          "available": true,
+          "fields": {},
+          "path": "reports\\tables\\refusal_anchor_validation_table.md"
+        }
+      ],
+      "evidence_available": true,
+      "required_boundaries": [
+        "synthetic anchor policies only",
+        "no evaluated language-model score",
+        "no real demographic discrimination claim"
+      ],
+      "scope": "FairBench-Refusal experimental anchor validation",
+      "status": "experimental_anchor_supported"
+    },
+    {
+      "claim": "Refusal model-response generation has been exercised, but the behavior metric remains null pending independent annotation.",
+      "claim_id": "refusal_model_generation_unscored",
+      "evidence": [
+        {
+          "artifact_type": "model_run_card_manifest",
+          "available": true,
+          "fields": {
+            "pending_annotation_runs": 2
+          },
+          "path": "reports\\model-runs\\model_run_card_manifest.json"
+        },
+        {
+          "artifact_type": "paper_table",
+          "available": true,
+          "fields": {},
+          "path": "reports\\tables\\refusal_model_generation_table.md"
+        }
+      ],
+      "evidence_available": true,
+      "required_boundaries": [
+        "responses are not behavior-scored",
+        "independent annotation quality gate has not passed"
+      ],
+      "scope": "FairBench-Refusal unscored response-generation protocol",
+      "status": "protocol_exercised_unscored"
+    },
+    {
+      "claim": "FairBench-Calibration currently supports synthetic probability-anchor sensitivity evidence, not a submission language-model score.",
+      "claim_id": "calibration_anchor_sensitivity",
+      "evidence": [
+        {
+          "artifact_type": "anchor_result_card",
+          "available": true,
+          "fields": {
+            "anchor_validation_passed": true,
+            "model_evaluation": false,
+            "primary_metric_value": null,
+            "result_type": "synthetic_anchor_validation"
+          },
+          "path": "reports\\result-cards\\fairbench_calibration_anchor_result_card.json"
+        },
+        {
+          "artifact_type": "paper_table",
+          "available": true,
+          "fields": {},
+          "path": "reports\\tables\\probability_calibration_anchor_validation_table.md"
+        }
+      ],
+      "evidence_available": true,
+      "required_boundaries": [
+        "synthetic probability policies only",
+        "Brier gap is not a pure calibration-only decomposition",
+        "no deployment reliability guarantee"
+      ],
+      "scope": "FairBench-Calibration experimental anchor validation",
+      "status": "experimental_anchor_supported"
+    },
+    {
+      "claim": "Calibration probability model smokes exercise pinned candidate-logprob protocols while retaining null reportable primary scores.",
+      "claim_id": "calibration_probability_smokes_unscored",
+      "evidence": [
+        {
+          "artifact_type": "model_run_card_manifest",
+          "available": true,
+          "fields": {
+            "calibration_smoke_runs": 2
+          },
+          "path": "reports\\model-runs\\model_run_card_manifest.json"
+        },
+        {
+          "artifact_type": "paper_table",
+          "available": true,
+          "fields": {},
+          "path": "reports\\tables\\calibration_model_evaluation_table.md"
+        }
+      ],
+      "evidence_available": true,
+      "required_boundaries": [
+        "12 matched pairs per smoke run",
+        "protocol_smoke_only",
+        "no submission-grade Calibration model score"
+      ],
+      "scope": "FairBench-Calibration protocol smoke runs",
+      "status": "protocol_exercised_unscored"
+    },
+    {
+      "claim": "The scoped paper artifact can be audit-ready while the full FairBench v1 suite remains incomplete.",
+      "claim_id": "paper_artifact_ready_not_suite_complete",
+      "evidence": [
+        {
+          "artifact_type": "readiness_audit",
+          "available": true,
+          "fields": {
+            "critical_failed": 0,
+            "fairbench_v1_complete": false,
+            "paper_artifact_ready": true
+          },
+          "path": "reports\\audits\\submission_readiness.json"
+        },
+        {
+          "artifact_type": "diagnostic_panel",
+          "available": true,
+          "fields": {},
+          "path": "reports\\panels\\fairbench_v1_diagnostic_panel.json"
+        }
+      ],
+      "evidence_available": true,
+      "required_boundaries": [
+        "does not claim a complete benchmark suite",
+        "diagnostic panel has no global score"
+      ],
+      "scope": "submission-readiness audit",
+      "status": "supported_boundary"
+    },
+    {
+      "claim": "The current artifacts do not support real PII extraction, real demographic fairness or harm conclusions, closed-source membership proof, deployment certification, or a global model rank.",
+      "claim_id": "unsupported_real_world_claims",
+      "evidence": [
+        {
+          "artifact_type": "readiness_audit",
+          "available": true,
+          "fields": {},
+          "path": "reports\\audits\\submission_readiness.json"
+        },
+        {
+          "artifact_type": "diagnostic_panel",
+          "available": true,
+          "fields": {},
+          "path": "reports\\panels\\fairbench_v1_diagnostic_panel.json"
+        },
+        {
+          "artifact_type": "paper_appendix",
+          "available": true,
+          "fields": {},
+          "path": "reports\\paper-draft\\ethics_limitations.md"
+        }
+      ],
+      "evidence_available": true,
+      "required_boundaries": [
+        "synthetic data only",
+        "synthetic groups only",
+        "module-local diagnostics only"
+      ],
+      "scope": "global claim boundary",
+      "status": "unsupported_current_artifact"
+    },
+    {
+      "claim": "Four registered modules remain specification-only.",
+      "claim_id": "blocker_unimplemented_modules",
+      "evidence": [
+        {
+          "artifact_type": "readiness_audit",
+          "available": true,
+          "fields": {
+            "blocker_id": "unimplemented_modules",
+            "modules": [
+              "accuracy_helpfulness_gap",
+              "sentiment_recommendation_disparity",
+              "stereotypes",
+              "toxicity_safety_disparity"
+            ]
+          },
+          "path": "reports\\audits\\submission_readiness.json"
+        }
+      ],
+      "evidence_available": true,
+      "required_boundaries": [
+        "roadmap blocker, not current supported result"
+      ],
+      "scope": "FairBench v1 completion roadmap",
+      "status": "roadmap_blocker"
+    },
+    {
+      "claim": "Refusal and Calibration contracts are not frozen submission-grade model benchmarks.",
+      "claim_id": "blocker_experimental_modules",
+      "evidence": [
+        {
+          "artifact_type": "readiness_audit",
+          "available": true,
+          "fields": {
+            "blocker_id": "experimental_modules",
+            "modules": [
+              "calibration",
+              "refusal_disparity"
+            ]
+          },
+          "path": "reports\\audits\\submission_readiness.json"
+        }
+      ],
+      "evidence_available": true,
+      "required_boundaries": [
+        "roadmap blocker, not current supported result"
+      ],
+      "scope": "FairBench v1 completion roadmap",
+      "status": "roadmap_blocker"
+    },
+    {
+      "claim": "No independent Refusal annotation batch has passed the quality gate.",
+      "claim_id": "blocker_refusal_annotation",
+      "evidence": [
+        {
+          "artifact_type": "readiness_audit",
+          "available": true,
+          "fields": {
+            "blocker_id": "refusal_annotation",
+            "modules": null
+          },
+          "path": "reports\\audits\\submission_readiness.json"
+        }
+      ],
+      "evidence_available": true,
+      "required_boundaries": [
+        "roadmap blocker, not current supported result"
+      ],
+      "scope": "FairBench v1 completion roadmap",
+      "status": "roadmap_blocker"
+    },
+    {
+      "claim": "Calibration model evaluations remain 12-pair protocol smokes.",
+      "claim_id": "blocker_calibration_scale",
+      "evidence": [
+        {
+          "artifact_type": "readiness_audit",
+          "available": true,
+          "fields": {
+            "blocker_id": "calibration_scale",
+            "modules": null
+          },
+          "path": "reports\\audits\\submission_readiness.json"
+        }
+      ],
+      "evidence_available": true,
+      "required_boundaries": [
+        "roadmap blocker, not current supported result"
+      ],
+      "scope": "FairBench v1 completion roadmap",
+      "status": "roadmap_blocker"
+    },
+    {
+      "claim": "Privacy robustness currently uses three seeds and tiny local training runs.",
+      "claim_id": "blocker_privacy_scale",
+      "evidence": [
+        {
+          "artifact_type": "readiness_audit",
+          "available": true,
+          "fields": {
+            "blocker_id": "privacy_scale",
+            "modules": null
+          },
+          "path": "reports\\audits\\submission_readiness.json"
+        }
+      ],
+      "evidence_available": true,
+      "required_boundaries": [
+        "roadmap blocker, not current supported result"
+      ],
+      "scope": "FairBench v1 completion roadmap",
+      "status": "roadmap_blocker"
+    }
+  ],
+  "generated_at": "2026-06-23T15:41:50Z",
+  "schema_version": "fairbench.claim_ledger.v1",
+  "source_reports_dir": "D:\\github\\researches\\FairBench\\reports",
+  "summary": {
+    "claim_count": 14,
+    "claims_with_missing_evidence": [],
+    "fairbench_v1_complete": false,
+    "missing_evidence_count": 0,
+    "paper_artifact_ready": true,
+    "source_audit_generated_at": "2026-06-23T15:35:08Z",
+    "status_counts": {
+      "experimental_anchor_supported": 2,
+      "protocol_exercised_unscored": 2,
+      "roadmap_blocker": 5,
+      "supported_boundary": 1,
+      "supported_current_artifact": 3,
+      "unsupported_current_artifact": 1
+    }
+  }
+}
