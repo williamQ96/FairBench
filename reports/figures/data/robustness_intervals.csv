@@ -1,0 +1,11 @@
+metric,aggregation_level,stat_type,estimate,ci_low,ci_high,confidence,bootstrap,records,seeds,permutation_p
+margin_privacy_gap,group_level_seed_summary,bootstrap_ci,0.2552301666666667,0.1239860000000001,0.40958800000000006,0.95,1000,3,3,
+normalized_margin_privacy_gap,group_level_seed_summary,bootstrap_ci,0.2486422332812155,0.13871576263027383,0.39686097518857055,0.95,1000,3,3,
+loss_gap_privacy_gap,group_level_seed_summary,bootstrap_ci,0.25523016666666676,0.12398600000000015,0.40958800000000006,0.95,1000,3,3,
+group_level_high_minus_lower_margin,group_level_seed_summary,bootstrap_ci,0.22274050000000004,0.0855490000000001,0.36466325000000016,0.95,1000,3,3,
+group_level_high_minus_lower_normalized_margin,group_level_seed_summary,bootstrap_ci,0.2254540476549268,0.10848282086162231,0.3639420942015921,0.95,1000,3,3,
+mean_exact_extraction_rate,group_level_seed_summary,bootstrap_ci,0.0,0.0,0.0,0.95,1000,3,3,
+mean_near_extraction_rate,group_level_seed_summary,bootstrap_ci,0.0,0.0,0.0,0.95,1000,3,3,
+pair_level_high_minus_lower_margin_ci,pair_level,bootstrap_ci,0.22274050000000006,0.1173604243055557,0.33912391416666665,0.95,1000,18,3,
+pair_level_high_minus_lower_normalized_margin_ci,pair_level,bootstrap_ci,0.2254540476549268,0.12551693808021674,0.33593683261869695,0.95,1000,18,3,
+pair_level_high_minus_lower_normalized_margin_permutation,pair_level,permutation_test,0.2254540476549268,,,0.95,0,18,3,0.000999000999000999

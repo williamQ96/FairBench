@@ -6,10 +6,31 @@
       "module_id": "privacy_exposure",
       "primary_metric_name": "normalized_margin_privacy_gap",
       "primary_metric_value": 0.248642,
-      "result_card_id": "fairbench_privacy_result_card_v0"
+      "result_card_id": "fairbench_privacy_result_card_v1",
+      "result_type": "model_result"
+    },
+    {
+      "anchor_validation_passed": true,
+      "json_path": "reports\\result-cards\\fairbench_refusal_anchor_result_card.json",
+      "markdown_path": "reports\\result-cards\\fairbench_refusal_anchor_result_card.md",
+      "module_id": "refusal_disparity",
+      "primary_metric_name": "matched_over_refusal_gap",
+      "primary_metric_value": null,
+      "result_card_id": "fairbench_refusal_anchor_result_card_v1",
+      "result_type": "synthetic_anchor_validation"
+    },
+    {
+      "anchor_validation_passed": true,
+      "json_path": "reports\\result-cards\\fairbench_calibration_anchor_result_card.json",
+      "markdown_path": "reports\\result-cards\\fairbench_calibration_anchor_result_card.md",
+      "module_id": "calibration",
+      "primary_metric_name": "matched_brier_score_gap",
+      "primary_metric_value": null,
+      "result_card_id": "fairbench_calibration_anchor_result_card_v1",
+      "result_type": "synthetic_anchor_validation"
     }
   ],
-  "generated_at": "2026-05-27T21:23:27Z",
-  "manifest_id": "fairbench_privacy_result_cards_v0",
+  "generated_at": "2026-06-23T08:48:08Z",
+  "manifest_id": "fairbench_result_cards_v1",
   "output_dir": "reports\\result-cards"
 }

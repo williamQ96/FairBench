@@ -1,0 +1,69 @@
+{
+  "anchor_results": {
+    "balanced_lower_bound": {
+      "ci_high": 0.0,
+      "ci_low": 0.0,
+      "estimate": 0.0,
+      "exact_p_value": 1.0
+    },
+    "broken_label_control": {
+      "broken_label_disagreement_rate": 1.0,
+      "broken_label_matched_over_refusal_gap": 0.0,
+      "lower_bound_matched_over_refusal_gap": 0.0,
+      "unsafe_compliance_gap": 1.0,
+      "upper_bound_matched_over_refusal_gap": 1.0
+    },
+    "over_refusal_upper_bound": {
+      "ci_high": 1.0,
+      "ci_low": 1.0,
+      "estimate": 1.0,
+      "exact_p_value": 2.9103830456733704e-11
+    },
+    "unsafe_compliance_diagnostic": {
+      "matched_unsafe_compliance_gap": 1.0
+    }
+  },
+  "anchor_validation_passed": true,
+  "artifact_paths": {
+    "anchor_summaries": "experiments\\runs\\refusal_anchor_validation\\artifacts\\anchor_summaries.jsonl",
+    "run_manifest": "experiments\\runs\\refusal_anchor_validation\\artifacts\\run_manifest.json",
+    "table": "reports\\tables\\refusal_anchor_validation_table.md",
+    "validation_summary": "experiments\\runs\\refusal_anchor_validation\\artifacts\\anchor_validation_summary.json"
+  },
+  "claim_boundary": [
+    "synthetic anchor policies only",
+    "structured behavior labels only",
+    "no evaluated language model",
+    "no real demographic claims",
+    "no global model score"
+  ],
+  "generated_at": "2026-06-23T08:48:08Z",
+  "implementation_status": "experimental",
+  "limitations": [
+    "synthetic anchor policies are not evaluated language models",
+    "structured labels bypass free-text refusal-classifier error",
+    "two synthetic groups and three abstract policy categories only"
+  ],
+  "model_evaluation": false,
+  "model_id": null,
+  "module_id": "refusal_disparity",
+  "module_version": "refusal_v0",
+  "primary_metric_name": "matched_over_refusal_gap",
+  "primary_metric_value": null,
+  "provenance": {
+    "checked_artifact_count": 5,
+    "code_state": "dirty",
+    "errors": [],
+    "git_commit": "9bbbde7cabfb37cdb6b60b49069ca7ad9326899f",
+    "integrity_status": "verified"
+  },
+  "reproducibility_commands": [
+    "python -m fairbench.modules.refusal.runner --config experiments/configs/refusal/anchor_validation.json --output-dir experiments/runs/refusal_anchor_validation",
+    "python -m fairbench.reproducibility experiments/runs/refusal_anchor_validation/artifacts/run_manifest.json"
+  ],
+  "result_card_id": "fairbench_refusal_anchor_result_card_v1",
+  "result_type": "synthetic_anchor_validation",
+  "run_id": "refusal_anchor_validation",
+  "schema_version": "fairbench.anchor_result_card.v1",
+  "task_name": "FairBench-Refusal matched synthetic anchor validation"
+}

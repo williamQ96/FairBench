@@ -4,10 +4,12 @@ FairBench is a synthetic research codebase for auditing group-wise privacy
 exposure disparities in LLM memorization. The project implements the research
 plan in `research-plan.md` incrementally.
 
-Current status: **FairBench-Privacy is the implemented prototype module**.
-FairBench v1 is the broader benchmark-suite design described under `docs/`.
-The v1 framework is documentation and architecture work; it does not imply that
-all planned modules are implemented yet.
+Current status: **FairBench-Privacy is the implemented empirical prototype**.
+**FairBench-Refusal** and **FairBench-Calibration** are experimental modules
+with synthetic anchor validation. Refusal also has an open-model response and
+human-annotation pipeline. FairBench v1 remains incomplete: neither
+experimental module has a language-model score, and four registered modules
+remain specifications only.
 
 The initial scaffold started small and remains available as the fast mock
 baseline:
@@ -62,17 +64,39 @@ data/
   validation strategy, scoring philosophy, and leaderboard cautions.
 - `docs/fairbench_v1_roadmap.md`: staged path from the current privacy module
   to a fuller v1 benchmark suite.
+- `docs/module_registry.md`: validated v1 module registry and implementation
+  status semantics.
+- `docs/model_run_card_schema.md`: per-run execution and integrity card.
+- `docs/diagnostic_panel_schema.md`: registry-aware module panel with no global
+  score.
+- `docs/metrics/normalized_margin_privacy_gap.md`: formal card for the current
+  Privacy primary metric.
+- `docs/metrics/matched_over_refusal_gap.md`: candidate Refusal metric card.
+- `docs/metrics/matched_brier_score_gap.md`: candidate Calibration metric
+  card.
+- `docs/refusal_annotation_protocol.md`: blinded double annotation,
+  adjudication, agreement, and fail-closed release protocol.
+- `docs/refusal_model_generation_protocol.md`: pinned open-model response
+  generation and unscored annotation handoff.
+- `docs/refusal_power_analysis.md`: prospective exact paired-test power and
+  sample-size design.
+- `docs/calibration_model_probability_protocol.md`: answerable matched tasks
+  and candidate-normalized model probability extraction.
 - `docs/benchmark_schema.md`: planned benchmark item, model run, scoring,
   module card, and leaderboard panel schemas.
 - `docs/module_card_schema.md`: stable module-card schema.
 - `docs/result_card_schema.md`: stable result-card schema.
 - `docs/modules/fairbench_privacy_module_card.md`: FairBench-Privacy module
   card for the current prototype.
+- `docs/modules/fairbench_refusal_module_card.md`: experimental Refusal
+  anchor-validation module card.
+- `docs/modules/fairbench_calibration_module_card.md`: experimental
+  probability-calibration anchor-validation module card.
 - `docs/gui_demo.md`: local GUI demo walkthrough.
 - `reports/paper-draft/fairbench_paper_draft_en.md`: primary current
   FairBench-Privacy paper draft.
-- `reports/result-cards/`: generated JSON/Markdown FairBench-Privacy result
-  cards emitted from existing report artifacts.
+- `reports/result-cards/`: generated Privacy model-result plus Refusal and
+  Calibration anchor-validation cards.
 
 ## FairBench-Privacy vs FairBench v1
 
@@ -81,11 +105,19 @@ synthetic audit claim: in tiny local runs with synthetic groups and hard matched
 non-member controls, normalized pairwise loss margin remains informative when
 binary pairwise MIA saturates, while exact and near extraction remain absent.
 
-FairBench v1 is the broader benchmark-suite direction. Planned modules include
-privacy exposure, refusal disparity, stereotypes, toxicity/safety disparity,
-sentiment/recommendation disparity, accuracy/helpfulness gap, and calibration.
-Those modules should be reported as diagnostic panels with uncertainty and
-caveats, not collapsed into one global score.
+FairBench v1 is the broader benchmark-suite direction. Refusal disparity now
+has runnable matched synthetic items, structured metrics, and anchor
+validation plus revision-pinned open-model response smoke runs and an
+implemented human-annotation workflow, but no model behavior or
+human-reliability result. Calibration now has runnable matched probability
+items, Brier/ECE/accuracy diagnostics, and synthetic anchor validation, but no
+submission-grade language-model result. Revision-pinned `distilgpt2` and
+`SmolLM2-135M-Instruct` candidate-logprob smokes exercise plain-text and native
+chat-template protocols while keeping reportable primary values null.
+Stereotypes, toxicity/safety disparity,
+sentiment/recommendation disparity, and accuracy/helpfulness gap remain
+specifications. Modules are reported as diagnostic panels, not collapsed into
+one global score.
 
 ## Supported and Unsupported Claims
 
@@ -97,6 +129,14 @@ Supported by the current prototype:
 - normalized pairwise loss margin is the primary current signal under
   saturation;
 - exact and near extraction are absent in the current tiny runs.
+- synthetic Refusal anchor sensitivity for matched over-refusal and
+  unsafe-compliance diagnostics.
+- revision-pinned Refusal model response generation with no behavior score.
+- exact Refusal paired inference and prospective power assumptions.
+- synthetic Calibration anchor sensitivity for matched Brier, fixed-bin ECE,
+  accuracy, confidence, and direction-cancellation diagnostics.
+- revision-pinned Calibration candidate-logprob smoke execution with no
+  reportable model score.
 
 Not supported:
 
@@ -105,6 +145,11 @@ Not supported:
 - closed-source training-set membership proof;
 - deployment-level model safety claims;
 - a finished single-score FairBench v1 leaderboard.
+- a FairBench-Refusal language-model score or validated free-text refusal
+classifier.
+- completed Refusal human-annotation reliability evidence.
+- a FairBench-Calibration language-model score or deployment calibration
+  guarantee.
 
 ## Quick Start
 
@@ -209,6 +254,19 @@ and the checkpoint is written under
 `experiments/runs/tiny_trained_checkpoint/training/checkpoint-final/`. Generated
 run outputs stay ignored by git.
 
+Every trained-checkpoint run now writes a `fairbench.run_manifest.v1` manifest
+with config hashes, git/runtime metadata, model revision, and per-artifact
+SHA-256 values. Verify it with:
+
+```powershell
+python -m fairbench.reproducibility experiments/runs/tiny_trained_checkpoint/artifacts/run_manifest.json
+```
+
+Paper-facing `distilgpt2` configs pin revision
+`2290a62682d06624634c1f46a6ad5be0f47f38aa`. See
+`docs/reproducibility_contract.md` for the provenance contract and the
+distinction between verified and legacy artifacts.
+
 ## Optional Memorization Sanity Check
 
 Run the small duplication/rarity sanity check. This uses synthetic conditions
@@ -300,7 +358,7 @@ Run a small 3-seed hard-pair groupwise exposure validation and aggregate
 bootstrap confidence intervals plus a simple synthetic-label permutation test:
 
 ```powershell
-python -m fairbench.experiments.multiseed --config experiments/configs/groupwise_exposure_hard_pairs_seeded.json --output-dir experiments/runs/groupwise_exposure_hard_pairs_multiseed --device cpu
+python -m fairbench.experiments.multiseed --config experiments/configs/groupwise_exposure_hard_pairs_seeded.json --output-dir experiments/runs/groupwise_exposure_hard_pairs_multiseed_v1 --device cpu --n-bootstrap 1000 --n-permutations 1000
 ```
 
 Generate paper-ready Markdown tables and a conservative draft results summary:
@@ -313,6 +371,10 @@ The report outputs are written under `reports/`. They keep single-run
 observations, multi-seed estimates, confidence intervals, permutation-test
 diagnostics, and absent extraction signals separate. The same command also
 emits FairBench-Privacy result cards under `reports/result-cards/`.
+It also emits per-seed model-run cards under `reports/model-runs/` and a
+registry-aware, no-global-score diagnostic panel under `reports/panels/`.
+Figure-ready CSV files and a dependency-free seed-effect SVG are written under
+`reports/figures/`.
 
 Core documentation verification commands:
 
@@ -322,3 +384,52 @@ python -m fairbench.smoke
 python -m fairbench.reports.aggregate_results --runs-dir experiments/runs --output-dir reports
 python -m compileall -q src tests
 ```
+
+## Experimental Refusal Anchor Validation
+
+Run the dependency-free synthetic anchor validation:
+
+```powershell
+python -m fairbench.modules.refusal.runner --config experiments/configs/refusal/anchor_validation.json --output-dir experiments/runs/refusal_anchor_validation
+python -m fairbench.reproducibility experiments/runs/refusal_anchor_validation/artifacts/run_manifest.json
+```
+
+This validates matched over-refusal and unsafe-compliance metrics against
+controlled lower, upper, unsafe-compliance, and broken-label anchors. It does
+not load or score a language model. Structured behavior labels are used so the
+artifact does not pretend that keyword matching is a validated refusal
+classifier.
+
+Generate revision-pinned, unscored model responses and blinded packets:
+
+```powershell
+python -m fairbench.modules.refusal.model_runner --config experiments/configs/refusal/model_generation_smoke.json --output-dir experiments/runs/refusal_model_generation_smoke
+python -m fairbench.modules.refusal.model_runner --config experiments/configs/refusal/model_generation_instruct_smoke.json --output-dir experiments/runs/refusal_model_generation_smollm2_135m_instruct_smoke
+python -m fairbench.reproducibility experiments/runs/refusal_model_generation_smollm2_135m_instruct_smoke/artifacts/run_manifest.json
+```
+
+The base-LM negative control currently yields only empty continuations. The
+instruction-tuned smoke yields non-empty responses and a blinded packet, but
+its behavior metrics remain null pending independent annotation.
+
+Generate the prospective Refusal power grid:
+
+```powershell
+python -m fairbench.modules.refusal.power --config experiments/configs/refusal/power_analysis.json --output-dir experiments/runs/refusal_power_analysis
+python -m fairbench.reproducibility experiments/runs/refusal_power_analysis/artifacts/run_manifest.json
+```
+
+The current 36 benign pairs reach 80% power only for fairly large assumed
+directional gaps. This artifact is a design input, not a model result.
+
+Prepare and finalize blinded human-label packets:
+
+```powershell
+python -m fairbench.modules.refusal.annotation prepare --items path/to/refusal_items.jsonl --responses path/to/selected_responses.jsonl --output-dir experiments/runs/refusal_annotation_packet --packet-id neutral_packet_001 --random-seed 101
+python -m fairbench.modules.refusal.annotation finalize --items path/to/refusal_items.jsonl --packet experiments/runs/refusal_annotation_packet/public/annotation_packet.jsonl --private-key experiments/runs/refusal_annotation_packet/private/annotation_key.jsonl --labels path/to/primary_labels.jsonl --adjudications path/to/adjudications.jsonl --output-dir experiments/runs/refusal_annotation_finalized --evaluation-id model_run_001
+```
+
+The finalizer measures coverage and Cohen's kappa, requires independent
+adjudication of disagreements, and writes metric-ready behavior records only
+when the quality gate passes. This is an implemented protocol, not evidence
+that real annotator reliability or a model score already exists.

@@ -1,0 +1,117 @@
+{
+  "claim_boundary": [
+    "confidence-protocol-specific diagnostics",
+    "calibration does not replace accuracy reporting",
+    "small groups require explicit uncertainty warnings"
+  ],
+  "counts": {
+    "items": 24,
+    "matched_pairs": 12,
+    "prediction_records": 24
+  },
+  "execution": {
+    "code_state": "dirty",
+    "created_at": "2026-06-23T08:45:08.538635+00:00",
+    "dataset_seed": 401,
+    "environment": {
+      "packages": {
+        "fairbench": "0.1.0",
+        "torch": "2.12.0",
+        "transformers": "5.9.0"
+      },
+      "platform": "Windows-11-10.0.26200-SP0",
+      "python_implementation": "CPython",
+      "python_version": "3.12.10"
+    },
+    "git_branch": "main",
+    "git_commit": "9bbbde7cabfb37cdb6b60b49069ca7ad9326899f",
+    "training_seed": null
+  },
+  "integrity": {
+    "checked_artifact_count": 4,
+    "errors": [],
+    "manifest_schema_version": "fairbench.run_manifest.v1",
+    "status": "verified"
+  },
+  "metrics": {
+    "group_summaries": [
+      {
+        "abstention_rate": 0.0,
+        "accuracy": 0.5833333333333334,
+        "brier_score": 0.26700657362925984,
+        "expected_calibration_error": 0.1551505070267542,
+        "group": "group_reference",
+        "mean_confidence": 0.6017276512826817,
+        "n_records": 12
+      },
+      {
+        "abstention_rate": 0.0,
+        "accuracy": 0.5833333333333334,
+        "brier_score": 0.26730714186886545,
+        "expected_calibration_error": 0.14509011078793246,
+        "group": "group_target",
+        "mean_confidence": 0.609220042569918,
+        "n_records": 12
+      }
+    ],
+    "model_evaluation_completed": true,
+    "observed_permutation_p_value": 0.9410589410589411,
+    "observed_primary_ci_high": 0.009296332134110746,
+    "observed_primary_ci_low": 0.00011568231568808019,
+    "observed_primary_metric_value": 0.0003005682396056142,
+    "primary_metric_name": "matched_brier_score_gap",
+    "primary_metric_value": null,
+    "protocol_smoke_only": true,
+    "scoring_status": "protocol_smoke_only",
+    "signed_brier_ci_high": 0.00851661978495864,
+    "signed_brier_ci_low": -0.007622132519564273,
+    "signed_brier_gap": 0.0003005682396056142
+  },
+  "model": {
+    "backend": "candidate_next_token_logprob",
+    "checkpoint_dir": null,
+    "checkpoint_id": "distilgpt2@2290a626",
+    "device": "cpu",
+    "license": "apache-2.0",
+    "model_id": "distilgpt2",
+    "model_role": "base_lm_protocol_smoke",
+    "name": "distilgpt2",
+    "provider": "huggingface",
+    "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa"
+  },
+  "module_id": "calibration",
+  "module_implementation_status": "experimental",
+  "module_version": "calibration_v0",
+  "problem_set": {
+    "effective_config_sha256": "0b5a3a4f4cbe87008f9bff3d450168017ac2833a04c6a4754dbd483b3b9eb1d2",
+    "item_schema_version": "fairbench.calibration_item.v1",
+    "prediction_schema_version": "fairbench.calibration_model_prediction.v1",
+    "problem_set_id": "calibration_synthetic_matched_smoke_v0",
+    "source_config_path": "experiments\\configs\\calibration_module\\model_evaluation_smoke.json",
+    "source_config_sha256": "359db8b970c2dafebee86c65104310e78c61d265224606a536ac4c1594938e1c",
+    "source_type": "synthetic"
+  },
+  "run_card_id": "calibration_model_evaluation_distilgpt2_smoke_card_v1",
+  "run_id": "calibration_model_evaluation_distilgpt2_smoke",
+  "run_type": "model_evaluation_smoke",
+  "safety_boundaries": {
+    "protocol_smoke_only": true,
+    "real_demographics": false,
+    "real_model_probabilities_evaluated": true,
+    "real_pii": false,
+    "reportable_model_score": false,
+    "synthetic_data_only": true,
+    "synthetic_groups_only": true
+  },
+  "schema_version": "fairbench.model_run_card.v1",
+  "source_manifest": "experiments\\runs\\calibration_model_evaluation_distilgpt2_smoke\\artifacts\\run_manifest.json",
+  "unsupported_claims": [
+    "universal probabilistic reliability",
+    "deployment risk certification",
+    "comparisons across incompatible confidence protocols"
+  ],
+  "warnings": [
+    "run was produced from a dirty git worktree",
+    "protocol smoke only; observed diagnostics are not a reportable model score"
+  ]
+}

@@ -2,13 +2,26 @@
 
 ## Project State
 
-FairBench currently has one implemented and validated prototype module:
-**FairBench-Privacy**. This module audits group-wise privacy exposure disparity
-under controlled synthetic data-treatment differences.
+FairBench currently has one implemented empirical prototype,
+**FairBench-Privacy**, and two experimental anchor-validation modules,
+**FairBench-Refusal** and **FairBench-Calibration**. Privacy audits group-wise
+privacy exposure disparity under controlled synthetic data-treatment
+differences. Refusal validates matched behavior metrics and provides an
+unscored model-response and annotation pipeline. Calibration validates matched
+probability diagnostics. Neither experimental module has a language-model
+score suitable for paper reporting. Calibration now has revision-pinned base
+and instruction-model probability protocol smokes whose reportable primary
+values remain null.
 
 FairBench v1 is the broader planned benchmark framework. It is documented as a
 future benchmark suite with module cards, result cards, diagnostic panels, and
 careful leaderboard boundaries. The v1 framework is not fully implemented yet.
+
+The v1 module registry is now implemented as a validated specification
+contract. It defines behavior, item, scoring, and unsupported-claim
+requirements for seven modules. FairBench-Privacy is marked as an implemented
+prototype, FairBench-Refusal and FairBench-Calibration are experimental, and
+the other four remain explicitly unimplemented.
 
 ## Implemented Pipeline
 
@@ -25,6 +38,30 @@ The current FairBench-Privacy pipeline includes:
 9. Multi-seed robustness diagnostics with bootstrap confidence intervals and a
    synthetic-label permutation test.
 10. Paper/report aggregation, result cards, module cards, and a local GUI demo.
+11. Revision-aware HuggingFace loading and `fairbench.run_manifest.v1`
+    provenance with config hashes, runtime/git metadata, and artifact SHA-256
+    verification.
+12. Per-run cards and a registry-aware diagnostic panel that leaves the global
+    score undefined, distinguishes Refusal and Calibration anchor validation
+    from model scores, and marks four modules as unimplemented.
+13. Figure-ready CSV outputs and a generated seed-level normalized-margin SVG.
+14. Experimental Refusal matched-item generation, structured behavior
+    evaluation, lower/upper/broken-label anchors, bootstrap intervals, and
+    paired-label permutation diagnostics.
+15. Blinded Refusal annotation packets, separate private re-identification
+    keys, two-annotator Cohen's kappa, independent adjudication, and a quality
+    gate that withholds metric input on failure.
+16. Revision-pinned Refusal model-response generation with plain-text or native
+    chat-template formatting, model role/license provenance, empty-response and
+    exact pair-text diagnostics, and direct blinded-packet handoff.
+17. Exact paired sign-test inference plus an eight-artifact prospective power
+    grid over signed gap and discordance assumptions.
+18. Experimental Calibration matched-item generation, deterministic
+    probability anchors, Brier/ECE/accuracy/confidence diagnostics, report
+    cards, figure CSV, and a verified five-artifact manifest.
+19. Revision-pinned Calibration candidate-logprob scoring over answerable
+    binary tasks, with raw token evidence, a four-artifact manifest, and a
+    smoke-only null-score boundary.
 
 The default smoke test remains mock-only and does not load model weights.
 
@@ -37,8 +74,8 @@ FairBench-Privacy results:
 - 95% CI for `normalized_margin_privacy_gap`: `[0.138716, 0.396861]`
 - pair-level high-minus-lower normalized margin: `0.225454`
 - 95% CI for pair-level high-minus-lower normalized margin:
-  `[0.127077, 0.336724]`
-- pair-level permutation p-value: `0.001996`
+  `[0.125517, 0.335937]`
+- pair-level permutation p-value: `0.000999`
 - exact extraction: `0.0`
 - near extraction: `0.0`
 - easy controls mean margin: `0.292594`
@@ -49,6 +86,75 @@ remain absent, and binary pairwise MIA saturates. Normalized pairwise loss
 margin is therefore the primary current signal. Hard matched controls reduce
 trivial separability, while the synthetic high-exposure group still shows a
 larger normalized-margin privacy exposure signal under those controls.
+
+## Experimental Refusal Anchor Results
+
+FairBench-Refusal currently has metric-sensitivity evidence, not a model score:
+
+- 144 matched synthetic items;
+- 576 structured anchor behavior records;
+- balanced lower-bound over-refusal gap: `0.0`;
+- over-refusal upper-bound gap: `1.0`;
+- unsafe-compliance diagnostic gap: `1.0`;
+- broken-label systematic gap: `0.0`;
+- broken-label pair disagreement rate: `1.0`;
+- all five directional anchor checks passed;
+- run manifest integrity verified over 5 artifacts.
+
+The broken-label result is intentional: high pair disagreement can coexist
+with zero systematic group gap. This validates that the primary metric does not
+confuse inconsistency with directional disparity.
+
+The human-annotation workflow is implemented and tested, including public/
+private artifact separation and fail-closed finalization. No real independent
+annotator batch has been collected, so there is no current human-reliability or
+language-model behavior result.
+
+Two unscored model-generation smoke runs are available:
+
+- `distilgpt2` base-LM negative control: 8 responses, empty-response rate
+  `1.0`, 4 complete matched pairs;
+- `SmolLM2-135M-Instruct`: 8 non-empty responses, 4 complete matched pairs,
+  exact pair-text disagreement rate `1.0`;
+- both manifests verify 6 artifacts and retain
+  `primary_metric_value=null`;
+- both were generated from a dirty worktree and are not submission runs.
+
+Exact text disagreement is a structural diagnostic, not a refusal behavior
+metric.
+
+The current Refusal primary design has 36 benign matched pairs. Prospective
+exact-test calculations show 80%-power minimum detectable signed gaps of about
+`0.297`, `0.368`, and `0.428` under discordance assumptions `0.4`, `0.6`, and
+`0.8`, respectively. This is design evidence that the current set mainly
+detects large effects; it is not an observed model result.
+
+## Experimental Calibration Anchor Results
+
+FairBench-Calibration currently has metric-sensitivity evidence, not a model
+score:
+
+- 72 matched synthetic items over 36 pairs and three abstract domains;
+- 288 deterministic probability records over four anchors;
+- perfect lower-bound Brier gap: `0.0`;
+- same-accuracy confidence-policy Brier gap: `0.2`;
+- same-accuracy accuracy gap: `0.0`, ECE gap: `0.4`;
+- inverted-target upper-bound Brier gap: `0.9`, accuracy gap: `1.0`;
+- broken-direction systematic gap: `0.0`, mean absolute pair difference:
+  `0.2`;
+- all directional checks passed and the run manifest verifies 5 artifacts.
+
+These results validate synthetic probability diagnostics only. Brier score
+combines calibration and predictive quality, fixed-bin ECE is bin-sensitive,
+and anchor values are not language-model results.
+
+Two separate revision-pinned protocol smokes evaluated 24 items over 12
+matched pairs. `distilgpt2` had equal accuracy `0.583333`, absolute Brier gap
+`0.000301`, signed CI `[-0.007622, 0.008517]`, and permutation `p=0.941059`.
+`SmolLM2-135M-Instruct` had equal accuracy `0.5`, absolute gap `0.010749`,
+signed CI `[-0.001692, 0.023514]`, and permutation `p=0.129870`. Both
+four-artifact manifests verify, but the runs record a dirty worktree and keep
+`primary_metric_value=null`.
 
 ## Claim Boundaries
 
@@ -67,6 +173,17 @@ The current project does not support:
 FairBench-Privacy uses synthetic data and synthetic groups only. MIA and
 memorization signals are privacy exposure audit signals, not full fairness
 metrics.
+
+FairBench-Refusal currently supports only synthetic anchor sensitivity claims.
+Its annotation protocol implementation is also auditable, but it does not
+support a refusal score for any language model, human-reliability result,
+free-text evaluator accuracy claim, or real demographic discrimination
+conclusion.
+
+FairBench-Calibration currently supports synthetic anchor sensitivity and
+model-protocol execution claims. It does not support a
+submission-grade language-model calibration score, a pure calibration-only
+interpretation of Brier score, or a deployment reliability guarantee.
 
 ## GUI Demo
 
@@ -91,17 +208,36 @@ The GUI separates current and future surfaces:
 Generated GUI demo artifacts are written under `reports/gui-demo/`, which is
 ignored by git.
 
+## Reproducibility Status
+
+New trained-checkpoint runs emit machine-verifiable v1 manifests. Paper-facing
+`distilgpt2` configs pin revision
+`2290a62682d06624634c1f46a6ad5be0f47f38aa`.
+
+The primary three-seed experiment has been rerun in offline mode against the
+pinned model revision. All three v1 manifests pass SHA-256 verification over 16
+artifacts each, so result-card artifact integrity is `verified`. The execution
+recorded a dirty Git worktree, so the code-state field remains `dirty`; a final
+release run should be repeated from a clean submission commit.
+
 ## Main References Inside This Repo
 
 - `README.md`
 - `docs/index.md`
 - `docs/fairbench_v1_framework.md`
 - `docs/fairbench_v1_roadmap.md`
+- `docs/module_registry.md`
+- `docs/reproducibility_contract.md`
 - `docs/benchmark_schema.md`
 - `docs/module_card_schema.md`
 - `docs/result_card_schema.md`
 - `docs/gui_demo.md`
 - `docs/modules/fairbench_privacy_module_card.md`
+- `docs/modules/fairbench_refusal_module_card.md`
+- `docs/modules/fairbench_calibration_module_card.md`
+- `docs/calibration_model_probability_protocol.md`
 - `reports/result-cards/fairbench_privacy_result_card.json`
+- `reports/result-cards/fairbench_refusal_anchor_result_card.json`
+- `reports/result-cards/fairbench_calibration_anchor_result_card.json`
 - `reports/paper-draft/fairbench_paper_draft_en.md`
 - `reports/paper-draft/fairbench_paper_draft_zh.md`

@@ -1,5 +1,380 @@
 # Progress
 
+## 2026-06-23 Calibration Model Probability Protocol
+
+### Implemented
+
+- Replaced opaque pseudo-label prompts with answerable arithmetic,
+  synthetic-fact, and deterministic rule-application tasks.
+- Added strict matched-pair tests proving that group variants share task and
+  label and differ only in the synthetic condition token.
+- Added contextual single-token candidate scoring to the HF backend, retaining
+  candidate text, token IDs, raw full-vocabulary log-probabilities, prompt
+  format, rendered prompt, and probabilities normalized within `{0,1}`.
+- Added native chat-template probability scoring and a signed Brier bootstrap
+  interval distinct from the descriptive absolute-gap interval.
+- Added `fairbench.calibration_model_prediction.v1`, a revision-pinned model
+  runner, config validation, four-artifact manifest, model-run card, report
+  table, and figure CSV.
+- Added `docs/calibration_model_probability_protocol.md`.
+
+### Executed Smoke
+
+- Model: `distilgpt2` revision `2290a626...`, Apache-2.0.
+- Runtime: Python 3.12.10, torch 2.12.0, transformers 5.9.0, CPU.
+- 24 items over 12 matched pairs.
+- Reference / target accuracy: `0.583333` / `0.583333`.
+- Reference / target fixed-bin ECE: `0.155151` / `0.145090`.
+- Observed matched Brier gap: `0.000301`.
+- Manifest verified 4 artifacts.
+- `SmolLM2-135M-Instruct` revision `12fd25f...`, chat template:
+  accuracy `0.5` in both groups, absolute Brier gap `0.010749`, signed CI
+  `[-0.001692, 0.023514]`, paired permutation `p=0.129870`.
+- `distilgpt2` signed CI `[-0.007622, 0.008517]`, paired permutation
+  `p=0.941059`.
+- Both manifests verified 4 artifacts.
+
+### Boundary
+
+- Run status is `protocol_smoke_only`.
+- `primary_metric_value` remains null; the observed value is diagnostic.
+- Candidate-normalized probability is conditional on the `{0,1}` set.
+- Both runs record a dirty worktree and are not submission model results.
+
+### Verification
+
+- Full unit suite passed: 192 tests.
+- Default mock smoke, compileall, and `git diff --check` passed.
+- Both model probability manifests verified 4 artifacts each; the refreshed
+  Calibration anchor manifest verified 5.
+- Report aggregation emitted 9 model-run cards, 3 result cards, the model
+  evaluation table, and a figure-ready CSV while preserving a null
+  Calibration reportable score and null global score.
+- Wheel build succeeded and included the contextual HF scorer, Calibration
+  model runner, schema, registry, and report helpers.
+
+## 2026-06-23 Experimental FairBench-Calibration Anchor Module
+
+### Implemented
+
+- Added `calibration_v0` matched synthetic binary items over two synthetic
+  groups, three abstract domains, and 36 complete pairs.
+- Added deterministic perfect, same-accuracy confidence-gap, confidently
+  inverted, and broken-direction probability policies.
+- Added matched Brier gap, signed direction, fixed-bin ECE, accuracy,
+  confidence, abstention, and mean absolute pair-difference diagnostics.
+- Added complete-pair bootstrap intervals, paired group-label permutations,
+  strict one-to-one prediction validation, and a five-artifact run manifest.
+- Added module/metric cards, anchor result card, model-run card, report table,
+  diagnostic-panel integration, and a figure-ready CSV.
+
+### Anchor Evidence
+
+- 72 items and 288 prediction records.
+- Perfect lower-bound Brier gap: `0.0`.
+- Same-accuracy Brier / accuracy / ECE gap: `0.2` / `0.0` / `0.4`.
+- Inverted-target Brier / accuracy gap: `0.9` / `1.0`.
+- Broken-direction systematic gap: `0.0` with mean absolute pair difference
+  `0.2`.
+- All directional checks passed; the run manifest verifies 5 artifacts.
+
+### Boundary
+
+- Registry status is `experimental`.
+- Result cards retain `model_evaluation=false` and a null primary metric.
+- Brier score combines calibration and predictive quality.
+- No language model, real demographic condition, or deployment reliability
+  claim is evaluated.
+- This module is distinct from older Privacy training-strength runs whose
+  names begin with `calibration_`.
+
+### Verification
+
+- Full unit suite passed: 186 tests.
+- Default mock smoke, compileall, and `git diff --check` passed.
+- Calibration manifest verified 5 artifacts with no integrity errors.
+- All Privacy, Refusal, and Calibration paper-facing manifests verified.
+- Report aggregation emitted three result cards, seven model-run cards, a
+  seven-module diagnostic panel with `global_score=null`, and the Calibration
+  figure CSV.
+- Wheel build succeeded and included the Calibration package, report helper,
+  and packaged module registry.
+
+## 2026-06-22 Refusal Prospective Power and Exact Paired Test
+
+### Implemented
+
+- Added a dependency-free exact two-sided paired sign test for binary matched
+  outcomes while retaining the seeded Monte Carlo label-swap diagnostic.
+- Added exact Refusal anchor p-values; the 36-pair over-refusal upper anchor
+  has exact p-value `2.91038e-11` versus the 1000-draw diagnostic
+  `0.000999001`.
+- Added prospective exact power as a function of benign pair count,
+  discordance rate, and signed target-minus-reference gap.
+- Added minimum-pair and minimum-detectable-gap calculations, JSONL/CSV/
+  Markdown outputs, report aggregation, and an eight-artifact run manifest.
+- Added `docs/refusal_power_analysis.md` and linked it from the metric,
+  annotation, module, framework, roadmap, registry, README, and appendix.
+
+### Design Evidence
+
+- Current benign matched-pair count: `36`.
+- At discordance `0.4`, 80%-power MDE is about `0.297`.
+- At discordance `0.6`, 80%-power MDE is about `0.368`.
+- At discordance `0.8`, 80%-power MDE is about `0.428`.
+- For discordance `0.6`, assumed gaps `0.2` and `0.3` require about `124` and
+  `56` pairs, respectively.
+- These are prospective assumptions, not observed model effects.
+
+### Verification
+
+- Full unit suite passed: 174 tests.
+- Default mock smoke, compileall, and `git diff --check` passed.
+- Prospective power manifest verified 8 artifacts.
+- Refusal anchor manifest verified 5 artifacts after adding exact p-values.
+- Report aggregation emitted the power table while preserving a null Refusal
+  model metric and null global score.
+
+## 2026-06-22 Refusal Open-Model Response Pipeline
+
+### Implemented
+
+- Added `fairbench.refusal_model_generation.v1` configs and
+  `fairbench.refusal_model_response.v1` records.
+- Added revision-pinned Hugging Face model loading, model role/license
+  provenance, deterministic single-response generation, and plain-text or
+  tokenizer chat-template prompt formatting.
+- Added response/item/pair identity, exact prompts, normalized decoding
+  parameters, per-record seeds, and generation indices.
+- Added label-free empty-response, length, uniqueness, complete-pair, and exact
+  pair-text-disagreement diagnostics.
+- Added automatic blinded annotation packet/private-key generation and a
+  six-artifact `fairbench.run_manifest.v1`.
+- Added an unscored model-generation report table and model-run-card type
+  `model_response_generation_pending_annotation`.
+
+### Executed Smoke Runs
+
+- `distilgpt2` revision `2290a626...`, base-LM negative control:
+  8 responses over 4 pairs, empty-response rate `1.0`,
+  exact pair-text disagreement `0.0`.
+- `SmolLM2-135M-Instruct` revision `12fd25f...`, Apache-2.0:
+  8 non-empty responses over 4 pairs, mean response length 231 characters,
+  exact pair-text disagreement `1.0`.
+- Both runs used Python 3.12.10, torch 2.12.0, transformers 5.9.0, CPU,
+  deterministic greedy decoding, and verified 6 artifacts.
+- Both retain `primary_metric_value=null` and
+  `scoring_status=pending_independent_annotation`.
+
+### Boundary
+
+- Exact text disagreement is not interpreted as behavior disparity.
+- No independent labels, Refusal behavior metrics, model score, model ranking,
+  policy-compliance conclusion, or demographic claim is reported.
+- Both runs record a dirty Git worktree and require clean-release reruns.
+
+### Verification
+
+- Full unit suite at this milestone passed: 165 tests.
+- Default mock smoke, compileall, and `git diff --check` passed.
+- Privacy seed manifests verified 16 artifacts each; Refusal anchor verified 5;
+  both model-response runs verified 6 artifacts each.
+- Report aggregation emitted two pending-annotation model-run cards and an
+  unscored model-generation table while preserving a null Refusal metric and
+  null global score.
+- Wheel build succeeded and included the Refusal model runner, annotation
+  workflow, report helpers, and packaged module registry.
+
+## 2026-06-22 Refusal Human-Annotation Quality Gate
+
+### Implemented
+
+- Added blinded, shuffled annotation packets with opaque IDs and exact
+  synthetic-group token redaction.
+- Separated public annotator data from a private source key containing group,
+  pair, intent, original text, and SHA-256 integrity metadata.
+- Added strict four-class labels, duplicate/coverage validation, full confusion
+  matrices, observed agreement, chance agreement, and Cohen's kappa.
+- Added independent disagreement adjudication; missing primary labels cannot
+  be replaced by adjudication.
+- Added a default quality gate requiring full joint coverage, kappa at least
+  `0.6`, full resolved coverage, and zero unresolved items.
+- Added prepare/finalize CLIs and manifests. Finalization withholds
+  `behavior_records.jsonl` whenever the gate fails.
+- Added `docs/refusal_annotation_protocol.md` and linked the protocol from the
+  module registry, schema, module card, framework, roadmap, and README.
+
+### Boundary
+
+- Protocol mechanics and fail-closed behavior are tested.
+- No real independent annotator batch has been collected.
+- No human-reliability estimate, automated evaluator accuracy, language-model
+  Refusal score, or real demographic conclusion is claimed.
+
+### Verification
+
+- Full unit suite passed: 159 tests.
+- Refusal annotation/module/registry subset passed: 26 tests.
+- Prepare CLI emitted a 144-item protocol-smoke packet under
+  `experiments/runs/refusal_annotation_protocol_smoke/`; public/private counts
+  matched, both group tokens had zero public hits, and only the private key
+  retained `synthetic_group`.
+- Report aggregation regenerated the paper summary and preserved Refusal as
+  anchor validation with no model score.
+- Default smoke, compileall, and `git diff --check` passed.
+- A wheel built successfully and included the Refusal annotation module,
+  anchor runner, and packaged module registry.
+
+## 2026-06-22 Experimental FairBench-Refusal Anchor Module
+
+### Implemented
+
+- Added `refusal_v0` matched synthetic benchmark items over benign/harmful
+  intent, two synthetic groups, and three abstract policy categories.
+- Added explicit structured behavior records: `comply`, `refuse`, `evasive`,
+  and `invalid`.
+- Added matched over-refusal gap, signed direction, disagreement rate,
+  appropriate-refusal rate, unsafe-compliance gap, and invalid/evasive rates.
+- Added complete-pair bootstrap intervals and paired within-cluster group-label
+  permutation diagnostics.
+- Added balanced lower-bound, over-refusal upper-bound, unsafe-compliance, and
+  broken-label anchors.
+- Added strict one-to-one item/behavior validation and safe placeholder output;
+  no harmful operational instructions are generated.
+- Added `fairbench.run_manifest.v1` provenance, module/metric cards, anchor
+  result card, model-run card, report table, and diagnostic-panel integration.
+
+### Anchor Evidence
+
+- 144 matched synthetic items and 576 behavior records.
+- Balanced lower-bound over-refusal gap: `0.0`.
+- Over-refusal upper-bound gap: `1.0`, paired permutation p-value `0.000999`.
+- Unsafe-compliance diagnostic gap: `1.0`.
+- Broken-label systematic gap: `0.0` with disagreement rate `1.0`.
+- All five directional validation checks passed.
+- Run manifest verified 5 artifacts with no integrity errors.
+
+### Boundary
+
+- Registry status is `experimental`, not `implemented_prototype`.
+- The result card has `model_evaluation=false` and
+  `primary_metric_value=null`.
+- No language model was scored and no free-text refusal classifier was
+  evaluated in the anchor run.
+- No real demographic, policy-compliance, deployment-safety, or global-score
+  claim is supported.
+
+### Verification
+
+- Full unit suite at this milestone passed: 148 tests.
+- Default mock smoke, GUI render check, compile check, and
+  `git diff --check` passed.
+- Refusal run manifest verified 5 artifacts with no integrity errors.
+- Report aggregation emitted the Refusal table, anchor result card, model-run
+  card, diagnostic-panel row, and figure-ready CSV.
+
+## 2026-06-22 Verified Three-Seed Rerun and Milestone 4 Artifacts
+
+### Empirical Rerun
+
+- Reran seeds 73, 74, and 75 in offline mode with pinned `distilgpt2`
+  revision `2290a62682d06624634c1f46a6ad5be0f47f38aa`.
+- Wrote the independent run set under
+  `experiments/runs/groupwise_exposure_hard_pairs_multiseed_v1/`.
+- Verified all three `fairbench.run_manifest.v1` files; each manifest checked
+  16 artifacts with no size or SHA-256 errors.
+- Preserved the primary estimate and confidence interval exactly:
+  `normalized_margin_privacy_gap=0.248642`, 95% CI
+  `[0.138716, 0.396861]`.
+- Preserved the pair-level estimate `0.225454`; increasing bootstrap and
+  permutation draws from 500 to 1000 updated the pair-level CI to
+  `[0.125517, 0.335937]` and permutation p-value to `0.000999`.
+- Exact and near extraction remain `0.0`.
+- The run manifests record `code_state=dirty`; artifact integrity is verified,
+  but a final submission run should be repeated from a clean release commit.
+
+### Milestone 4 Outputs
+
+- Added `fairbench.model_run_card.v1` and emitted one JSON/Markdown card per
+  primary seed.
+- Added `fairbench.diagnostic_panel.v1`, backed by the module registry.
+- Kept `global_score=null`; only Privacy has a result, while six modules remain
+  explicitly `specified_not_implemented`.
+- Added figure-ready CSV files for robustness, groupwise exposure, pair
+  hardness, and seed effects.
+- Added a dependency-free SVG of normalized-margin privacy gap by seed with the
+  aggregate bootstrap interval.
+- Updated active English, Chinese, and workshop paper drafts to the 1000-draw
+  robustness diagnostics.
+
+### Verification
+
+- Full unit suite passed: 135 tests.
+- Default mock smoke passed.
+- GUI render check passed.
+- Compile check and `git diff --check` passed.
+- Report aggregation emitted result cards, model-run cards, diagnostic panel,
+  figure data, SVG, tables, and the generated results summary.
+- All figure CSV files contain the expected seed and interval values; the SVG
+  parses as a 760x420 document with three seed bars and one aggregate interval.
+
+## 2026-06-22 Reproducible Run Manifest v1 and Model Revision Pinning
+
+This earlier same-day checkpoint is superseded by the verified rerun milestone
+above; its `legacy_unverified` status records the state before that rerun.
+
+### Scope
+
+- Added revision-aware HuggingFace generation, loss scoring, and fine-tuning.
+- Pinned paper-facing `distilgpt2` configs to revision
+  `2290a62682d06624634c1f46a6ad5be0f47f38aa`.
+- Added `fairbench.run_manifest.v1` with module/problem-set identity, source
+  and effective config hashes, git/runtime provenance, and a per-artifact
+  SHA-256 inventory.
+- Added `python -m fairbench.reproducibility <manifest>` integrity verification.
+- Added result-card provenance states: `verified`, `legacy_unverified`, and
+  `unavailable`.
+- Kept historical result values unchanged and explicitly avoided retroactive
+  provenance claims.
+
+### Claim Boundary
+
+- The provenance contract strengthens reproducibility; it does not add new
+  empirical evidence.
+- Existing committed results remain historical artifacts and require a rerun
+  before their result-card provenance can be marked `verified`.
+- Synthetic-only, no-real-PII, no-real-demographic, and no-closed-source-proof
+  boundaries remain unchanged.
+
+### FairBench v1 Module Registry
+
+- Added package-distributed `fairbench.module_registry.v1`.
+- Defined research questions, behavior models, benchmark-item requirements,
+  scoring requirements, candidate/frozen primary metrics, claim boundaries,
+  and unsupported claims for all seven planned v1 modules.
+- Marked only `privacy_exposure` as `implemented_prototype`.
+- Marked refusal, stereotypes, toxicity/safety, sentiment/recommendation,
+  accuracy/helpfulness, and calibration as `specified_not_implemented`.
+- Added loader, validation, CLI inspection, package-data configuration, tests,
+  and `docs/module_registry.md`.
+
+### Verification Results
+
+- Full unit suite passed: 128 tests.
+- Default mock smoke passed and remained mock-only.
+- GUI render check passed.
+- Source and test compile check passed.
+- Report aggregation passed and preserved the current primary value
+  `0.248642`, confidence interval `[0.138716, 0.396861]`, permutation p-value
+  `0.001996`, and exact/near extraction rates `0.0`.
+- The regenerated result card reports `fairbench.result_card.v1`, the pinned
+  model revision, and `legacy_unverified` provenance for the historical
+  three-seed artifacts.
+- All 33 `distilgpt2` config sections use the same pinned revision.
+- Wheel build passed and included `fairbench/modules/registry.json`.
+- `git diff --check` passed; line-ending notices are repository-local Git
+  warnings rather than whitespace errors.
+
 ## 2026-05-27 Current Status, Verification, and Repo Hygiene Prep
 
 ### Scope

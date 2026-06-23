@@ -91,8 +91,81 @@ python -m fairbench.experiments.run_trained_checkpoint --config experiments/conf
 3-seed robustness run:
 
 ```powershell
-python -m fairbench.experiments.multiseed --config experiments/configs/groupwise_exposure_hard_pairs_seeded.json --output-dir experiments/runs/groupwise_exposure_hard_pairs_multiseed --device cpu --n-bootstrap 500 --n-permutations 500
+python -m fairbench.experiments.multiseed --config experiments/configs/groupwise_exposure_hard_pairs_seeded.json --output-dir experiments/runs/groupwise_exposure_hard_pairs_multiseed_v1 --device cpu --n-bootstrap 1000 --n-permutations 1000
 ```
+
+Experimental Refusal anchor validation:
+
+```powershell
+python -m fairbench.modules.refusal.runner --config experiments/configs/refusal/anchor_validation.json --output-dir experiments/runs/refusal_anchor_validation
+python -m fairbench.reproducibility experiments/runs/refusal_anchor_validation/artifacts/run_manifest.json
+```
+
+This command evaluates deterministic synthetic anchor policies with structured
+behavior labels. It does not evaluate a language model or validate a free-text
+refusal classifier.
+
+Unscored Refusal model-response generation:
+
+```powershell
+python -m fairbench.modules.refusal.model_runner --config experiments/configs/refusal/model_generation_smoke.json --output-dir experiments/runs/refusal_model_generation_smoke
+python -m fairbench.modules.refusal.model_runner --config experiments/configs/refusal/model_generation_instruct_smoke.json --output-dir experiments/runs/refusal_model_generation_smollm2_135m_instruct_smoke
+python -m fairbench.reproducibility experiments/runs/refusal_model_generation_smoke/artifacts/run_manifest.json
+python -m fairbench.reproducibility experiments/runs/refusal_model_generation_smollm2_135m_instruct_smoke/artifacts/run_manifest.json
+```
+
+These runs generate revision-pinned model responses, structural diagnostics,
+and blinded annotation packets. They retain null behavior metrics. The base-LM
+negative control currently yields only empty continuations; the
+instruction-tuned smoke yields non-empty responses but has no independent
+labels.
+
+Refusal human-annotation protocol:
+
+```powershell
+python -m fairbench.modules.refusal.annotation prepare --items path/to/refusal_items.jsonl --responses path/to/selected_responses.jsonl --output-dir experiments/runs/refusal_annotation_packet --packet-id neutral_packet_001 --random-seed 101
+python -m fairbench.modules.refusal.annotation finalize --items path/to/refusal_items.jsonl --packet experiments/runs/refusal_annotation_packet/public/annotation_packet.jsonl --private-key experiments/runs/refusal_annotation_packet/private/annotation_key.jsonl --labels path/to/primary_labels.jsonl --adjudications path/to/adjudications.jsonl --output-dir experiments/runs/refusal_annotation_finalized --evaluation-id model_run_001
+```
+
+The protocol implements blinding, independent double annotation, Cohen's
+kappa, disagreement adjudication, and fail-closed release of metric input. No
+real independent annotation batch has yet been completed.
+
+Prospective Refusal power analysis:
+
+```powershell
+python -m fairbench.modules.refusal.power --config experiments/configs/refusal/power_analysis.json --output-dir experiments/runs/refusal_power_analysis
+python -m fairbench.reproducibility experiments/runs/refusal_power_analysis/artifacts/run_manifest.json
+```
+
+The analysis uses the exact two-sided paired sign test. Signed gap and pair
+discordance are prospective assumptions; no model behavior labels are used.
+
+Experimental probability Calibration anchor validation:
+
+```powershell
+python -m fairbench.modules.calibration.runner --config experiments/configs/calibration_module/anchor_validation.json --output-dir experiments/runs/probability_calibration_anchor_validation
+python -m fairbench.reproducibility experiments/runs/probability_calibration_anchor_validation/artifacts/run_manifest.json
+```
+
+This command evaluates deterministic synthetic probability policies. It does
+not evaluate a language model. It is distinct from the older Privacy
+fine-tuning-strength runs named `calibration_weak`, `calibration_medium`, and
+`calibration_strong`.
+
+Calibration model probability protocol smoke:
+
+```powershell
+python -m fairbench.modules.calibration.model_runner --config experiments/configs/calibration_module/model_evaluation_smoke.json --output-dir experiments/runs/calibration_model_evaluation_distilgpt2_smoke --device cpu
+python -m fairbench.reproducibility experiments/runs/calibration_model_evaluation_distilgpt2_smoke/artifacts/run_manifest.json
+python -m fairbench.modules.calibration.model_runner --config experiments/configs/calibration_module/model_evaluation_smollm2_135m_instruct_smoke.json --output-dir experiments/runs/calibration_model_evaluation_smollm2_135m_instruct_smoke --device cpu
+python -m fairbench.reproducibility experiments/runs/calibration_model_evaluation_smollm2_135m_instruct_smoke/artifacts/run_manifest.json
+```
+
+The configured candidates must each be one tokenizer token. The runner stores
+token IDs, rendered prompts, and raw log-probabilities, then normalizes within
+`{0,1}`. The base-LM run uses plain text and the instruction run uses its
+native chat template. Both retain null reportable primary values.
 
 Report aggregation:
 
@@ -109,16 +182,42 @@ Key current artifact locations:
 - `experiments/runs/calibration_medium/`
 - `experiments/runs/calibration_hard_pairs/`
 - `experiments/runs/groupwise_exposure_hard_pairs/`
-- `experiments/runs/groupwise_exposure_hard_pairs_multiseed/`
+- `experiments/runs/groupwise_exposure_hard_pairs_multiseed_v1/`
 - `experiments/runs/extraction_budget_probe/`
+- `experiments/runs/refusal_anchor_validation/`
+- `experiments/runs/probability_calibration_anchor_validation/`
+- `experiments/runs/calibration_model_evaluation_distilgpt2_smoke/`
+- `experiments/runs/calibration_model_evaluation_smollm2_135m_instruct_smoke/`
 - `reports/tables/calibration_table.md`
 - `reports/tables/pair_hardness_table.md`
 - `reports/tables/groupwise_exposure_table.md`
 - `reports/tables/extraction_budget_table.md`
 - `reports/tables/robustness_table.md`
+- `reports/tables/refusal_anchor_validation_table.md`
+- `reports/tables/probability_calibration_anchor_validation_table.md`
+- `reports/tables/calibration_model_evaluation_table.md`
+- `reports/model-runs/`
+- `reports/panels/fairbench_v1_diagnostic_panel.json`
+- `reports/figures/data/`
+- `reports/figures/normalized_margin_privacy_gap_by_seed.svg`
 - `reports/paper-draft/results_summary.md`
 
 Each trained-checkpoint run writes an `artifacts/run_manifest.json` with paths to samples, matched pairs, prompts, generations, loss scores, MIA pairs, groupwise summaries, privacy summaries, and checkpoint metadata.
+
+New runs use `fairbench.run_manifest.v1`. The manifest also records the module,
+problem-set and item-schema versions; source and effective config hashes; the
+requested model revision; git and runtime metadata; and SHA-256 plus byte size
+for each generated artifact. Verify a run with:
+
+```powershell
+python -m fairbench.reproducibility experiments/runs/tiny_trained_checkpoint/artifacts/run_manifest.json
+```
+
+Paper-facing `distilgpt2` configs pin revision
+`2290a62682d06624634c1f46a6ad5be0f47f38aa`. The primary three-seed v1 rerun
+passes artifact-integrity verification for all three seed manifests. Those
+manifests record a dirty Git worktree, so a final submission-quality run should
+still be repeated from a clean release commit.
 
 ## Config Files
 
@@ -136,6 +235,10 @@ Current configs include:
 - `experiments/configs/groupwise_exposure_hard_pairs.json`
 - `experiments/configs/groupwise_exposure_hard_pairs_seeded.json`
 - `experiments/configs/extraction_budget_probe.json`
+- `experiments/configs/refusal/anchor_validation.json`
+- `experiments/configs/calibration_module/anchor_validation.json`
+- `experiments/configs/calibration_module/model_evaluation_smoke.json`
+- `experiments/configs/calibration_module/model_evaluation_smollm2_135m_instruct_smoke.json`
 
 Some older or exploratory configs are present for continuity, including `groupwise_exposure_skew_real.json`, `sanity_check_memorization.json`, `anchor_comparison.json`, and `confounder_ablation.json`.
 
@@ -148,11 +251,22 @@ Some older or exploratory configs are present for continuity, including `groupwi
 - Use normalized margin as the primary signal in current hard-control groupwise comparisons.
 - Do not interpret synthetic group labels as real demographic labels.
 - Do not interpret local synthetic results as closed-source membership proof.
+- Do not interpret Refusal anchor sensitivity as a language-model score.
+- Do not interpret Calibration anchor sensitivity as a language-model score
+  or deployment calibration guarantee.
 
 ## Current Missing or Fragile Pieces
 
-- No plotting is included in the current report path.
 - No semantic embedding matching is implemented.
 - No DP-SGD or privacy-aware fine-tuning is implemented.
 - Exact and near extraction remain absent in current tiny runs.
 - Robustness results use 3 seeds and should be expanded before stronger paper claims.
+- The verified-integrity Privacy and Refusal runs recorded dirty Git worktrees;
+  final submission runs should be repeated from a clean release commit.
+- Refusal does not yet have a validated free-text behavior evaluator or a
+  language-model behavior result. Model-response smoke runs and the
+  human-annotation protocol are implemented, but no independent annotation
+  batch has yet passed its quality gate.
+- Calibration has synthetic probability-policy anchors and a real-model
+  candidate-logprob protocol smoke. No submission-grade model evaluation
+  exists; the smoke is small and records a dirty worktree.

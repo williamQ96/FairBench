@@ -37,7 +37,7 @@ It displays the current FairBench-Privacy result-card values:
 
 - normalized margin privacy gap: `0.248642`
 - 95% CI: `[0.138716, 0.396861]`
-- permutation p-value: `0.001996`
+- permutation p-value: `0.000999`
 - exact extraction: `0.0`
 - near extraction: `0.0`
 - easy controls mean margin: `0.292594`

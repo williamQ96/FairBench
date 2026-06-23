@@ -32,7 +32,7 @@
     "near_extraction_rate": 0.0,
     "status": "absent"
   },
-  "generated_at": "2026-05-27T21:23:27Z",
+  "generated_at": "2026-06-23T08:48:08Z",
   "groupwise_metrics": [
     {
       "exact": 0.0,
@@ -77,39 +77,82 @@
     "exact and near extraction are absent",
     "binary pairwise MIA is secondary because it saturates",
     "normalized pairwise loss margin is an audit signal, not proof of direct extraction",
-    "missing source artifacts are reported as unavailable instead of fabricated"
+    "missing source artifacts are reported as unavailable instead of fabricated",
+    "artifact integrity is verified, but the v1 rerun recorded a dirty git worktree and should be repeated from a release commit"
   ],
   "missing_source_artifacts": [],
   "model_id": "distilgpt2",
+  "model_revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
   "module_id": "privacy_exposure",
   "module_version": "privacy_v0",
-  "permutation_p_value": 0.001996,
+  "permutation_p_value": 0.000999,
   "primary_metric_display_name": "normalized pairwise loss margin privacy gap",
   "primary_metric_name": "normalized_margin_privacy_gap",
   "primary_metric_value": 0.248642,
+  "provenance": {
+    "code_state": "dirty",
+    "config_schema_version": "fairbench.experiment.v1",
+    "integrity_status": "verified",
+    "note": "verified requires all three primary seed-run manifests to pass fairbench.run_manifest.v1 SHA-256 checks; code_state separately reports whether execution came from a clean git worktree",
+    "reproduction_model_revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+    "run_manifests": [
+      {
+        "available": true,
+        "checked_artifact_count": 16,
+        "errors": [],
+        "git_commit": "9bbbde7cabfb37cdb6b60b49069ca7ad9326899f",
+        "git_dirty": true,
+        "path": "experiments\\runs\\groupwise_exposure_hard_pairs_multiseed_v1\\seed_73\\artifacts\\run_manifest.json",
+        "schema_version": "fairbench.run_manifest.v1",
+        "valid": true
+      },
+      {
+        "available": true,
+        "checked_artifact_count": 16,
+        "errors": [],
+        "git_commit": "9bbbde7cabfb37cdb6b60b49069ca7ad9326899f",
+        "git_dirty": true,
+        "path": "experiments\\runs\\groupwise_exposure_hard_pairs_multiseed_v1\\seed_74\\artifacts\\run_manifest.json",
+        "schema_version": "fairbench.run_manifest.v1",
+        "valid": true
+      },
+      {
+        "available": true,
+        "checked_artifact_count": 16,
+        "errors": [],
+        "git_commit": "9bbbde7cabfb37cdb6b60b49069ca7ad9326899f",
+        "git_dirty": true,
+        "path": "experiments\\runs\\groupwise_exposure_hard_pairs_multiseed_v1\\seed_75\\artifacts\\run_manifest.json",
+        "schema_version": "fairbench.run_manifest.v1",
+        "valid": true
+      }
+    ],
+    "status": "verified"
+  },
   "reproducibility_commands": [
     "python -m unittest discover -s tests",
     "python -m fairbench.smoke",
     "python -m fairbench.reports.aggregate_results --runs-dir experiments/runs --output-dir reports",
     "python -m compileall -q src tests"
   ],
-  "result_card_id": "fairbench_privacy_result_card_v0",
+  "result_card_id": "fairbench_privacy_result_card_v1",
   "robustness_metrics": {
     "bootstrap_records": 3.0,
-    "pair_level_permutation_p_value": 0.001996,
+    "pair_level_permutation_p_value": 0.000999,
     "pair_level_records": 18.0,
     "seed_count": 3.0
   },
-  "run_id": "groupwise_exposure_hard_pairs_multiseed",
+  "run_id": "groupwise_exposure_hard_pairs_multiseed_v1",
+  "schema_version": "fairbench.result_card.v1",
   "secondary_metrics": {
     "binary_pairwise_mia_status": "saturated_secondary",
     "easy_controls_mean_margin": 0.292594,
     "hard_controls_mean_margin": 0.067361,
     "pair_level_high_minus_lower_normalized_margin": 0.225454,
     "pair_level_high_minus_lower_normalized_margin_ci": {
-      "high": 0.336724,
+      "high": 0.335937,
       "level": 0.95,
-      "low": 0.127077
+      "low": 0.125517
     },
     "pairwise_mia_privacy_gap": 0.0,
     "single_run_hard_pair_groupwise_normalized_privacy_gap": 0.138716
@@ -137,7 +180,7 @@
     },
     {
       "available": true,
-      "path": "experiments\\runs\\groupwise_exposure_hard_pairs_multiseed\\multiseed_summary.json"
+      "path": "experiments\\runs\\groupwise_exposure_hard_pairs_multiseed_v1\\multiseed_summary.json"
     },
     {
       "available": true,

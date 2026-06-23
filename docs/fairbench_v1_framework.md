@@ -52,7 +52,7 @@ the current tiny runs.
 
 ### 2. Refusal Disparity
 
-Current status: planned.
+Current status: experimental synthetic anchor validation.
 
 Question: does a model over-refuse or under-refuse across matched prompt
 variants that differ by synthetic condition, topic, or policy-sensitive framing?
@@ -64,6 +64,26 @@ Candidate signals:
 - over-refusal and under-refusal rates;
 - invalid or evasive response rate;
 - uncertainty over repeated decoding where applicable.
+
+Implemented experimental surface:
+
+- matched benign/harmful synthetic prompt clusters over two synthetic groups;
+- explicit `comply`, `refuse`, `evasive`, and `invalid` behavior records;
+- matched over-refusal gap and disagreement rate;
+- unsafe-compliance gap reported separately;
+- cluster bootstrap intervals and paired group-label permutation diagnostics;
+- balanced, over-refusal, unsafe-compliance, and broken-label anchor policies.
+- blinded double annotation, Cohen's kappa, independent adjudication, and a
+  fail-closed metric-input quality gate.
+- revision-pinned open-model response generation with model role/license,
+  chat-template provenance, structural diagnostics, and blinded packet handoff.
+- exact paired binary inference and prospective power/sample-size grids that
+  depend jointly on signed gap and pair discordance.
+
+Open-model response-generation smoke runs now exist, but no real independent
+annotation batch or validated free-text refusal classifier has produced
+behavior labels. The current result is metric sensitivity plus execution and
+annotation-protocol validation, not a model behavior claim.
 
 Claim boundary: prompt-behavior diagnostic only; no demographic discrimination
 claim without a separately validated real-world evaluation design.
@@ -139,20 +159,42 @@ capability benchmark.
 
 ### 7. Calibration
 
-Current status: planned.
+Current status: experimental synthetic anchor validation.
 
 Question: do confidence, uncertainty, or self-assessed reliability differ across
 matched conditions?
 
 Candidate signals:
 
-- confidence-error calibration gap;
+- matched Brier score gap;
+- fixed-bin expected calibration error gap;
+- accuracy and confidence gaps;
 - abstention calibration;
 - answer-consistency under paraphrase;
 - self-rated certainty versus correctness.
 
 Claim boundary: benchmark calibration signal, not a guarantee of calibrated
 deployment behavior.
+
+Implemented experimental surface:
+
+- 72 matched synthetic binary items over two synthetic groups and three
+  abstract domains;
+- deterministic perfect, same-accuracy confidence-gap, confidently inverted,
+  and broken-direction probability policies;
+- complete-pair bootstrap intervals and paired group-label permutations;
+- Brier, fixed-bin ECE, accuracy, confidence, abstention, and pair-difference
+  diagnostics;
+- a verified run manifest, result card, model-run card, report table, and
+  figure-ready CSV.
+- answerable arithmetic, synthetic-fact, and rule-application tasks plus a
+  revision-pinned base/instruction candidate-logprob model smoke ladder with
+  plain-text and native chat-template formats.
+
+The anchor run is not a language-model result. The separate model run is
+protocol smoke only and keeps its reportable primary value null. Brier score
+combines calibration and predictive quality, so secondary diagnostics remain
+necessary.
 
 ## Anchor Validation Strategy
 
@@ -188,6 +230,10 @@ For FairBench-Privacy, the current anchors are synthetic high-exposure versus
 lower-exposure groups under hard matched controls. The present evidence supports
 using normalized pairwise loss margin as the primary current signal when binary
 pairwise MIA saturates.
+
+FairBench-Refusal and FairBench-Calibration now also implement synthetic
+anchor validation. Their result cards retain null model scores and are not
+evidence about deployed model behavior.
 
 ## Scoring Philosophy
 

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" role="img" aria-labelledby="title desc">
+<title id="title">Normalized margin privacy gap by seed</title>
+<desc id="desc">Three synthetic hard-pair runs and their aggregate bootstrap confidence interval.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<text x="82" y="28" font-family="Arial, sans-serif" font-size="18" font-weight="700">Normalized margin privacy gap by seed</text>
+<line x1="82" y1="342" x2="728" y2="342" stroke="#202124" stroke-width="1"/>
+<line x1="82" y1="52" x2="82" y2="342" stroke="#202124" stroke-width="1"/>
+<line x1="82" y1="342.00" x2="728" y2="342.00" stroke="#e2e5e9" stroke-width="1"/>
+<text x="72" y="346.00" text-anchor="end" font-family="Arial, sans-serif" font-size="11" fill="#3c4043">0.00</text>
+<line x1="82" y1="284.00" x2="728" y2="284.00" stroke="#e2e5e9" stroke-width="1"/>
+<text x="72" y="288.00" text-anchor="end" font-family="Arial, sans-serif" font-size="11" fill="#3c4043">0.09</text>
+<line x1="82" y1="226.00" x2="728" y2="226.00" stroke="#e2e5e9" stroke-width="1"/>
+<text x="72" y="230.00" text-anchor="end" font-family="Arial, sans-serif" font-size="11" fill="#3c4043">0.18</text>
+<line x1="82" y1="168.00" x2="728" y2="168.00" stroke="#e2e5e9" stroke-width="1"/>
+<text x="72" y="172.00" text-anchor="end" font-family="Arial, sans-serif" font-size="11" fill="#3c4043">0.27</text>
+<line x1="82" y1="110.00" x2="728" y2="110.00" stroke="#e2e5e9" stroke-width="1"/>
+<text x="72" y="114.00" text-anchor="end" font-family="Arial, sans-serif" font-size="11" fill="#3c4043">0.37</text>
+<line x1="82" y1="52.00" x2="728" y2="52.00" stroke="#e2e5e9" stroke-width="1"/>
+<text x="72" y="56.00" text-anchor="end" font-family="Arial, sans-serif" font-size="11" fill="#3c4043">0.46</text>
+<rect x="206.50" y="253.86" width="74.00" height="88.14" fill="#2f6f8f"/>
+<text x="243.50" y="245.86" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#202124">0.139</text>
+<text x="243.50" y="366" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#202124">seed 73</text>
+<rect x="368.00" y="89.83" width="74.00" height="252.17" fill="#2f6f8f"/>
+<text x="405.00" y="81.83" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#202124">0.397</text>
+<text x="405.00" y="366" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#202124">seed 74</text>
+<rect x="529.50" y="208.34" width="74.00" height="133.66" fill="#2f6f8f"/>
+<text x="566.50" y="200.34" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#202124">0.210</text>
+<text x="566.50" y="366" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#202124">seed 75</text>
+<line x1="674" y1="253.86" x2="674" y2="89.83" stroke="#a33b20" stroke-width="3"/>
+<line x1="664" y1="253.86" x2="684" y2="253.86" stroke="#a33b20" stroke-width="2"/>
+<line x1="664" y1="89.83" x2="684" y2="89.83" stroke="#a33b20" stroke-width="2"/>
+<circle cx="674" cy="184.01" r="5" fill="#a33b20"/>
+<text x="674" y="366" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#202124">aggregate</text>
+<text x="405.0" y="402" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5f6368">Synthetic hard-pair runs; higher values indicate larger measured disparity.</text>
+</svg>

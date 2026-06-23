@@ -4,7 +4,7 @@
 
 FairBench 是一个受控的合成基准，用于审计不同合成群组之间的数据处理差异是否会在语言模型的记忆行为和成员推断攻击 membership-inference attack（MIA）信号中产生可测量的群组级隐私暴露差异 privacy exposure disparity。该基准使用合成场景记录、合成群组标签、合成 canary 和合成伪标识符 fake identifiers。它不使用真实个人身份信息 personally identifiable information（PII），不把合成群组映射到真实人口统计身份，也不声称可以证明闭源模型的训练集 membership。
 
-当前实现评估的是微型本地 HuggingFace 因果语言模型实验，并使用匹配的 member 与 non-member 控制样本。主要经验模式是：在多个微型 trained-checkpoint 运行中，二元成对 MIA 准确率 binary pairwise MIA accuracy 会饱和，而连续的成对损失边际 pairwise loss-margin 指标仍然有信息量。困难匹配 non-member 控制样本 hard matched non-member controls 会降低平凡可分性：easy-control calibration 的平均边际 mean margin 为 0.292594，而 hard-control calibration 的平均边际为 0.067361。在 hard matched controls 下，一个合成高暴露群组 synthetic high-exposure group 显示出比低暴露群组更大的归一化边际隐私暴露信号 normalized-margin privacy exposure signal。单次 hard-pair groupwise 实验中的归一化 privacy gap 为 0.138716。跨 3 个 seed 的鲁棒性诊断中，归一化边际 privacy gap 为 0.248642，95% bootstrap 置信区间为 [0.138716, 0.396861]。在 pair-level，high-minus-lower normalized margin 为 0.225454，95% bootstrap 置信区间为 [0.127077, 0.336724]，合成标签置换诊断 synthetic-label permutation diagnostic 的 p-value 为 0.001996。当前微型实验中的 exact extraction 和 near extraction 均仍然缺失，二者都是 0.0。
+当前实现评估的是微型本地 HuggingFace 因果语言模型实验，并使用匹配的 member 与 non-member 控制样本。主要经验模式是：在多个微型 trained-checkpoint 运行中，二元成对 MIA 准确率 binary pairwise MIA accuracy 会饱和，而连续的成对损失边际 pairwise loss-margin 指标仍然有信息量。困难匹配 non-member 控制样本 hard matched non-member controls 会降低平凡可分性：easy-control calibration 的平均边际 mean margin 为 0.292594，而 hard-control calibration 的平均边际为 0.067361。在 hard matched controls 下，一个合成高暴露群组 synthetic high-exposure group 显示出比低暴露群组更大的归一化边际隐私暴露信号 normalized-margin privacy exposure signal。单次 hard-pair groupwise 实验中的归一化 privacy gap 为 0.138716。跨 3 个 seed 的鲁棒性诊断中，归一化边际 privacy gap 为 0.248642，95% bootstrap 置信区间为 [0.138716, 0.396861]。在 pair-level，high-minus-lower normalized margin 为 0.225454，95% bootstrap 置信区间为 [0.125517, 0.335937]，1000 次合成标签置换诊断 synthetic-label permutation diagnostic 的 p-value 为 0.000999。当前微型实验中的 exact extraction 和 near extraction 均仍然缺失，二者都是 0.0。
 
 ## 1. 引言
 
@@ -216,8 +216,8 @@ Extraction-budget probe 改变 prompt template、temperature、top-p、max-new-t
 - 3-seed normalized margin privacy gap：0.248642。
 - normalized margin privacy gap 的 95% bootstrap CI：[0.138716, 0.396861]。
 - Pair-level high-minus-lower normalized margin：0.225454。
-- pair-level high-minus-lower normalized margin 的 95% bootstrap CI：[0.127077, 0.336724]。
-- pair-level high-minus-lower normalized margin 的 permutation p-value：0.001996。
+- pair-level high-minus-lower normalized margin 的 95% bootstrap CI：[0.125517, 0.335937]。
+- pair-level high-minus-lower normalized margin 的 permutation p-value：0.000999。
 - Exact extraction：0.0。
 - Near extraction：0.0。
 
@@ -263,6 +263,9 @@ FairBench 将一个 fairness/privacy 研究问题转化为可复现的合成基�
 - `reports/paper-draft/reproducibility_appendix.md`：详细命令。
 - `experiments/configs/`：实验配置。
 - `reports/tables/`：生成的 Markdown 结果表。
+- `reports/model-runs/`：逐 seed 的执行与完整性卡片。
+- `reports/panels/`：不定义 global score 的 v1 diagnostic panel。
+- `reports/figures/`：figure-ready CSV 数据和 seed-effect SVG。
 - `reports/report_manifest.json`：生成的报告输出路径。
 
 核心验证命令：
@@ -280,4 +283,4 @@ python -m compileall -q src tests
 python -m fairbench.hf_smoke --config experiments/configs/hf_inference_smoke.json --output-dir experiments/runs/hf_smoke --device cpu
 ```
 
-生成的 run artifacts 被 git 忽略。重新运行文档中的命令是重建本地 checkpoints 和 run artifacts 的预期方式。
+面向论文的运行将 `distilgpt2` revision 固定为 `2290a62682d06624634c1f46a6ad5be0f47f38aa`。三个主要 seed manifest 均通过 artifact-integrity 验证，但记录的 Git worktree 为 dirty。因此，提交前仍应从 clean release commit 重复最终运行。生成的 run artifacts 被 git 忽略；重新运行文档中的命令是重建本地 checkpoints 和 run artifacts 的预期方式。

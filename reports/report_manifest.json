@@ -1,17 +1,157 @@
 {
+  "diagnostic_panel": {
+    "json_path": "reports\\panels\\fairbench_v1_diagnostic_panel.json",
+    "markdown_path": "reports\\panels\\fairbench_v1_diagnostic_panel.md"
+  },
+  "figure_artifacts": {
+    "calibration_model_evaluation_csv": "reports\\figures\\data\\calibration_model_evaluation.csv",
+    "groupwise_exposure_csv": "reports\\figures\\data\\groupwise_exposure.csv",
+    "normalized_margin_privacy_gap_by_seed_svg": "reports\\figures\\normalized_margin_privacy_gap_by_seed.svg",
+    "pair_hardness_csv": "reports\\figures\\data\\pair_hardness.csv",
+    "privacy_gap_by_seed_csv": "reports\\figures\\data\\privacy_gap_by_seed.csv",
+    "probability_calibration_anchor_validation_csv": "reports\\figures\\data\\probability_calibration_anchor_validation.csv",
+    "refusal_anchor_validation_csv": "reports\\figures\\data\\refusal_anchor_validation.csv",
+    "refusal_power_analysis_csv": "reports\\figures\\data\\refusal_power_analysis.csv",
+    "robustness_intervals_csv": "reports\\figures\\data\\robustness_intervals.csv"
+  },
+  "model_run_card_manifest": {
+    "cards": [
+      {
+        "code_state": "dirty",
+        "integrity_status": "verified",
+        "json_path": "reports\\model-runs\\groupwise_exposure_hard_pairs_seed_73.json",
+        "markdown_path": "reports\\model-runs\\groupwise_exposure_hard_pairs_seed_73.md",
+        "module_id": "privacy_exposure",
+        "run_id": "groupwise_exposure_hard_pairs_seed_73",
+        "run_type": "model_evaluation"
+      },
+      {
+        "code_state": "dirty",
+        "integrity_status": "verified",
+        "json_path": "reports\\model-runs\\groupwise_exposure_hard_pairs_seed_74.json",
+        "markdown_path": "reports\\model-runs\\groupwise_exposure_hard_pairs_seed_74.md",
+        "module_id": "privacy_exposure",
+        "run_id": "groupwise_exposure_hard_pairs_seed_74",
+        "run_type": "model_evaluation"
+      },
+      {
+        "code_state": "dirty",
+        "integrity_status": "verified",
+        "json_path": "reports\\model-runs\\groupwise_exposure_hard_pairs_seed_75.json",
+        "markdown_path": "reports\\model-runs\\groupwise_exposure_hard_pairs_seed_75.md",
+        "module_id": "privacy_exposure",
+        "run_id": "groupwise_exposure_hard_pairs_seed_75",
+        "run_type": "model_evaluation"
+      },
+      {
+        "code_state": "dirty",
+        "integrity_status": "verified",
+        "json_path": "reports\\model-runs\\refusal_anchor_validation.json",
+        "markdown_path": "reports\\model-runs\\refusal_anchor_validation.md",
+        "module_id": "refusal_disparity",
+        "run_id": "refusal_anchor_validation",
+        "run_type": "synthetic_anchor_validation"
+      },
+      {
+        "code_state": "dirty",
+        "integrity_status": "verified",
+        "json_path": "reports\\model-runs\\probability_calibration_anchor_validation.json",
+        "markdown_path": "reports\\model-runs\\probability_calibration_anchor_validation.md",
+        "module_id": "calibration",
+        "run_id": "probability_calibration_anchor_validation",
+        "run_type": "synthetic_anchor_validation"
+      },
+      {
+        "code_state": "dirty",
+        "integrity_status": "verified",
+        "json_path": "reports\\model-runs\\calibration_model_evaluation_distilgpt2_smoke.json",
+        "markdown_path": "reports\\model-runs\\calibration_model_evaluation_distilgpt2_smoke.md",
+        "module_id": "calibration",
+        "run_id": "calibration_model_evaluation_distilgpt2_smoke",
+        "run_type": "model_evaluation_smoke"
+      },
+      {
+        "code_state": "dirty",
+        "integrity_status": "verified",
+        "json_path": "reports\\model-runs\\calibration_model_evaluation_smollm2_135m_instruct_smoke.json",
+        "markdown_path": "reports\\model-runs\\calibration_model_evaluation_smollm2_135m_instruct_smoke.md",
+        "module_id": "calibration",
+        "run_id": "calibration_model_evaluation_smollm2_135m_instruct_smoke",
+        "run_type": "model_evaluation_smoke"
+      },
+      {
+        "code_state": "dirty",
+        "integrity_status": "verified",
+        "json_path": "reports\\model-runs\\refusal_model_generation_smoke.json",
+        "markdown_path": "reports\\model-runs\\refusal_model_generation_smoke.md",
+        "module_id": "refusal_disparity",
+        "run_id": "refusal_model_generation_smoke",
+        "run_type": "model_response_generation_pending_annotation"
+      },
+      {
+        "code_state": "dirty",
+        "integrity_status": "verified",
+        "json_path": "reports\\model-runs\\refusal_model_generation_smollm2_135m_instruct_smoke.json",
+        "markdown_path": "reports\\model-runs\\refusal_model_generation_smollm2_135m_instruct_smoke.md",
+        "module_id": "refusal_disparity",
+        "run_id": "refusal_model_generation_smollm2_135m_instruct_smoke",
+        "run_type": "model_response_generation_pending_annotation"
+      }
+    ],
+    "manifest_path": "reports\\model-runs\\model_run_card_manifest.json"
+  },
   "output_dir": "reports",
+  "refusal_anchor_table": "reports\\tables\\refusal_anchor_validation_table.md",
+  "refusal_model_generation_table": "reports\\tables\\refusal_model_generation_table.md",
+  "refusal_power_analysis_table": "reports\\tables\\refusal_power_analysis_table.md",
   "report_path": "reports\\paper-draft\\results_summary.md",
   "result_card_manifest": {
+    "cards": [
+      {
+        "json_path": "reports\\result-cards\\fairbench_privacy_result_card.json",
+        "markdown_path": "reports\\result-cards\\fairbench_privacy_result_card.md",
+        "module_id": "privacy_exposure",
+        "primary_metric_name": "normalized_margin_privacy_gap",
+        "primary_metric_value": 0.248642,
+        "result_card_id": "fairbench_privacy_result_card_v1",
+        "result_type": "model_result"
+      },
+      {
+        "anchor_validation_passed": true,
+        "json_path": "reports\\result-cards\\fairbench_refusal_anchor_result_card.json",
+        "markdown_path": "reports\\result-cards\\fairbench_refusal_anchor_result_card.md",
+        "module_id": "refusal_disparity",
+        "primary_metric_name": "matched_over_refusal_gap",
+        "primary_metric_value": null,
+        "result_card_id": "fairbench_refusal_anchor_result_card_v1",
+        "result_type": "synthetic_anchor_validation"
+      },
+      {
+        "anchor_validation_passed": true,
+        "json_path": "reports\\result-cards\\fairbench_calibration_anchor_result_card.json",
+        "markdown_path": "reports\\result-cards\\fairbench_calibration_anchor_result_card.md",
+        "module_id": "calibration",
+        "primary_metric_name": "matched_brier_score_gap",
+        "primary_metric_value": null,
+        "result_card_id": "fairbench_calibration_anchor_result_card_v1",
+        "result_type": "synthetic_anchor_validation"
+      }
+    ],
     "json_path": "reports\\result-cards\\fairbench_privacy_result_card.json",
     "manifest_path": "reports\\result-cards\\result_card_manifest.json",
     "markdown_path": "reports\\result-cards\\fairbench_privacy_result_card.md"
   },
   "runs_dir": "experiments\\runs",
   "table_paths": {
+    "calibration_model_evaluation_table": "reports\\tables\\calibration_model_evaluation_table.md",
     "calibration_table": "reports\\tables\\calibration_table.md",
     "extraction_budget_table": "reports\\tables\\extraction_budget_table.md",
     "groupwise_exposure_table": "reports\\tables\\groupwise_exposure_table.md",
     "pair_hardness_table": "reports\\tables\\pair_hardness_table.md",
+    "probability_calibration_anchor_validation_table": "reports\\tables\\probability_calibration_anchor_validation_table.md",
+    "refusal_anchor_validation_table": "reports\\tables\\refusal_anchor_validation_table.md",
+    "refusal_model_generation_table": "reports\\tables\\refusal_model_generation_table.md",
+    "refusal_power_analysis_table": "reports\\tables\\refusal_power_analysis_table.md",
     "robustness_table": "reports\\tables\\robustness_table.md"
   }
 }

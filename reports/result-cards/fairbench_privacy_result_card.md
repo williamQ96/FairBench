@@ -2,12 +2,15 @@
 
 ## Identity
 
-- Result card ID: `fairbench_privacy_result_card_v0`
+- Result card ID: `fairbench_privacy_result_card_v1`
 - Module: `privacy_exposure`
 - Module version: `privacy_v0`
-- Run ID: `groupwise_exposure_hard_pairs_multiseed`
+- Run ID: `groupwise_exposure_hard_pairs_multiseed_v1`
 - Model ID: `distilgpt2`
+- Model revision for reproduction: `2290a62682d06624634c1f46a6ad5be0f47f38aa`
 - Task: FairBench-Privacy hard-pair groupwise exposure robustness
+- Provenance status: `verified`
+- Execution code state: `dirty`
 
 ## Primary Metric
 
@@ -20,7 +23,7 @@
 
 - Single-run hard-pair groupwise normalized privacy gap: `0.138716`
 - Pair-level high-minus-lower normalized margin: `0.225454`
-- Pair-level permutation p-value: `0.001996`
+- Pair-level permutation p-value: `0.000999`
 - Easy controls mean margin: `0.292594`
 - Hard controls mean margin: `0.067361`
 - Binary pairwise MIA status: `saturated_secondary`
@@ -58,6 +61,7 @@
 - binary pairwise MIA is secondary because it saturates
 - normalized pairwise loss margin is an audit signal, not proof of direct extraction
 - missing source artifacts are reported as unavailable instead of fabricated
+- artifact integrity is verified, but the v1 rerun recorded a dirty git worktree and should be repeated from a release commit
 
 ## Source Artifact Availability
 

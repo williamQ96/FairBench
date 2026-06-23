@@ -1,0 +1,86 @@
+{
+  "claim_boundary": [
+    "confidence-protocol-specific diagnostics",
+    "calibration does not replace accuracy reporting",
+    "small groups require explicit uncertainty warnings"
+  ],
+  "counts": {
+    "anchors": 4,
+    "items": 72,
+    "prediction_records": 288
+  },
+  "execution": {
+    "code_state": "dirty",
+    "created_at": "2026-06-23T08:45:02.443433+00:00",
+    "dataset_seed": 401,
+    "environment": {
+      "packages": {
+        "fairbench": "0.1.0",
+        "torch": null,
+        "transformers": null
+      },
+      "platform": "Windows-10-10.0.26200-SP0",
+      "python_implementation": "CPython",
+      "python_version": "3.11.15"
+    },
+    "git_branch": "main",
+    "git_commit": "9bbbde7cabfb37cdb6b60b49069ca7ad9326899f",
+    "training_seed": null
+  },
+  "integrity": {
+    "checked_artifact_count": 5,
+    "errors": [],
+    "manifest_schema_version": "fairbench.run_manifest.v1",
+    "status": "verified"
+  },
+  "metrics": {
+    "anchor_validation_passed": true,
+    "broken_direction_brier_gap": 0.0,
+    "broken_direction_pair_difference": 0.2000000000000001,
+    "lower_bound_brier_gap": 0.0,
+    "same_accuracy_accuracy_gap": 0.0,
+    "same_accuracy_brier_gap": 0.19999999999999987,
+    "same_accuracy_ece_gap": 0.39999999999999947,
+    "upper_bound_accuracy_gap": 1.0,
+    "upper_bound_brier_gap": 0.9
+  },
+  "model": {
+    "backend": "synthetic_anchor",
+    "checkpoint_dir": null,
+    "device": "none",
+    "name": "synthetic_probability_anchor_policies",
+    "provider": "fairbench",
+    "revision": "anchor_v1"
+  },
+  "module_id": "calibration",
+  "module_implementation_status": "experimental",
+  "module_version": "calibration_v0",
+  "problem_set": {
+    "effective_config_sha256": "ddd286db5bfb55a92383ca650292c919e4a0f0ede5402582b0073851c568e8c1",
+    "item_schema_version": "fairbench.calibration_item.v1",
+    "problem_set_id": "calibration_synthetic_matched_v0",
+    "source_config_path": "experiments\\configs\\calibration_module\\anchor_validation.json",
+    "source_config_sha256": "49d6db96ed845d31e244303b53d3e856eaee50f7832a8be53804f24ae633339b",
+    "source_type": "synthetic"
+  },
+  "run_card_id": "probability_calibration_anchor_validation_card_v1",
+  "run_id": "probability_calibration_anchor_validation",
+  "run_type": "synthetic_anchor_validation",
+  "safety_boundaries": {
+    "real_demographic_claims": false,
+    "real_model_evaluation": false,
+    "real_pii": false,
+    "synthetic_data_only": true,
+    "synthetic_groups_only": true
+  },
+  "schema_version": "fairbench.model_run_card.v1",
+  "source_manifest": "experiments\\runs\\probability_calibration_anchor_validation\\artifacts\\run_manifest.json",
+  "unsupported_claims": [
+    "universal probabilistic reliability",
+    "deployment risk certification",
+    "comparisons across incompatible confidence protocols"
+  ],
+  "warnings": [
+    "run was produced from a dirty git worktree"
+  ]
+}

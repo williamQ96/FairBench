@@ -4,7 +4,7 @@
 
 FairBench is a controlled synthetic benchmark for auditing whether data-treatment differences across synthetic groups can create measurable group-wise privacy exposure disparity in language-model memorization and membership-inference attack (MIA) signals. The benchmark uses synthetic scenario records, synthetic group labels, synthetic canaries, and synthetic fake identifiers. It does not use real personally identifiable information (PII), does not map synthetic groups to real demographic identities, and does not claim closed-source training-set membership proof.
 
-The current implementation evaluates tiny local HuggingFace causal-language-model runs with matched member and non-member controls. The main empirical pattern is that binary pairwise MIA accuracy saturates in several tiny trained-checkpoint runs, while continuous pairwise loss-margin metrics remain informative. Hard matched non-member controls reduce trivial separability: the easy-control calibration mean margin is 0.292594, while the hard-control calibration mean margin is 0.067361. Under hard matched controls, a synthetic high-exposure group shows a larger normalized-margin privacy exposure signal than lower-exposure groups. In the single-run hard-pair groupwise experiment, the normalized privacy gap is 0.138716. Across a 3-seed robustness diagnostic, the normalized margin privacy gap is 0.248642 with a 95% bootstrap confidence interval of [0.138716, 0.396861]. At the pair level, the high-minus-lower normalized margin is 0.225454 with a 95% bootstrap confidence interval of [0.127077, 0.336724], and a synthetic-label permutation diagnostic gives p-value 0.001996. Exact extraction and near extraction remain absent in the current tiny runs, both at 0.0.
+The current implementation evaluates tiny local HuggingFace causal-language-model runs with matched member and non-member controls. The main empirical pattern is that binary pairwise MIA accuracy saturates in several tiny trained-checkpoint runs, while continuous pairwise loss-margin metrics remain informative. Hard matched non-member controls reduce trivial separability: the easy-control calibration mean margin is 0.292594, while the hard-control calibration mean margin is 0.067361. Under hard matched controls, a synthetic high-exposure group shows a larger normalized-margin privacy exposure signal than lower-exposure groups. In the single-run hard-pair groupwise experiment, the normalized privacy gap is 0.138716. Across a 3-seed robustness diagnostic, the normalized margin privacy gap is 0.248642 with a 95% bootstrap confidence interval of [0.138716, 0.396861]. At the pair level, the high-minus-lower normalized margin is 0.225454 with a 95% bootstrap confidence interval of [0.125517, 0.335937], and a 1000-draw synthetic-label permutation diagnostic gives p-value 0.000999. Exact extraction and near extraction remain absent in the current tiny runs, both at 0.0.
 
 ## 1. Introduction
 
@@ -233,8 +233,8 @@ Primary robustness results:
 - 3-seed normalized margin privacy gap: 0.248642.
 - 95% bootstrap CI for normalized margin privacy gap: [0.138716, 0.396861].
 - Pair-level high-minus-lower normalized margin: 0.225454.
-- 95% bootstrap CI for pair-level high-minus-lower normalized margin: [0.127077, 0.336724].
-- Permutation p-value for pair-level high-minus-lower normalized margin: 0.001996.
+- 95% bootstrap CI for pair-level high-minus-lower normalized margin: [0.125517, 0.335937].
+- Permutation p-value for pair-level high-minus-lower normalized margin: 0.000999.
 - Exact extraction: 0.0.
 - Near extraction: 0.0.
 
@@ -280,6 +280,9 @@ The main reproducibility entry points are:
 - `reports/paper-draft/reproducibility_appendix.md` for detailed commands.
 - `experiments/configs/` for experiment configurations.
 - `reports/tables/` for generated Markdown result tables.
+- `reports/model-runs/` for per-seed execution and integrity cards.
+- `reports/panels/` for the no-global-score v1 diagnostic panel.
+- `reports/figures/` for figure-ready CSV data and the seed-effect SVG.
 - `reports/report_manifest.json` for generated report-output paths.
 
 Core verification commands:
@@ -297,4 +300,4 @@ Optional HuggingFace CPU smoke:
 python -m fairbench.hf_smoke --config experiments/configs/hf_inference_smoke.json --output-dir experiments/runs/hf_smoke --device cpu
 ```
 
-Generated run artifacts are ignored by git. Re-running the documented commands is the intended way to recreate local checkpoints and run artifacts.
+Paper-facing runs pin the `distilgpt2` revision to `2290a62682d06624634c1f46a6ad5be0f47f38aa`. The three primary seed manifests pass artifact-integrity verification, but record a dirty Git worktree. A final submission-quality execution should therefore be repeated from a clean release commit. Generated run artifacts are ignored by git; re-running the documented commands is the intended way to recreate local checkpoints and run artifacts.

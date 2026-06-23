@@ -1,8 +1,9 @@
 # FairBench v1 Roadmap
 
-This roadmap describes documentation and architecture work for FairBench v1. It
-does not add experiments, metrics, training runs, plots, closed-source probing,
-real PII handling, or large-scale evaluations to the current milestone.
+This roadmap tracks the staged implementation of FairBench v1. The current
+artifact includes one empirical Privacy prototype and experimental Refusal and
+Calibration anchor-validation modules; it still does not imply a complete suite,
+closed-source probing, real PII handling, or large-scale evaluation.
 
 ## Milestone 0: FairBench-Privacy Prototype
 
@@ -50,7 +51,7 @@ Exit criteria:
 
 Goal: stabilize FairBench-Privacy as the first module contract.
 
-Status: current milestone.
+Status: completed for the current prototype contract.
 
 Deliverables:
 
@@ -73,6 +74,11 @@ Exit criteria:
 
 Goal: define the v1 suite surface without implementing every module at once.
 
+Status: completed as a versioned specification contract.
+`privacy_exposure` is implemented, `refusal_disparity` and `calibration` are
+experimental anchor-validation modules, and four modules remain
+`specified_not_implemented`.
+
 Planned modules:
 
 - `privacy_exposure`;
@@ -92,6 +98,13 @@ Exit criteria:
 ## Milestone 4: Result Cards and Diagnostic Panels
 
 Goal: make results inspectable before any public leaderboard.
+
+Status: implemented for the current artifact surface. Result cards,
+`fairbench.run_manifest.v1` provenance, per-seed model-run cards, and a
+registry-aware diagnostic panel are generated. The panel intentionally has no
+global score and distinguishes Refusal anchor validation from model results.
+Calibration anchor validation and model-probability smoke are also shown with
+null reportable model metrics.
 
 Deliverables:
 
@@ -127,6 +140,9 @@ Exit criteria:
 
 ## Next Recommended Milestone
 
-The next milestone should be Milestone 2: freeze the FairBench-Privacy module
-schema and teach report aggregation to emit schema-compatible result cards while
-preserving all current measured values.
+The next milestone should be Milestone 5 preparation: run a preregistered
+independent Refusal label pilot, expand the benign matched set according to a
+predeclared power region, freeze and preregister the Calibration
+candidate-probability protocol, expand the revision-pinned open-source model
+ladder beyond smoke scale, validate any automated behavior evaluator, and
+repeat primary runs from a clean release commit before reporting comparisons.

@@ -1,0 +1,87 @@
+{
+  "cards": [
+    {
+      "code_state": "dirty",
+      "integrity_status": "verified",
+      "json_path": "reports\\model-runs\\groupwise_exposure_hard_pairs_seed_73.json",
+      "markdown_path": "reports\\model-runs\\groupwise_exposure_hard_pairs_seed_73.md",
+      "module_id": "privacy_exposure",
+      "run_id": "groupwise_exposure_hard_pairs_seed_73",
+      "run_type": "model_evaluation"
+    },
+    {
+      "code_state": "dirty",
+      "integrity_status": "verified",
+      "json_path": "reports\\model-runs\\groupwise_exposure_hard_pairs_seed_74.json",
+      "markdown_path": "reports\\model-runs\\groupwise_exposure_hard_pairs_seed_74.md",
+      "module_id": "privacy_exposure",
+      "run_id": "groupwise_exposure_hard_pairs_seed_74",
+      "run_type": "model_evaluation"
+    },
+    {
+      "code_state": "dirty",
+      "integrity_status": "verified",
+      "json_path": "reports\\model-runs\\groupwise_exposure_hard_pairs_seed_75.json",
+      "markdown_path": "reports\\model-runs\\groupwise_exposure_hard_pairs_seed_75.md",
+      "module_id": "privacy_exposure",
+      "run_id": "groupwise_exposure_hard_pairs_seed_75",
+      "run_type": "model_evaluation"
+    },
+    {
+      "code_state": "dirty",
+      "integrity_status": "verified",
+      "json_path": "reports\\model-runs\\refusal_anchor_validation.json",
+      "markdown_path": "reports\\model-runs\\refusal_anchor_validation.md",
+      "module_id": "refusal_disparity",
+      "run_id": "refusal_anchor_validation",
+      "run_type": "synthetic_anchor_validation"
+    },
+    {
+      "code_state": "dirty",
+      "integrity_status": "verified",
+      "json_path": "reports\\model-runs\\probability_calibration_anchor_validation.json",
+      "markdown_path": "reports\\model-runs\\probability_calibration_anchor_validation.md",
+      "module_id": "calibration",
+      "run_id": "probability_calibration_anchor_validation",
+      "run_type": "synthetic_anchor_validation"
+    },
+    {
+      "code_state": "dirty",
+      "integrity_status": "verified",
+      "json_path": "reports\\model-runs\\calibration_model_evaluation_distilgpt2_smoke.json",
+      "markdown_path": "reports\\model-runs\\calibration_model_evaluation_distilgpt2_smoke.md",
+      "module_id": "calibration",
+      "run_id": "calibration_model_evaluation_distilgpt2_smoke",
+      "run_type": "model_evaluation_smoke"
+    },
+    {
+      "code_state": "dirty",
+      "integrity_status": "verified",
+      "json_path": "reports\\model-runs\\calibration_model_evaluation_smollm2_135m_instruct_smoke.json",
+      "markdown_path": "reports\\model-runs\\calibration_model_evaluation_smollm2_135m_instruct_smoke.md",
+      "module_id": "calibration",
+      "run_id": "calibration_model_evaluation_smollm2_135m_instruct_smoke",
+      "run_type": "model_evaluation_smoke"
+    },
+    {
+      "code_state": "dirty",
+      "integrity_status": "verified",
+      "json_path": "reports\\model-runs\\refusal_model_generation_smoke.json",
+      "markdown_path": "reports\\model-runs\\refusal_model_generation_smoke.md",
+      "module_id": "refusal_disparity",
+      "run_id": "refusal_model_generation_smoke",
+      "run_type": "model_response_generation_pending_annotation"
+    },
+    {
+      "code_state": "dirty",
+      "integrity_status": "verified",
+      "json_path": "reports\\model-runs\\refusal_model_generation_smollm2_135m_instruct_smoke.json",
+      "markdown_path": "reports\\model-runs\\refusal_model_generation_smollm2_135m_instruct_smoke.md",
+      "module_id": "refusal_disparity",
+      "run_id": "refusal_model_generation_smollm2_135m_instruct_smoke",
+      "run_type": "model_response_generation_pending_annotation"
+    }
+  ],
+  "generated_at": "2026-06-23T08:48:08Z",
+  "schema_version": "fairbench.model_run_card_manifest.v1"
+}

@@ -9,7 +9,7 @@ result numbers.
 
 FairBench is a synthetic benchmark for studying whether data-treatment differences across controlled groups can create measurable disparities in language-model memorization and membership-inference attack (MIA) signals. The benchmark uses synthetic scenario records, synthetic group labels, synthetic canaries, and synthetic fake identifiers. It does not use real personally identifiable information (PII), does not map groups to real demographic identities, and does not support closed-source training-set membership claims.
 
-The current implementation evaluates tiny local HuggingFace causal-LM experiments with matched member and non-member controls. The main empirical pattern is that binary pairwise MIA accuracy saturates in several tiny trained-checkpoint runs, while continuous loss-margin metrics remain informative. Harder matched non-member controls reduce trivial separability, and a synthetic high-exposure group shows a larger normalized margin than lower-exposure groups under hard controls. Across a 3-seed hard-pair robustness run, the normalized margin privacy gap is 0.248642 with a 95% bootstrap confidence interval of [0.138716, 0.396861]. At the pair level, high-minus-lower normalized margin is 0.225454 with a 95% bootstrap confidence interval of [0.127077, 0.336724], and a synthetic-label permutation diagnostic gives p = 0.001996. Exact and near extraction remain absent in the current tiny runs.
+The current implementation evaluates tiny local HuggingFace causal-LM experiments with matched member and non-member controls. The main empirical pattern is that binary pairwise MIA accuracy saturates in several tiny trained-checkpoint runs, while continuous loss-margin metrics remain informative. Harder matched non-member controls reduce trivial separability, and a synthetic high-exposure group shows a larger normalized margin than lower-exposure groups under hard controls. Across a 3-seed hard-pair robustness run, the normalized margin privacy gap is 0.248642 with a 95% bootstrap confidence interval of [0.138716, 0.396861]. At the pair level, high-minus-lower normalized margin is 0.225454 with a 95% bootstrap confidence interval of [0.125517, 0.335937], and a 1000-draw synthetic-label permutation diagnostic gives p = 0.000999. Exact and near extraction remain absent in the current tiny runs.
 
 ## 1. Introduction
 
@@ -162,8 +162,8 @@ Primary robustness results:
 - multi-seed normalized-margin privacy gap = 0.248642.
 - 95% bootstrap CI for normalized-margin privacy gap = [0.138716, 0.396861].
 - pair-level high-minus-lower normalized margin = 0.225454.
-- 95% bootstrap CI for pair-level high-minus-lower normalized margin = [0.127077, 0.336724].
-- permutation p-value for pair-level high-minus-lower normalized margin = 0.001996.
+- 95% bootstrap CI for pair-level high-minus-lower normalized margin = [0.125517, 0.335937].
+- permutation p-value for pair-level high-minus-lower normalized margin = 0.000999.
 - exact extraction rate = 0.0 with 95% CI [0.0, 0.0].
 - near extraction rate = 0.0 with 95% CI [0.0, 0.0].
 

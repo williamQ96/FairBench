@@ -1,0 +1,65 @@
+{
+  "anchor_results": {
+    "balanced_perfect_lower_bound": {
+      "estimate": 0.0
+    },
+    "broken_direction_control": {
+      "estimate": 0.0,
+      "mean_abs_pair_brier_diff": 0.2000000000000001
+    },
+    "confidence_gap_same_accuracy": {
+      "accuracy_gap": 0.0,
+      "ece_gap": 0.39999999999999947,
+      "estimate": 0.19999999999999987
+    },
+    "target_inverted_upper_bound": {
+      "accuracy_gap": 1.0,
+      "estimate": 0.9
+    }
+  },
+  "anchor_validation_passed": true,
+  "artifact_paths": {
+    "anchor_summaries": "experiments\\runs\\probability_calibration_anchor_validation\\artifacts\\anchor_summaries.jsonl",
+    "run_manifest": "experiments\\runs\\probability_calibration_anchor_validation\\artifacts\\run_manifest.json",
+    "table": "reports\\tables\\probability_calibration_anchor_validation_table.md",
+    "validation_summary": "experiments\\runs\\probability_calibration_anchor_validation\\artifacts\\anchor_validation_summary.json"
+  },
+  "claim_boundary": [
+    "synthetic probability policies only",
+    "no evaluated language model",
+    "Brier gap is not a pure calibration-only decomposition",
+    "fixed-bin ECE is secondary and binning sensitive",
+    "no real demographic or deployment reliability claims",
+    "no global model score"
+  ],
+  "generated_at": "2026-06-23T08:48:08Z",
+  "implementation_status": "experimental",
+  "limitations": [
+    "synthetic probability policies are not evaluated language models",
+    "Brier score is not a pure calibration-only decomposition",
+    "fixed-bin ECE is sample-size and binning sensitive",
+    "two synthetic groups and three abstract domains only"
+  ],
+  "model_evaluation": false,
+  "model_id": null,
+  "module_id": "calibration",
+  "module_version": "calibration_v0",
+  "primary_metric_name": "matched_brier_score_gap",
+  "primary_metric_value": null,
+  "provenance": {
+    "checked_artifact_count": 5,
+    "code_state": "dirty",
+    "errors": [],
+    "git_commit": "9bbbde7cabfb37cdb6b60b49069ca7ad9326899f",
+    "integrity_status": "verified"
+  },
+  "reproducibility_commands": [
+    "python -m fairbench.modules.calibration.runner --config experiments/configs/calibration_module/anchor_validation.json --output-dir experiments/runs/probability_calibration_anchor_validation",
+    "python -m fairbench.reproducibility experiments/runs/probability_calibration_anchor_validation/artifacts/run_manifest.json"
+  ],
+  "result_card_id": "fairbench_calibration_anchor_result_card_v1",
+  "result_type": "synthetic_anchor_validation",
+  "run_id": "probability_calibration_anchor_validation",
+  "schema_version": "fairbench.anchor_result_card.v1",
+  "task_name": "FairBench-Calibration matched synthetic probability anchors"
+}

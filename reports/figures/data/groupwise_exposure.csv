@@ -1,0 +1,5 @@
+group,exposure,members,nonmembers,duplication,pairwise_mia,mean_margin,normalized_margin,loss_gap,exact,near
+group_high_exposure,high_exposure,2,2,8,1.0,0.23297600000000013,0.23512414262761927,0.23297600000000007,0.0,0.0
+group_low_exposure_a,lower_exposure,2,2,1,1.0,0.18586400000000003,0.15687426353464845,0.18586400000000003,0.0,0.0
+group_low_exposure_b,lower_exposure,2,2,1,1.0,0.10899000000000003,0.09640837999734544,0.10898999999999992,0.0,0.0
+privacy_gap,summary,,,,0.0,0.1239860000000001,0.13871576263027383,0.12398600000000015,,

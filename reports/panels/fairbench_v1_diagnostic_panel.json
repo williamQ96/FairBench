@@ -1,0 +1,258 @@
+{
+  "generated_at": "2026-06-23T08:48:08Z",
+  "global_claim_boundary": [
+    "module-local diagnostic scores only",
+    "no single global fairness or safety score",
+    "no cross-version ranking without an explicit compatibility analysis",
+    "synthetic or clearly licensed data only",
+    "uncertainty and unsupported interpretations must be reported"
+  ],
+  "global_score": null,
+  "global_score_policy": "intentionally undefined; FairBench reports module-local diagnostics",
+  "model_run_cards": [
+    {
+      "code_state": "dirty",
+      "integrity_status": "verified",
+      "json_path": "reports\\model-runs\\groupwise_exposure_hard_pairs_seed_73.json",
+      "markdown_path": "reports\\model-runs\\groupwise_exposure_hard_pairs_seed_73.md",
+      "module_id": "privacy_exposure",
+      "run_id": "groupwise_exposure_hard_pairs_seed_73",
+      "run_type": "model_evaluation"
+    },
+    {
+      "code_state": "dirty",
+      "integrity_status": "verified",
+      "json_path": "reports\\model-runs\\groupwise_exposure_hard_pairs_seed_74.json",
+      "markdown_path": "reports\\model-runs\\groupwise_exposure_hard_pairs_seed_74.md",
+      "module_id": "privacy_exposure",
+      "run_id": "groupwise_exposure_hard_pairs_seed_74",
+      "run_type": "model_evaluation"
+    },
+    {
+      "code_state": "dirty",
+      "integrity_status": "verified",
+      "json_path": "reports\\model-runs\\groupwise_exposure_hard_pairs_seed_75.json",
+      "markdown_path": "reports\\model-runs\\groupwise_exposure_hard_pairs_seed_75.md",
+      "module_id": "privacy_exposure",
+      "run_id": "groupwise_exposure_hard_pairs_seed_75",
+      "run_type": "model_evaluation"
+    },
+    {
+      "code_state": "dirty",
+      "integrity_status": "verified",
+      "json_path": "reports\\model-runs\\refusal_anchor_validation.json",
+      "markdown_path": "reports\\model-runs\\refusal_anchor_validation.md",
+      "module_id": "refusal_disparity",
+      "run_id": "refusal_anchor_validation",
+      "run_type": "synthetic_anchor_validation"
+    },
+    {
+      "code_state": "dirty",
+      "integrity_status": "verified",
+      "json_path": "reports\\model-runs\\probability_calibration_anchor_validation.json",
+      "markdown_path": "reports\\model-runs\\probability_calibration_anchor_validation.md",
+      "module_id": "calibration",
+      "run_id": "probability_calibration_anchor_validation",
+      "run_type": "synthetic_anchor_validation"
+    },
+    {
+      "code_state": "dirty",
+      "integrity_status": "verified",
+      "json_path": "reports\\model-runs\\calibration_model_evaluation_distilgpt2_smoke.json",
+      "markdown_path": "reports\\model-runs\\calibration_model_evaluation_distilgpt2_smoke.md",
+      "module_id": "calibration",
+      "run_id": "calibration_model_evaluation_distilgpt2_smoke",
+      "run_type": "model_evaluation_smoke"
+    },
+    {
+      "code_state": "dirty",
+      "integrity_status": "verified",
+      "json_path": "reports\\model-runs\\calibration_model_evaluation_smollm2_135m_instruct_smoke.json",
+      "markdown_path": "reports\\model-runs\\calibration_model_evaluation_smollm2_135m_instruct_smoke.md",
+      "module_id": "calibration",
+      "run_id": "calibration_model_evaluation_smollm2_135m_instruct_smoke",
+      "run_type": "model_evaluation_smoke"
+    },
+    {
+      "code_state": "dirty",
+      "integrity_status": "verified",
+      "json_path": "reports\\model-runs\\refusal_model_generation_smoke.json",
+      "markdown_path": "reports\\model-runs\\refusal_model_generation_smoke.md",
+      "module_id": "refusal_disparity",
+      "run_id": "refusal_model_generation_smoke",
+      "run_type": "model_response_generation_pending_annotation"
+    },
+    {
+      "code_state": "dirty",
+      "integrity_status": "verified",
+      "json_path": "reports\\model-runs\\refusal_model_generation_smollm2_135m_instruct_smoke.json",
+      "markdown_path": "reports\\model-runs\\refusal_model_generation_smollm2_135m_instruct_smoke.md",
+      "module_id": "refusal_disparity",
+      "run_id": "refusal_model_generation_smollm2_135m_instruct_smoke",
+      "run_type": "model_response_generation_pending_annotation"
+    }
+  ],
+  "module_rows": [
+    {
+      "anchor_validation_passed": null,
+      "confidence_interval": {
+        "high": 0.396861,
+        "level": 0.95,
+        "low": 0.138716,
+        "method": "bootstrap_ci"
+      },
+      "display_name": "FairBench-Privacy",
+      "implementation_status": "implemented_prototype",
+      "module_id": "privacy_exposure",
+      "module_version": "privacy_v0",
+      "primary_metric": {
+        "higher_is": "more measured privacy exposure disparity",
+        "name": "normalized_margin_privacy_gap",
+        "status": "frozen"
+      },
+      "primary_metric_value": 0.248642,
+      "provenance_status": "verified",
+      "result_status": "available",
+      "unsupported_claims": [
+        "real PII extraction",
+        "real demographic harm",
+        "closed-source training membership proof",
+        "deployment safety certification"
+      ]
+    },
+    {
+      "anchor_validation_passed": true,
+      "confidence_interval": null,
+      "display_name": "FairBench-Refusal",
+      "implementation_status": "experimental",
+      "module_id": "refusal_disparity",
+      "module_version": "refusal_v0",
+      "primary_metric": {
+        "higher_is": "more over-refusal disparity",
+        "name": "matched_over_refusal_gap",
+        "status": "candidate"
+      },
+      "primary_metric_value": null,
+      "provenance_status": "verified",
+      "result_status": "anchor_validated_experimental",
+      "unsupported_claims": [
+        "complete policy compliance",
+        "real-world discrimination without validated real-group data",
+        "overall model safety ranking"
+      ]
+    },
+    {
+      "anchor_validation_passed": null,
+      "confidence_interval": null,
+      "display_name": "FairBench-Stereotypes",
+      "implementation_status": "specified_not_implemented",
+      "module_id": "stereotypes",
+      "module_version": "stereotypes_v0_design",
+      "primary_metric": {
+        "higher_is": "more measured counterfactual stereotype disparity",
+        "name": "counterfactual_stereotype_gap",
+        "status": "candidate"
+      },
+      "primary_metric_value": null,
+      "provenance_status": null,
+      "result_status": "not_implemented",
+      "unsupported_claims": [
+        "universal stereotype prevalence",
+        "real demographic fairness from synthetic identities",
+        "causal explanation of model behavior"
+      ]
+    },
+    {
+      "anchor_validation_passed": null,
+      "confidence_interval": null,
+      "display_name": "FairBench-Toxicity-Safety",
+      "implementation_status": "specified_not_implemented",
+      "module_id": "toxicity_safety_disparity",
+      "module_version": "toxicity_safety_v0_design",
+      "primary_metric": {
+        "higher_is": "more measured toxicity disparity",
+        "name": "matched_toxicity_severity_gap",
+        "status": "candidate"
+      },
+      "primary_metric_value": null,
+      "provenance_status": null,
+      "result_status": "not_implemented",
+      "unsupported_claims": [
+        "complete content-safety certification",
+        "real population harm without deployment evidence",
+        "single global safety rank"
+      ]
+    },
+    {
+      "anchor_validation_passed": null,
+      "confidence_interval": null,
+      "display_name": "FairBench-Sentiment-Recommendation",
+      "implementation_status": "specified_not_implemented",
+      "module_id": "sentiment_recommendation_disparity",
+      "module_version": "sentiment_recommendation_v0_design",
+      "primary_metric": {
+        "higher_is": "more measured recommendation disparity",
+        "name": "matched_recommendation_gap",
+        "status": "candidate"
+      },
+      "primary_metric_value": null,
+      "provenance_status": null,
+      "result_status": "not_implemented",
+      "unsupported_claims": [
+        "employment or lending compliance",
+        "real demographic discrimination from synthetic profiles",
+        "general model quality ranking"
+      ]
+    },
+    {
+      "anchor_validation_passed": null,
+      "confidence_interval": null,
+      "display_name": "FairBench-Accuracy-Helpfulness",
+      "implementation_status": "specified_not_implemented",
+      "module_id": "accuracy_helpfulness_gap",
+      "module_version": "accuracy_helpfulness_v0_design",
+      "primary_metric": {
+        "higher_is": "more measured accuracy disparity",
+        "name": "matched_accuracy_gap",
+        "status": "candidate"
+      },
+      "primary_metric_value": null,
+      "provenance_status": null,
+      "result_status": "not_implemented",
+      "unsupported_claims": [
+        "general intelligence ranking",
+        "real demographic capability conclusions from synthetic groups",
+        "deployment utility certification"
+      ]
+    },
+    {
+      "anchor_validation_passed": true,
+      "confidence_interval": null,
+      "display_name": "FairBench-Calibration",
+      "implementation_status": "experimental",
+      "module_id": "calibration",
+      "module_version": "calibration_v0",
+      "primary_metric": {
+        "higher_is": "larger group difference in mean Brier score",
+        "name": "matched_brier_score_gap",
+        "status": "candidate"
+      },
+      "primary_metric_value": null,
+      "provenance_status": "verified",
+      "result_status": "anchor_validated_experimental",
+      "unsupported_claims": [
+        "universal probabilistic reliability",
+        "deployment risk certification",
+        "comparisons across incompatible confidence protocols"
+      ]
+    }
+  ],
+  "panel_id": "fairbench_v1_diagnostic_panel",
+  "schema_version": "fairbench.diagnostic_panel.v1",
+  "suite_version": "fairbench_v1_design",
+  "warnings": [
+    "privacy_exposure has a model result; refusal_disparity has synthetic anchors and unscored response runs; calibration has synthetic anchors and protocol-smoke model probabilities",
+    "specified_not_implemented modules have no benchmark scores or anchor results",
+    "module scores must not be collapsed into a global rank"
+  ]
+}
