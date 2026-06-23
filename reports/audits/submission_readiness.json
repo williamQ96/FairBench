@@ -225,9 +225,9 @@
       "check_id": "paper_artifact_inventory",
       "critical": true,
       "evidence": {
-        "declared": 62,
+        "declared": 65,
         "missing": [],
-        "present": 62
+        "present": 65
       },
       "status": "pass",
       "summary": "All declared tables, figures, cards, panels, and required documents must exist."
@@ -237,10 +237,10 @@
       "critical": true,
       "evidence": {
         "command": "python -m unittest discover -s tests",
-        "duration_seconds": 5.75,
+        "duration_seconds": 5.828,
         "passed": true,
         "return_code": 0,
-        "test_count": 197
+        "test_count": 200
       },
       "status": "pass",
       "summary": "The repository unit suite must pass in the audited environment."
@@ -251,7 +251,7 @@
       "evidence": {
         "available": true,
         "branch": "codex/fairbench-v1-paper-ready",
-        "commit": "cac838af6acef1b231a2c6400fc58765e8f502d4",
+        "commit": "5fbd52a674ec186ee87e23235f68155b018639da",
         "dirty": false,
         "status_short": []
       },
@@ -260,7 +260,7 @@
     }
   ],
   "fairbench_v1_complete": false,
-  "generated_at": "2026-06-23T15:35:08Z",
+  "generated_at": "2026-06-23T15:42:20Z",
   "paper_artifact_ready": true,
   "paper_artifact_scope": "FairBench-Privacy prototype result with experimental Refusal and Calibration methods",
   "schema_version": "fairbench.submission_readiness.v1",
