@@ -1,6 +1,6 @@
 # FairBench Submission Readiness Audit
 
-- Generated at: `2026-06-23T16:10:13Z`
+- Generated at: `2026-06-23T20:42:18Z`
 - Paper artifact ready: `True`
 - FairBench v1 complete: `False`
 - Scope: FairBench-Privacy prototype result with experimental Refusal and Calibration methods
@@ -16,6 +16,7 @@
 | model_run_integrity | pass | True | All paper-facing model-run cards must be verified and clean. |
 | privacy_seed_coverage | pass | True | The current Privacy result requires all three declared seed runs. |
 | refusal_pending_annotation_boundary | pass | True | Refusal model responses remain unscored until independent annotation passes. |
+| refusal_annotation_protocol_validation | pass | True | Refusal annotation protocol validation must show synthetic pass/fail gate behavior without claiming human labels. |
 | calibration_smoke_boundary | pass | True | Calibration model executions remain protocol smokes with null reportable scores. |
 | run_manifest_integrity | pass | True | Every source run manifest must pass direct verification and record a clean worktree. |
 | experiment_config_manifest_integrity | pass | True | Paper-facing experiment configs and source-run config hashes must match the config manifest. |

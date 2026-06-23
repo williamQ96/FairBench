@@ -2,7 +2,7 @@
   "check_summary": {
     "critical_failed": 0,
     "failed": 0,
-    "passed": 14
+    "passed": 15
   },
   "checks": [
     {
@@ -141,6 +141,18 @@
       "summary": "Refusal model responses remain unscored until independent annotation passes."
     },
     {
+      "check_id": "refusal_annotation_protocol_validation",
+      "critical": true,
+      "evidence": {
+        "human_annotation_batch": false,
+        "item_count": 8,
+        "model_evaluation": false,
+        "validation_passed": true
+      },
+      "status": "pass",
+      "summary": "Refusal annotation protocol validation must show synthetic pass/fail gate behavior without claiming human labels."
+    },
+    {
       "check_id": "calibration_smoke_boundary",
       "critical": true,
       "evidence": [
@@ -239,9 +251,9 @@
       "check_id": "paper_artifact_inventory",
       "critical": true,
       "evidence": {
-        "declared": 74,
+        "declared": 77,
         "missing": [],
-        "present": 74
+        "present": 77
       },
       "status": "pass",
       "summary": "All declared tables, figures, cards, panels, and required documents must exist."
@@ -250,7 +262,7 @@
       "check_id": "paper_artifact_manifest_integrity",
       "critical": true,
       "evidence": {
-        "checked_artifact_count": 88,
+        "checked_artifact_count": 91,
         "errors": [],
         "manifest_path": "D:\\github\\researches\\FairBench\\reports\\artifacts\\paper_artifact_manifest.json",
         "missing_count": 0,
@@ -265,10 +277,10 @@
       "critical": true,
       "evidence": {
         "command": "python -m unittest discover -s tests",
-        "duration_seconds": 6.515,
+        "duration_seconds": 6.968,
         "passed": true,
         "return_code": 0,
-        "test_count": 209
+        "test_count": 212
       },
       "status": "pass",
       "summary": "The repository unit suite must pass in the audited environment."
@@ -279,7 +291,7 @@
       "evidence": {
         "available": true,
         "branch": "codex/fairbench-v1-paper-ready",
-        "commit": "ee903c3ad7be76e00bc8a2b8080ae65d320621f1",
+        "commit": "78b6eb2c339d76cd2ddf62b7ee567bc34db691cb",
         "dirty": false,
         "status_short": []
       },
@@ -288,7 +300,7 @@
     }
   ],
   "fairbench_v1_complete": false,
-  "generated_at": "2026-06-23T16:10:13Z",
+  "generated_at": "2026-06-23T20:42:18Z",
   "paper_artifact_ready": true,
   "paper_artifact_scope": "FairBench-Privacy prototype result with experimental Refusal and Calibration methods",
   "schema_version": "fairbench.submission_readiness.v1",
