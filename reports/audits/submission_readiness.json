@@ -2,7 +2,7 @@
   "check_summary": {
     "critical_failed": 0,
     "failed": 0,
-    "passed": 15
+    "passed": 16
   },
   "checks": [
     {
@@ -153,6 +153,75 @@
       "summary": "Refusal annotation protocol validation must show synthetic pass/fail gate behavior without claiming human labels."
     },
     {
+      "check_id": "milestone5_preregistration_plan",
+      "critical": true,
+      "evidence": {
+        "checks": [
+          {
+            "check_id": "schema_version",
+            "status": "pass",
+            "summary": "Plan uses the expected preregistration schema."
+          },
+          {
+            "check_id": "prospective_status",
+            "status": "pass",
+            "summary": "Plan is explicitly prospective and not a reported result."
+          },
+          {
+            "check_id": "current_artifact_boundary",
+            "status": "pass",
+            "summary": "Current results are locked and no global score is allowed."
+          },
+          {
+            "check_id": "required_studies_declared",
+            "status": "pass",
+            "summary": "Privacy, Refusal, and Calibration next-step studies are declared."
+          },
+          {
+            "check_id": "studies_not_reported_results",
+            "status": "pass",
+            "summary": "Planned studies do not claim current model scores."
+          },
+          {
+            "check_id": "privacy_primary_metric_predeclared",
+            "status": "pass",
+            "summary": "Privacy study predeclares normalized margin under hard controls."
+          },
+          {
+            "check_id": "refusal_annotation_gate_predeclared",
+            "status": "pass",
+            "summary": "Refusal study predeclares independent annotation and sample-size gates."
+          },
+          {
+            "check_id": "calibration_protocol_boundary_predeclared",
+            "status": "pass",
+            "summary": "Calibration study predeclares candidate probability protocol boundaries."
+          },
+          {
+            "check_id": "unsupported_claim_boundaries_visible",
+            "status": "pass",
+            "summary": "Unsupported real-world and global-score claims remain visible."
+          },
+          {
+            "check_id": "fail_closed_reporting_gates",
+            "status": "pass",
+            "summary": "Reporting gates fail closed on provenance, global scores, and annotation quality."
+          }
+        ],
+        "current_results_locked": true,
+        "errors": [],
+        "global_score_allowed": false,
+        "plan_id": "fairbench_v1_milestone5_preregistration",
+        "plan_path": "D:\\github\\researches\\FairBench\\reports\\preregistration\\fairbench_v1_preregistration.json",
+        "planned_study_count": 3,
+        "prospective_only": true,
+        "schema_version": "fairbench.study_preregistration.v1",
+        "valid": true
+      },
+      "status": "pass",
+      "summary": "Milestone 5 model-ladder claims require a prospective predeclared study plan before current results can be upgraded."
+    },
+    {
       "check_id": "calibration_smoke_boundary",
       "critical": true,
       "evidence": [
@@ -251,9 +320,9 @@
       "check_id": "paper_artifact_inventory",
       "critical": true,
       "evidence": {
-        "declared": 77,
+        "declared": 80,
         "missing": [],
-        "present": 77
+        "present": 80
       },
       "status": "pass",
       "summary": "All declared tables, figures, cards, panels, and required documents must exist."
@@ -262,7 +331,7 @@
       "check_id": "paper_artifact_manifest_integrity",
       "critical": true,
       "evidence": {
-        "checked_artifact_count": 91,
+        "checked_artifact_count": 94,
         "errors": [],
         "manifest_path": "D:\\github\\researches\\FairBench\\reports\\artifacts\\paper_artifact_manifest.json",
         "missing_count": 0,
@@ -277,10 +346,10 @@
       "critical": true,
       "evidence": {
         "command": "python -m unittest discover -s tests",
-        "duration_seconds": 6.968,
+        "duration_seconds": 6.703,
         "passed": true,
         "return_code": 0,
-        "test_count": 212
+        "test_count": 215
       },
       "status": "pass",
       "summary": "The repository unit suite must pass in the audited environment."
@@ -291,7 +360,7 @@
       "evidence": {
         "available": true,
         "branch": "codex/fairbench-v1-paper-ready",
-        "commit": "78b6eb2c339d76cd2ddf62b7ee567bc34db691cb",
+        "commit": "4f0208db1cf055d15a8ffc8e6d8c77dadabae6c2",
         "dirty": false,
         "status_short": []
       },
@@ -300,7 +369,7 @@
     }
   ],
   "fairbench_v1_complete": false,
-  "generated_at": "2026-06-23T20:42:18Z",
+  "generated_at": "2026-06-23T20:54:32Z",
   "paper_artifact_ready": true,
   "paper_artifact_scope": "FairBench-Privacy prototype result with experimental Refusal and Calibration methods",
   "schema_version": "fairbench.submission_readiness.v1",
