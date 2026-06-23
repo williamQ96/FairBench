@@ -96,6 +96,35 @@
       "status": "supported_current_artifact"
     },
     {
+      "claim": "The Privacy primary metric aggregation passes deterministic synthetic lower-bound, saturation, and broken-direction anchor checks.",
+      "claim_id": "privacy_metric_anchor_validation",
+      "evidence": [
+        {
+          "artifact_type": "metric_anchor_report",
+          "available": true,
+          "fields": {
+            "anchor_count": 3,
+            "model_evaluation": false,
+            "validation_passed": true
+          },
+          "path": "reports\\privacy-anchor\\privacy_metric_anchor_validation.json"
+        },
+        {
+          "artifact_type": "metric_anchor_report",
+          "available": true,
+          "fields": {},
+          "path": "reports\\privacy-anchor\\privacy_metric_anchor_validation.md"
+        }
+      ],
+      "evidence_available": true,
+      "required_boundaries": [
+        "synthetic loss anchors only",
+        "metric-direction sanity check, not a model evaluation"
+      ],
+      "scope": "FairBench-Privacy primary metric sanity checks",
+      "status": "metric_anchor_supported"
+    },
+    {
       "claim": "FairBench-Refusal currently supports synthetic anchor sensitivity evidence, not a language-model behavior score.",
       "claim_id": "refusal_anchor_sensitivity",
       "evidence": [
@@ -387,18 +416,19 @@
       "status": "roadmap_blocker"
     }
   ],
-  "generated_at": "2026-06-23T15:41:50Z",
+  "generated_at": "2026-06-23T15:59:31Z",
   "schema_version": "fairbench.claim_ledger.v1",
   "source_reports_dir": "D:\\github\\researches\\FairBench\\reports",
   "summary": {
-    "claim_count": 14,
+    "claim_count": 15,
     "claims_with_missing_evidence": [],
     "fairbench_v1_complete": false,
     "missing_evidence_count": 0,
     "paper_artifact_ready": true,
-    "source_audit_generated_at": "2026-06-23T15:35:08Z",
+    "source_audit_generated_at": "2026-06-23T15:49:03Z",
     "status_counts": {
       "experimental_anchor_supported": 2,
+      "metric_anchor_supported": 1,
       "protocol_exercised_unscored": 2,
       "roadmap_blocker": 5,
       "supported_boundary": 1,
