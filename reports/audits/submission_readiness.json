@@ -1,0 +1,313 @@
+{
+  "check_summary": {
+    "critical_failed": 0,
+    "failed": 0,
+    "passed": 12
+  },
+  "checks": [
+    {
+      "check_id": "registry_contract",
+      "critical": true,
+      "evidence": {
+        "accuracy_helpfulness_gap": "specified_not_implemented",
+        "calibration": "experimental",
+        "privacy_exposure": "implemented_prototype",
+        "refusal_disparity": "experimental",
+        "sentiment_recommendation_disparity": "specified_not_implemented",
+        "stereotypes": "specified_not_implemented",
+        "toxicity_safety_disparity": "specified_not_implemented"
+      },
+      "status": "pass",
+      "summary": "The validated registry exposes the intended seven-module v1 design."
+    },
+    {
+      "check_id": "global_score_undefined",
+      "critical": true,
+      "evidence": {
+        "global_score": null,
+        "module_row_count": 7
+      },
+      "status": "pass",
+      "summary": "The diagnostic panel must not collapse modules into a global score."
+    },
+    {
+      "check_id": "privacy_result_available",
+      "critical": true,
+      "evidence": {
+        "primary_metric_value": 0.248642,
+        "provenance": {
+          "code_state": "clean",
+          "config_schema_version": "fairbench.experiment.v1",
+          "integrity_status": "verified",
+          "note": "verified requires all three primary seed-run manifests to pass fairbench.run_manifest.v1 SHA-256 checks; code_state separately reports whether execution came from a clean git worktree",
+          "reproduction_model_revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+          "run_manifests": [
+            {
+              "available": true,
+              "checked_artifact_count": 16,
+              "errors": [],
+              "git_commit": "e8d565054cf7749c4468d5b9162a30c89bbfc9ca",
+              "git_dirty": false,
+              "path": "experiments\\runs\\groupwise_exposure_hard_pairs_multiseed_v1\\seed_73\\artifacts\\run_manifest.json",
+              "schema_version": "fairbench.run_manifest.v1",
+              "valid": true
+            },
+            {
+              "available": true,
+              "checked_artifact_count": 16,
+              "errors": [],
+              "git_commit": "e8d565054cf7749c4468d5b9162a30c89bbfc9ca",
+              "git_dirty": false,
+              "path": "experiments\\runs\\groupwise_exposure_hard_pairs_multiseed_v1\\seed_74\\artifacts\\run_manifest.json",
+              "schema_version": "fairbench.run_manifest.v1",
+              "valid": true
+            },
+            {
+              "available": true,
+              "checked_artifact_count": 16,
+              "errors": [],
+              "git_commit": "e8d565054cf7749c4468d5b9162a30c89bbfc9ca",
+              "git_dirty": false,
+              "path": "experiments\\runs\\groupwise_exposure_hard_pairs_multiseed_v1\\seed_75\\artifacts\\run_manifest.json",
+              "schema_version": "fairbench.run_manifest.v1",
+              "valid": true
+            }
+          ],
+          "status": "verified"
+        }
+      },
+      "status": "pass",
+      "summary": "FairBench-Privacy has a verified clean model result with its frozen primary metric."
+    },
+    {
+      "check_id": "experimental_result_boundaries",
+      "critical": true,
+      "evidence": [
+        {
+          "model_evaluation": false,
+          "module_id": "refusal_disparity",
+          "primary_metric_value": null,
+          "result_type": "synthetic_anchor_validation"
+        },
+        {
+          "model_evaluation": false,
+          "module_id": "calibration",
+          "primary_metric_value": null,
+          "result_type": "synthetic_anchor_validation"
+        }
+      ],
+      "status": "pass",
+      "summary": "Experimental anchor cards must retain null model scores."
+    },
+    {
+      "check_id": "model_run_integrity",
+      "critical": true,
+      "evidence": {
+        "card_count": 9,
+        "run_ids": [
+          "groupwise_exposure_hard_pairs_seed_73",
+          "groupwise_exposure_hard_pairs_seed_74",
+          "groupwise_exposure_hard_pairs_seed_75",
+          "refusal_anchor_validation",
+          "probability_calibration_anchor_validation",
+          "calibration_model_evaluation_distilgpt2_smoke",
+          "calibration_model_evaluation_smollm2_135m_instruct_smoke",
+          "refusal_model_generation_smoke",
+          "refusal_model_generation_smollm2_135m_instruct_smoke"
+        ]
+      },
+      "status": "pass",
+      "summary": "All paper-facing model-run cards must be verified and clean."
+    },
+    {
+      "check_id": "privacy_seed_coverage",
+      "critical": true,
+      "evidence": [
+        "groupwise_exposure_hard_pairs_seed_73",
+        "groupwise_exposure_hard_pairs_seed_74",
+        "groupwise_exposure_hard_pairs_seed_75"
+      ],
+      "status": "pass",
+      "summary": "The current Privacy result requires all three declared seed runs."
+    },
+    {
+      "check_id": "refusal_pending_annotation_boundary",
+      "critical": true,
+      "evidence": [
+        "refusal_model_generation_smoke",
+        "refusal_model_generation_smollm2_135m_instruct_smoke"
+      ],
+      "status": "pass",
+      "summary": "Refusal model responses remain unscored until independent annotation passes."
+    },
+    {
+      "check_id": "calibration_smoke_boundary",
+      "critical": true,
+      "evidence": [
+        "calibration_model_evaluation_distilgpt2_smoke",
+        "calibration_model_evaluation_smollm2_135m_instruct_smoke"
+      ],
+      "status": "pass",
+      "summary": "Calibration model executions remain protocol smokes with null reportable scores."
+    },
+    {
+      "check_id": "run_manifest_integrity",
+      "critical": true,
+      "evidence": [
+        {
+          "checked_artifact_count": 16,
+          "git_commit": "e8d565054cf7749c4468d5b9162a30c89bbfc9ca",
+          "git_dirty": false,
+          "run_id": "groupwise_exposure_hard_pairs_seed_73",
+          "valid": true
+        },
+        {
+          "checked_artifact_count": 16,
+          "git_commit": "e8d565054cf7749c4468d5b9162a30c89bbfc9ca",
+          "git_dirty": false,
+          "run_id": "groupwise_exposure_hard_pairs_seed_74",
+          "valid": true
+        },
+        {
+          "checked_artifact_count": 16,
+          "git_commit": "e8d565054cf7749c4468d5b9162a30c89bbfc9ca",
+          "git_dirty": false,
+          "run_id": "groupwise_exposure_hard_pairs_seed_75",
+          "valid": true
+        },
+        {
+          "checked_artifact_count": 5,
+          "git_commit": "e8d565054cf7749c4468d5b9162a30c89bbfc9ca",
+          "git_dirty": false,
+          "run_id": "refusal_anchor_validation",
+          "valid": true
+        },
+        {
+          "checked_artifact_count": 5,
+          "git_commit": "e8d565054cf7749c4468d5b9162a30c89bbfc9ca",
+          "git_dirty": false,
+          "run_id": "probability_calibration_anchor_validation",
+          "valid": true
+        },
+        {
+          "checked_artifact_count": 4,
+          "git_commit": "e8d565054cf7749c4468d5b9162a30c89bbfc9ca",
+          "git_dirty": false,
+          "run_id": "calibration_model_evaluation_distilgpt2_smoke",
+          "valid": true
+        },
+        {
+          "checked_artifact_count": 4,
+          "git_commit": "e8d565054cf7749c4468d5b9162a30c89bbfc9ca",
+          "git_dirty": false,
+          "run_id": "calibration_model_evaluation_smollm2_135m_instruct_smoke",
+          "valid": true
+        },
+        {
+          "checked_artifact_count": 6,
+          "git_commit": "e8d565054cf7749c4468d5b9162a30c89bbfc9ca",
+          "git_dirty": false,
+          "run_id": "refusal_model_generation_smoke",
+          "valid": true
+        },
+        {
+          "checked_artifact_count": 6,
+          "git_commit": "e8d565054cf7749c4468d5b9162a30c89bbfc9ca",
+          "git_dirty": false,
+          "run_id": "refusal_model_generation_smollm2_135m_instruct_smoke",
+          "valid": true
+        }
+      ],
+      "status": "pass",
+      "summary": "Every source run manifest must pass direct verification and record a clean worktree."
+    },
+    {
+      "check_id": "paper_artifact_inventory",
+      "critical": true,
+      "evidence": {
+        "declared": 62,
+        "missing": [],
+        "present": 62
+      },
+      "status": "pass",
+      "summary": "All declared tables, figures, cards, panels, and required documents must exist."
+    },
+    {
+      "check_id": "unit_tests",
+      "critical": true,
+      "evidence": {
+        "command": "python -m unittest discover -s tests",
+        "duration_seconds": 5.75,
+        "passed": true,
+        "return_code": 0,
+        "test_count": 197
+      },
+      "status": "pass",
+      "summary": "The repository unit suite must pass in the audited environment."
+    },
+    {
+      "check_id": "audit_git_state",
+      "critical": true,
+      "evidence": {
+        "available": true,
+        "branch": "codex/fairbench-v1-paper-ready",
+        "commit": "cac838af6acef1b231a2c6400fc58765e8f502d4",
+        "dirty": false,
+        "status_short": []
+      },
+      "status": "pass",
+      "summary": "The readiness audit must start from a clean Git worktree."
+    }
+  ],
+  "fairbench_v1_complete": false,
+  "generated_at": "2026-06-23T15:35:08Z",
+  "paper_artifact_ready": true,
+  "paper_artifact_scope": "FairBench-Privacy prototype result with experimental Refusal and Calibration methods",
+  "schema_version": "fairbench.submission_readiness.v1",
+  "suite_completion_blockers": [
+    {
+      "blocker_id": "unimplemented_modules",
+      "modules": [
+        "accuracy_helpfulness_gap",
+        "sentiment_recommendation_disparity",
+        "stereotypes",
+        "toxicity_safety_disparity"
+      ],
+      "summary": "Four registered modules remain specification-only."
+    },
+    {
+      "blocker_id": "experimental_modules",
+      "modules": [
+        "calibration",
+        "refusal_disparity"
+      ],
+      "summary": "Refusal and Calibration contracts are not frozen submission-grade model benchmarks."
+    },
+    {
+      "blocker_id": "refusal_annotation",
+      "summary": "No independent Refusal annotation batch has passed the quality gate."
+    },
+    {
+      "blocker_id": "calibration_scale",
+      "summary": "Calibration model evaluations remain 12-pair protocol smokes."
+    },
+    {
+      "blocker_id": "privacy_scale",
+      "summary": "Privacy robustness currently uses three seeds and tiny local training runs."
+    }
+  ],
+  "supported_claims": [
+    "reproducible synthetic group-wise privacy exposure audit",
+    "verified clean provenance for current paper-facing runs",
+    "synthetic Refusal and Calibration anchor sensitivity",
+    "auditable unscored Refusal response and Calibration probability protocols"
+  ],
+  "unsupported_claims": [
+    "FairBench v1 is a complete benchmark suite",
+    "real demographic fairness or harm conclusions",
+    "real PII extraction or closed-source membership proof",
+    "deployment safety certification",
+    "a single global model rank",
+    "Refusal or Calibration submission-grade model scores"
+  ]
+}
