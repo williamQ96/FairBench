@@ -13,6 +13,16 @@
 - Tightened the Privacy result-card schema so the JSON card itself carries
   `result_type=model_result`, matching the manifest and audit contract.
 
+### Evidence
+
+- The generated audit writes `reports/audits/submission_readiness.json` and
+  `reports/audits/submission_readiness.md`.
+- The audit passes 12 critical checks, including registry shape, null global
+  score, Privacy result provenance, experimental module boundaries, nine clean
+  model-run cards, source manifest verification, artifact inventory, unit
+  tests, and clean Git state.
+- The audited unit suite reports 197 passing tests.
+
 ### Boundary
 
 - The audit can pass for the current paper artifact while still reporting
