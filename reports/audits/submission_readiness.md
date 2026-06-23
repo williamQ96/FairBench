@@ -1,6 +1,6 @@
 # FairBench Submission Readiness Audit
 
-- Generated at: `2026-06-23T20:54:32Z`
+- Generated at: `2026-06-23T21:03:15Z`
 - Paper artifact ready: `True`
 - FairBench v1 complete: `False`
 - Scope: FairBench-Privacy prototype result with experimental Refusal and Calibration methods
@@ -18,6 +18,7 @@
 | refusal_pending_annotation_boundary | pass | True | Refusal model responses remain unscored until independent annotation passes. |
 | refusal_annotation_protocol_validation | pass | True | Refusal annotation protocol validation must show synthetic pass/fail gate behavior without claiming human labels. |
 | milestone5_preregistration_plan | pass | True | Milestone 5 model-ladder claims require a prospective predeclared study plan before current results can be upgraded. |
+| paper_consistency | pass | True | Paper-facing numeric claims and boundary language must match the current generated artifacts. |
 | calibration_smoke_boundary | pass | True | Calibration model executions remain protocol smokes with null reportable scores. |
 | run_manifest_integrity | pass | True | Every source run manifest must pass direct verification and record a clean worktree. |
 | experiment_config_manifest_integrity | pass | True | Paper-facing experiment configs and source-run config hashes must match the config manifest. |

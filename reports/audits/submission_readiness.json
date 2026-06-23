@@ -2,7 +2,7 @@
   "check_summary": {
     "critical_failed": 0,
     "failed": 0,
-    "passed": 16
+    "passed": 17
   },
   "checks": [
     {
@@ -222,6 +222,24 @@
       "summary": "Milestone 5 model-ladder claims require a prospective predeclared study plan before current results can be upgraded."
     },
     {
+      "check_id": "paper_consistency",
+      "critical": true,
+      "evidence": {
+        "checked_count": 13,
+        "errors": [],
+        "fresh_check_summary": {
+          "critical_failed": 0,
+          "failed": 0,
+          "passed": 13
+        },
+        "report_path": "D:\\github\\researches\\FairBench\\reports\\consistency\\paper_consistency.json",
+        "schema_version": "fairbench.paper_consistency.v1",
+        "valid": true
+      },
+      "status": "pass",
+      "summary": "Paper-facing numeric claims and boundary language must match the current generated artifacts."
+    },
+    {
       "check_id": "calibration_smoke_boundary",
       "critical": true,
       "evidence": [
@@ -320,9 +338,9 @@
       "check_id": "paper_artifact_inventory",
       "critical": true,
       "evidence": {
-        "declared": 80,
+        "declared": 83,
         "missing": [],
-        "present": 80
+        "present": 83
       },
       "status": "pass",
       "summary": "All declared tables, figures, cards, panels, and required documents must exist."
@@ -331,7 +349,7 @@
       "check_id": "paper_artifact_manifest_integrity",
       "critical": true,
       "evidence": {
-        "checked_artifact_count": 94,
+        "checked_artifact_count": 97,
         "errors": [],
         "manifest_path": "D:\\github\\researches\\FairBench\\reports\\artifacts\\paper_artifact_manifest.json",
         "missing_count": 0,
@@ -346,10 +364,10 @@
       "critical": true,
       "evidence": {
         "command": "python -m unittest discover -s tests",
-        "duration_seconds": 6.703,
+        "duration_seconds": 6.61,
         "passed": true,
         "return_code": 0,
-        "test_count": 215
+        "test_count": 218
       },
       "status": "pass",
       "summary": "The repository unit suite must pass in the audited environment."
@@ -360,7 +378,7 @@
       "evidence": {
         "available": true,
         "branch": "codex/fairbench-v1-paper-ready",
-        "commit": "4f0208db1cf055d15a8ffc8e6d8c77dadabae6c2",
+        "commit": "1b7f37ccbe666ca35b0ba21e58c113eaa391418d",
         "dirty": false,
         "status_short": []
       },
@@ -369,7 +387,7 @@
     }
   ],
   "fairbench_v1_complete": false,
-  "generated_at": "2026-06-23T20:54:32Z",
+  "generated_at": "2026-06-23T21:03:15Z",
   "paper_artifact_ready": true,
   "paper_artifact_scope": "FairBench-Privacy prototype result with experimental Refusal and Calibration methods",
   "schema_version": "fairbench.submission_readiness.v1",
