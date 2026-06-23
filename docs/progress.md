@@ -1,5 +1,21 @@
 # Progress
 
+## 2026-06-23 Experiment Config Manifest
+
+### Implemented
+
+- Added `python -m fairbench.experiment_config_manifest`, which records
+  SHA-256 hashes and key metadata for paper-facing reproduction configs.
+- Linked paper-facing model-run cards back to their recorded source-config
+  hashes and added verification for current source-config consistency.
+- Connected the config manifest to the claim ledger, paper artifact manifest,
+  and submission-readiness audit.
+
+### Boundary
+
+- This verifies config integrity and source-run config links; it does not rerun
+  experiments or create new model-result evidence.
+
 ## 2026-06-23 Privacy Metric Anchor Validation
 
 ### Implemented

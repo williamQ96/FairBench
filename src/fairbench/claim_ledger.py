@@ -130,6 +130,9 @@ def build_claim_ledger(
     privacy_anchor_path = report_path(
         "privacy-anchor", "privacy_metric_anchor_validation.json"
     )
+    config_manifest_path = report_path(
+        "configs", "experiment_config_manifest.json"
+    )
     model_manifest_path = report_path(
         "model-runs", "model_run_card_manifest.json"
     )
@@ -140,6 +143,7 @@ def build_claim_ledger(
     refusal = _read_optional_json(root, refusal_path)
     calibration = _read_optional_json(root, calibration_path)
     privacy_anchor = _read_optional_json(root, privacy_anchor_path)
+    config_manifest = _read_optional_json(root, config_manifest_path)
     model_manifest = _read_optional_json(root, model_manifest_path)
 
     privacy_ci = privacy.get("confidence_interval", {})
@@ -319,6 +323,57 @@ def build_claim_ledger(
             boundaries=[
                 "synthetic loss anchors only",
                 "metric-direction sanity check, not a model evaluation",
+            ],
+        ),
+        _claim(
+            claim_id="paper_experiment_configs_hashed",
+            status="supported_current_artifact",
+            claim=(
+                "Paper-facing reproduce commands have an experiment config "
+                "manifest with current config hashes and source-run config "
+                "hash checks."
+            ),
+            scope="FairBench paper artifact reproducibility",
+            evidence=[
+                evidence_artifact(
+                    config_manifest_path,
+                    "experiment_config_manifest",
+                    {
+                        "paper_config_count": config_manifest.get(
+                            "summary", {}
+                        ).get("paper_config_count")
+                        if isinstance(
+                            config_manifest.get("summary"), Mapping
+                        )
+                        else None,
+                        "source_run_count": config_manifest.get(
+                            "summary", {}
+                        ).get("source_run_count")
+                        if isinstance(
+                            config_manifest.get("summary"), Mapping
+                        )
+                        else None,
+                        "source_config_mismatch_count": (
+                            config_manifest.get("summary", {}).get(
+                                "source_config_mismatch_count"
+                            )
+                            if isinstance(
+                                config_manifest.get("summary"), Mapping
+                            )
+                            else None
+                        ),
+                    },
+                ),
+                evidence_artifact(
+                    report_path(
+                        "configs", "experiment_config_manifest.md"
+                    ),
+                    "experiment_config_manifest",
+                ),
+            ],
+            boundaries=[
+                "config manifest only; does not rerun experiments",
+                "source-run hashes verify recorded configs, not new results",
             ],
         ),
         _claim(

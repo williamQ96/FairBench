@@ -40,6 +40,8 @@
   and leaderboard panel schema plan.
 - `docs/reproducibility_contract.md`: v1 run-manifest provenance, model
   revision, SHA-256 inventory, and verification contract.
+- `docs/experiment_config_manifest.md`: paper-facing experiment config hashes
+  and source-run config integrity links.
 - `docs/module_card_schema.md`: stable module-card schema for current and
   future modules.
 - `docs/result_card_schema.md`: stable result-card schema for generated module
@@ -89,6 +91,8 @@
   Privacy model-result plus Refusal and Calibration anchor-validation cards.
 - `reports/privacy-anchor/`: generated Privacy primary-metric anchor
   validation report.
+- `reports/configs/`: generated experiment-config manifest for the
+  paper-facing reproduction path.
 - `reports/claims/`: generated claim/evidence JSON and Markdown ledger.
 - `reports/artifacts/`: generated SHA-256 manifest for paper-facing docs and
   reports.

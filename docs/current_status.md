@@ -225,20 +225,22 @@ The repository now includes a submission-readiness audit CLI:
 
 ```powershell
 python -m fairbench.modules.privacy.runner --output-dir reports/privacy-anchor
+python -m fairbench.experiment_config_manifest --repo-root . --reports-dir reports --output-dir reports/configs
 python -m fairbench.claim_ledger --repo-root . --reports-dir reports --output-dir reports/claims
 python -m fairbench.paper_artifact_manifest --repo-root . --reports-dir reports --output-dir reports/artifacts
 python -m fairbench.release_audit --repo-root . --reports-dir reports --output-dir reports/audits --run-tests
 ```
 
 The Privacy anchor report validates the primary metric on deterministic
-synthetic loss anchors. The claim ledger maps supported, unsupported,
-experimental, and roadmap claims to concrete evidence artifacts. The paper
-artifact manifest records SHA-256 hashes for paper-facing docs and reports.
-The audit is intentionally scoped. A passing `paper_artifact_ready` result
-means the current paper-facing Privacy result, experimental Refusal and
-Calibration boundaries, manifests, reports, claim ledger, paper artifact
-manifest, and tests are internally consistent. It does not mean FairBench v1
-is complete.
+synthetic loss anchors. The experiment config manifest hashes the paper-facing
+reproduction configs and verifies source-run config hashes recorded in
+model-run cards. The claim ledger maps supported, unsupported, experimental,
+and roadmap claims to concrete evidence artifacts. The paper artifact manifest
+records SHA-256 hashes for paper-facing docs and reports. The audit is
+intentionally scoped. A passing `paper_artifact_ready` result means the
+current paper-facing Privacy result, experimental Refusal and Calibration
+boundaries, manifests, reports, claim ledger, paper artifact manifest, and
+tests are internally consistent. It does not mean FairBench v1 is complete.
 
 ## Main References Inside This Repo
 
@@ -248,6 +250,7 @@ is complete.
 - `docs/fairbench_v1_roadmap.md`
 - `docs/module_registry.md`
 - `docs/reproducibility_contract.md`
+- `docs/experiment_config_manifest.md`
 - `docs/benchmark_schema.md`
 - `docs/module_card_schema.md`
 - `docs/result_card_schema.md`
@@ -262,6 +265,7 @@ is complete.
 - `docs/submission_readiness_audit.md`
 - `reports/claims/claim_ledger.json`
 - `reports/privacy-anchor/privacy_metric_anchor_validation.json`
+- `reports/configs/experiment_config_manifest.json`
 - `reports/artifacts/paper_artifact_manifest.json`
 - `reports/result-cards/fairbench_privacy_result_card.json`
 - `reports/result-cards/fairbench_refusal_anchor_result_card.json`

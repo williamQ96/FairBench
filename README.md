@@ -86,6 +86,8 @@ data/
   semantics.
 - `docs/privacy_metric_anchor_validation.md`: deterministic sanity checks for
   the current Privacy primary metric.
+- `docs/experiment_config_manifest.md`: SHA-256 manifest for paper-facing
+  experiment configs and source-run config links.
 - `docs/paper_artifact_manifest.md`: SHA-256 manifest for the paper-facing
   documentation and report bundle.
 - `docs/submission_readiness_audit.md`: machine-readable audit separating
@@ -105,6 +107,8 @@ data/
   FairBench-Privacy paper draft.
 - `reports/result-cards/`: generated Privacy model-result plus Refusal and
   Calibration anchor-validation cards.
+- `reports/configs/`: generated experiment-config manifest for the
+  paper-facing reproduction path.
 
 ## FairBench-Privacy vs FairBench v1
 
@@ -391,6 +395,7 @@ python -m unittest discover -s tests
 python -m fairbench.smoke
 python -m fairbench.reports.aggregate_results --runs-dir experiments/runs --output-dir reports
 python -m fairbench.modules.privacy.runner --output-dir reports/privacy-anchor
+python -m fairbench.experiment_config_manifest --repo-root . --reports-dir reports --output-dir reports/configs
 python -m fairbench.claim_ledger --repo-root . --reports-dir reports --output-dir reports/claims
 python -m fairbench.paper_artifact_manifest --repo-root . --reports-dir reports --output-dir reports/artifacts
 python -m fairbench.release_audit --repo-root . --reports-dir reports --output-dir reports/audits --run-tests

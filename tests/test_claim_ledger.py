@@ -78,6 +78,16 @@ def _write_fixture_reports(root: Path) -> None:
         },
     )
     write_json(
+        reports / "configs" / "experiment_config_manifest.json",
+        {
+            "summary": {
+                "paper_config_count": 20,
+                "source_run_count": 9,
+                "source_config_mismatch_count": 0,
+            }
+        },
+    )
+    write_json(
         reports / "model-runs" / "model_run_card_manifest.json",
         {
             "cards": [
@@ -108,6 +118,7 @@ def _write_fixture_reports(root: Path) -> None:
         "tables/probability_calibration_anchor_validation_table.md",
         "tables/calibration_model_evaluation_table.md",
         "privacy-anchor/privacy_metric_anchor_validation.md",
+        "configs/experiment_config_manifest.md",
         "paper-draft/ethics_limitations.md",
     ):
         path = reports / relative
@@ -131,6 +142,7 @@ class ClaimLedgerTests(unittest.TestCase):
         claim_ids = {claim["claim_id"] for claim in ledger["claims"]}
         self.assertIn("privacy_normalized_margin_gap_current", claim_ids)
         self.assertIn("privacy_metric_anchor_validation", claim_ids)
+        self.assertIn("paper_experiment_configs_hashed", claim_ids)
         self.assertIn("unsupported_real_world_claims", claim_ids)
         self.assertIn("blocker_unimplemented_modules", claim_ids)
 

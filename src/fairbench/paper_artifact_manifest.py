@@ -22,6 +22,7 @@ PAPER_ARTIFACT_DOCS = (
     "docs/fairbench_v1_roadmap.md",
     "docs/module_registry.md",
     "docs/reproducibility_contract.md",
+    "docs/experiment_config_manifest.md",
     "docs/benchmark_schema.md",
     "docs/module_card_schema.md",
     "docs/result_card_schema.md",
@@ -59,6 +60,11 @@ PRIVACY_ANCHOR_ARTIFACTS = (
     "reports/privacy-anchor/privacy_metric_anchor_validation.md",
 )
 
+EXPERIMENT_CONFIG_MANIFEST_ARTIFACTS = (
+    "reports/configs/experiment_config_manifest.json",
+    "reports/configs/experiment_config_manifest.md",
+)
+
 
 def _now_iso() -> str:
     return (
@@ -94,6 +100,7 @@ def collect_paper_artifact_paths(
     paths: set[str] = set(PAPER_ARTIFACT_DOCS)
     paths.update(CLAIM_LEDGER_ARTIFACTS)
     paths.update(PRIVACY_ANCHOR_ARTIFACTS)
+    paths.update(EXPERIMENT_CONFIG_MANIFEST_ARTIFACTS)
     paths.add(_portable_path(Path(reports_dir) / "report_manifest.json"))
     if not report_manifest_path.is_file():
         return sorted(paths)

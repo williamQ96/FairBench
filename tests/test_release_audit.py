@@ -126,6 +126,12 @@ def _fixture():
             }
             for index in range(9)
         ],
+        "experiment_config_manifest_verification": {
+            "valid": True,
+            "checked_paper_config_count": 20,
+            "checked_source_config_count": 9,
+            "errors": [],
+        },
         "paper_artifact_manifest_verification": {
             "valid": True,
             "checked_artifact_count": 63,
@@ -167,6 +173,7 @@ class SubmissionReadinessTests(unittest.TestCase):
         fixture["git_provenance"]["dirty"] = True
         fixture["panel"]["global_score"] = 0.5
         fixture["result_cards"][1]["primary_metric_value"] = 0.3
+        fixture["experiment_config_manifest_verification"]["valid"] = False
         fixture["paper_artifact_manifest_verification"]["valid"] = False
         audit = evaluate_submission_readiness(**fixture)
         self.assertFalse(audit["paper_artifact_ready"])
@@ -178,6 +185,7 @@ class SubmissionReadinessTests(unittest.TestCase):
         self.assertIn("audit_git_state", failed)
         self.assertIn("global_score_undefined", failed)
         self.assertIn("experimental_result_boundaries", failed)
+        self.assertIn("experiment_config_manifest_integrity", failed)
         self.assertIn("paper_artifact_manifest_integrity", failed)
 
     def test_missing_card_integrity_or_metrics_fail_closed(self):

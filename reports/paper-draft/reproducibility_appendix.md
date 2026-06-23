@@ -179,6 +179,13 @@ Privacy metric anchor validation:
 python -m fairbench.modules.privacy.runner --output-dir reports/privacy-anchor
 ```
 
+Experiment config manifest:
+
+```powershell
+python -m fairbench.experiment_config_manifest --repo-root . --reports-dir reports --output-dir reports/configs
+python -m fairbench.experiment_config_manifest --verify reports/configs/experiment_config_manifest.json
+```
+
 Claim/evidence ledger:
 
 ```powershell
@@ -199,10 +206,10 @@ python -m fairbench.release_audit --repo-root . --reports-dir reports --output-d
 ```
 
 This audit checks the generated result cards, model-run cards, diagnostic
-panel, Privacy metric anchors, claim ledger, paper artifact SHA-256 manifest,
-source run manifests, required documentation, unit tests, and clean Git state.
-A passing paper-artifact audit is not a claim that the full FairBench v1 suite
-is complete.
+panel, Privacy metric anchors, experiment config manifest, claim ledger, paper
+artifact SHA-256 manifest, source run manifests, required documentation, unit
+tests, and clean Git state. A passing paper-artifact audit is not a claim that
+the full FairBench v1 suite is complete.
 
 ## Artifact Locations
 
@@ -231,6 +238,8 @@ Key current artifact locations:
 - `reports/panels/fairbench_v1_diagnostic_panel.json`
 - `reports/privacy-anchor/privacy_metric_anchor_validation.json`
 - `reports/privacy-anchor/privacy_metric_anchor_validation.md`
+- `reports/configs/experiment_config_manifest.json`
+- `reports/configs/experiment_config_manifest.md`
 - `reports/claims/claim_ledger.json`
 - `reports/claims/claim_ledger.md`
 - `reports/artifacts/paper_artifact_manifest.json`
@@ -270,10 +279,14 @@ Current configs include:
 - `experiments/configs/calibration_medium.json`
 - `experiments/configs/calibration_strong.json`
 - `experiments/configs/calibration_hard_pairs.json`
+- `experiments/configs/groupwise_exposure_skew_real.json`
 - `experiments/configs/groupwise_exposure_hard_pairs.json`
 - `experiments/configs/groupwise_exposure_hard_pairs_seeded.json`
 - `experiments/configs/extraction_budget_probe.json`
 - `experiments/configs/refusal/anchor_validation.json`
+- `experiments/configs/refusal/model_generation_smoke.json`
+- `experiments/configs/refusal/model_generation_instruct_smoke.json`
+- `experiments/configs/refusal/power_analysis.json`
 - `experiments/configs/calibration_module/anchor_validation.json`
 - `experiments/configs/calibration_module/model_evaluation_smoke.json`
 - `experiments/configs/calibration_module/model_evaluation_smollm2_135m_instruct_smoke.json`

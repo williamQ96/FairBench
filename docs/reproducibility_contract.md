@@ -65,3 +65,17 @@ The June 23, 2026 release rerun has `verified` artifact integrity and
 both Refusal response smokes, Refusal power analysis, and both Calibration
 model-probability smokes. The manifests record commit `e8d56505` and preserve
 the module-specific claim boundaries.
+
+## Experiment Config Manifest
+
+The paper artifact also includes a config-level manifest:
+
+```powershell
+python -m fairbench.experiment_config_manifest --repo-root . --reports-dir reports --output-dir reports/configs
+python -m fairbench.experiment_config_manifest --verify reports/configs/experiment_config_manifest.json
+```
+
+This manifest hashes the reproduction configs listed in the paper appendix and
+checks that source configs recorded by paper-facing model-run cards still match
+their recorded SHA-256 values. It is a config-integrity check, not a rerun of
+the experiments.

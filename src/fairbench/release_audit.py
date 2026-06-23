@@ -14,6 +14,9 @@ from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 from fairbench.artifacts import read_json_object, write_json
+from fairbench.experiment_config_manifest import (
+    verify_experiment_config_manifest,
+)
 from fairbench.modules.registry import load_module_registry
 from fairbench.paper_artifact_manifest import verify_paper_artifact_manifest
 from fairbench.reproducibility import (
@@ -34,6 +37,7 @@ REQUIRED_DOCUMENTS = (
     "docs/modules/fairbench_privacy_module_card.md",
     "docs/modules/fairbench_refusal_module_card.md",
     "docs/modules/fairbench_calibration_module_card.md",
+    "docs/experiment_config_manifest.md",
     "docs/metrics/normalized_margin_privacy_gap.md",
     "docs/metrics/matched_over_refusal_gap.md",
     "docs/metrics/matched_brier_score_gap.md",
@@ -45,6 +49,8 @@ REQUIRED_DOCUMENTS = (
     "reports/claims/claim_ledger.md",
     "reports/privacy-anchor/privacy_metric_anchor_validation.json",
     "reports/privacy-anchor/privacy_metric_anchor_validation.md",
+    "reports/configs/experiment_config_manifest.json",
+    "reports/configs/experiment_config_manifest.md",
     "reports/artifacts/paper_artifact_manifest.json",
     "reports/artifacts/paper_artifact_manifest.md",
     "reports/paper-draft/reproducibility_appendix.md",
@@ -86,6 +92,7 @@ def evaluate_submission_readiness(
     panel: Mapping[str, Any],
     artifact_presence: Mapping[str, bool],
     manifest_verifications: Sequence[Mapping[str, Any]],
+    experiment_config_manifest_verification: Mapping[str, Any],
     paper_artifact_manifest_verification: Mapping[str, Any],
     git_provenance: Mapping[str, Any],
     test_evidence: Mapping[str, Any],
@@ -269,6 +276,17 @@ def evaluate_submission_readiness(
             critical=True,
             summary="Every source run manifest must pass direct verification and record a clean worktree.",
             evidence=list(manifest_verifications),
+        ),
+        _check(
+            "experiment_config_manifest_integrity",
+            experiment_config_manifest_verification.get("valid") is True
+            and experiment_config_manifest_verification.get("errors") == [],
+            critical=True,
+            summary=(
+                "Paper-facing experiment configs and source-run config hashes "
+                "must match the config manifest."
+            ),
+            evidence=dict(experiment_config_manifest_verification),
         ),
         _check(
             "paper_artifact_inventory",
@@ -560,6 +578,20 @@ def build_submission_readiness(
     paper_manifest_path = (
         reports_root / "artifacts" / "paper_artifact_manifest.json"
     )
+    config_manifest_path = (
+        reports_root / "configs" / "experiment_config_manifest.json"
+    )
+    experiment_config_manifest_verification = (
+        verify_experiment_config_manifest(config_manifest_path, repo_root=root)
+        if config_manifest_path.is_file()
+        else {
+            "valid": False,
+            "manifest_path": str(config_manifest_path),
+            "checked_paper_config_count": 0,
+            "checked_source_config_count": 0,
+            "errors": ["experiment config manifest missing"],
+        }
+    )
     paper_artifact_manifest_verification = (
         verify_paper_artifact_manifest(paper_manifest_path, repo_root=root)
         if paper_manifest_path.is_file()
@@ -589,6 +621,9 @@ def build_submission_readiness(
         panel=panel,
         artifact_presence=artifact_presence,
         manifest_verifications=manifest_verifications,
+        experiment_config_manifest_verification=(
+            experiment_config_manifest_verification
+        ),
         paper_artifact_manifest_verification=(
             paper_artifact_manifest_verification
         ),

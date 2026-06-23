@@ -3,7 +3,7 @@
 The paper artifact manifest records SHA-256 hashes and byte sizes for the
 paper-facing FairBench documentation and report bundle. It covers docs,
 generated tables, figures, result cards, model-run cards, diagnostic panels,
-and the claim evidence ledger.
+experiment-config manifests, and the claim evidence ledger.
 
 Run:
 
