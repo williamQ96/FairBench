@@ -1,5 +1,24 @@
 # Progress
 
+## 2026-06-23 Submission Readiness Audit
+
+### Implemented
+
+- Added `python -m fairbench.release_audit`, a fail-closed audit that checks
+  the current scoped paper artifact before it can be described as ready.
+- Added `docs/submission_readiness_audit.md` to define the difference between
+  `paper_artifact_ready` and `fairbench_v1_complete`.
+- Added regression tests for successful scoped readiness, dirty/non-null
+  boundary failures, and missing card-integrity or metrics fields.
+
+### Boundary
+
+- The audit can pass for the current paper artifact while still reporting
+  `fairbench_v1_complete=false`.
+- The full suite remains blocked by four unimplemented modules, experimental
+  Refusal and Calibration status, missing independent Refusal annotation,
+  smoke-scale Calibration runs, and tiny three-seed Privacy robustness.
+
 ## 2026-06-23 Clean Release Rerun
 
 ### Executed

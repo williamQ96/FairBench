@@ -221,6 +221,17 @@ artifacts each, so result-card artifact integrity is `verified`. The final
 release rerun records commit `e8d56505`, branch
 `codex/fairbench-v1-paper-ready`, and `code_state=clean`.
 
+The repository now includes a submission-readiness audit CLI:
+
+```powershell
+python -m fairbench.release_audit --repo-root . --reports-dir reports --output-dir reports/audits --run-tests
+```
+
+The audit is intentionally scoped. A passing `paper_artifact_ready` result
+means the current paper-facing Privacy result, experimental Refusal and
+Calibration boundaries, manifests, reports, and tests are internally
+consistent. It does not mean FairBench v1 is complete.
+
 ## Main References Inside This Repo
 
 - `README.md`
@@ -237,6 +248,7 @@ release rerun records commit `e8d56505`, branch
 - `docs/modules/fairbench_refusal_module_card.md`
 - `docs/modules/fairbench_calibration_module_card.md`
 - `docs/calibration_model_probability_protocol.md`
+- `docs/submission_readiness_audit.md`
 - `reports/result-cards/fairbench_privacy_result_card.json`
 - `reports/result-cards/fairbench_refusal_anchor_result_card.json`
 - `reports/result-cards/fairbench_calibration_anchor_result_card.json`
