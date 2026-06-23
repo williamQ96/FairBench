@@ -64,6 +64,8 @@
 - `docs/refusal_annotation_protocol.md`: blinded double-annotation,
   agreement, adjudication, and fail-closed release contract for free-text
   Refusal responses.
+- `docs/refusal_annotation_protocol_validation.md`: synthetic pass/fail
+  validation for Refusal annotation protocol mechanics.
 - `docs/refusal_model_generation_protocol.md`: revision-pinned open-model
   response records, chat-template execution, structural diagnostics, and
   unscored annotation handoff.
@@ -90,6 +92,8 @@
 - `reports/result-cards/`: generated machine-readable and human-readable
   Privacy model-result plus Refusal and Calibration anchor-validation cards.
 - `reports/privacy-anchor/`: generated Privacy primary-metric anchor
+  validation report.
+- `reports/refusal-annotation/`: generated Refusal annotation protocol
   validation report.
 - `reports/configs/`: generated experiment-config manifest for the
   paper-facing reproduction path.

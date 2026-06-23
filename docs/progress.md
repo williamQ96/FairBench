@@ -1,5 +1,21 @@
 # Progress
 
+## 2026-06-23 Refusal Annotation Protocol Validation
+
+### Implemented
+
+- Added `python -m fairbench.modules.refusal.annotation_validation`, which
+  validates public/private annotation packet separation on synthetic records.
+- Added synthetic pass/fail quality-gate cases: high agreement releases metric
+  input, while low agreement blocks behavior records.
+- Connected the validation report to the claim ledger, paper artifact
+  manifest, and submission-readiness audit.
+
+### Boundary
+
+- This is synthetic protocol-mechanics validation, not an independent human
+  annotation batch and not a Refusal model behavior score.
+
 ## 2026-06-23 Experiment Config Manifest
 
 ### Implemented

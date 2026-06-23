@@ -24,6 +24,8 @@ Claim statuses distinguish:
 - `metric_anchor_supported`: supported as a deterministic metric sanity check;
 - `experimental_anchor_supported`: supported only as synthetic anchor
   sensitivity evidence;
+- `protocol_validation_supported`: supported as synthetic protocol-mechanics
+  validation, not as model or human reliability evidence;
 - `protocol_exercised_unscored`: the protocol ran, but the reportable model
   score remains null;
 - `supported_boundary`: a boundary claim, such as audit-ready not meaning

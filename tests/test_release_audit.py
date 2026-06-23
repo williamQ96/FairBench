@@ -126,6 +126,14 @@ def _fixture():
             }
             for index in range(9)
         ],
+        "refusal_annotation_validation": {
+            "validation_passed": True,
+            "model_evaluation": False,
+            "human_annotation_batch": False,
+            "item_count": 8,
+            "passing_quality_gate_case": {"quality_gate_passed": True},
+            "failing_quality_gate_case": {"quality_gate_passed": False},
+        },
         "experiment_config_manifest_verification": {
             "valid": True,
             "checked_paper_config_count": 20,
@@ -173,6 +181,7 @@ class SubmissionReadinessTests(unittest.TestCase):
         fixture["git_provenance"]["dirty"] = True
         fixture["panel"]["global_score"] = 0.5
         fixture["result_cards"][1]["primary_metric_value"] = 0.3
+        fixture["refusal_annotation_validation"]["validation_passed"] = False
         fixture["experiment_config_manifest_verification"]["valid"] = False
         fixture["paper_artifact_manifest_verification"]["valid"] = False
         audit = evaluate_submission_readiness(**fixture)
@@ -185,6 +194,7 @@ class SubmissionReadinessTests(unittest.TestCase):
         self.assertIn("audit_git_state", failed)
         self.assertIn("global_score_undefined", failed)
         self.assertIn("experimental_result_boundaries", failed)
+        self.assertIn("refusal_annotation_protocol_validation", failed)
         self.assertIn("experiment_config_manifest_integrity", failed)
         self.assertIn("paper_artifact_manifest_integrity", failed)
 

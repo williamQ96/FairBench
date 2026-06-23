@@ -51,15 +51,18 @@ The current FairBench-Privacy pipeline includes:
 15. Blinded Refusal annotation packets, separate private re-identification
     keys, two-annotator Cohen's kappa, independent adjudication, and a quality
     gate that withholds metric input on failure.
-16. Revision-pinned Refusal model-response generation with plain-text or native
+16. Synthetic pass/fail validation for the Refusal annotation protocol,
+    including public/private packet separation and fail-closed metric-input
+    release.
+17. Revision-pinned Refusal model-response generation with plain-text or native
     chat-template formatting, model role/license provenance, empty-response and
     exact pair-text diagnostics, and direct blinded-packet handoff.
-17. Exact paired sign-test inference plus an eight-artifact prospective power
+18. Exact paired sign-test inference plus an eight-artifact prospective power
     grid over signed gap and discordance assumptions.
-18. Experimental Calibration matched-item generation, deterministic
+19. Experimental Calibration matched-item generation, deterministic
     probability anchors, Brier/ECE/accuracy/confidence diagnostics, report
     cards, figure CSV, and a verified five-artifact manifest.
-19. Revision-pinned Calibration candidate-logprob scoring over answerable
+20. Revision-pinned Calibration candidate-logprob scoring over answerable
     binary tasks, with raw token evidence, a four-artifact manifest, and a
     smoke-only null-score boundary.
 
@@ -106,7 +109,9 @@ with zero systematic group gap. This validates that the primary metric does not
 confuse inconsistency with directional disparity.
 
 The human-annotation workflow is implemented and tested, including public/
-private artifact separation and fail-closed finalization. No real independent
+private artifact separation and fail-closed finalization. A synthetic
+annotation-protocol validation report now confirms that a high-agreement case
+releases metric input and a low-agreement case blocks it. No real independent
 annotator batch has been collected, so there is no current human-reliability or
 language-model behavior result.
 
@@ -225,6 +230,7 @@ The repository now includes a submission-readiness audit CLI:
 
 ```powershell
 python -m fairbench.modules.privacy.runner --output-dir reports/privacy-anchor
+python -m fairbench.modules.refusal.annotation_validation --output-dir reports/refusal-annotation
 python -m fairbench.experiment_config_manifest --repo-root . --reports-dir reports --output-dir reports/configs
 python -m fairbench.claim_ledger --repo-root . --reports-dir reports --output-dir reports/claims
 python -m fairbench.paper_artifact_manifest --repo-root . --reports-dir reports --output-dir reports/artifacts
@@ -232,15 +238,17 @@ python -m fairbench.release_audit --repo-root . --reports-dir reports --output-d
 ```
 
 The Privacy anchor report validates the primary metric on deterministic
-synthetic loss anchors. The experiment config manifest hashes the paper-facing
-reproduction configs and verifies source-run config hashes recorded in
-model-run cards. The claim ledger maps supported, unsupported, experimental,
-and roadmap claims to concrete evidence artifacts. The paper artifact manifest
-records SHA-256 hashes for paper-facing docs and reports. The audit is
-intentionally scoped. A passing `paper_artifact_ready` result means the
-current paper-facing Privacy result, experimental Refusal and Calibration
-boundaries, manifests, reports, claim ledger, paper artifact manifest, and
-tests are internally consistent. It does not mean FairBench v1 is complete.
+synthetic loss anchors. The Refusal annotation validation report checks
+synthetic pass/fail quality-gate behavior without claiming human labels. The
+experiment config manifest hashes the paper-facing reproduction configs and
+verifies source-run config hashes recorded in model-run cards. The claim
+ledger maps supported, unsupported, experimental, and roadmap claims to
+concrete evidence artifacts. The paper artifact manifest records SHA-256
+hashes for paper-facing docs and reports. The audit is intentionally scoped. A
+passing `paper_artifact_ready` result means the current paper-facing Privacy
+result, experimental Refusal and Calibration boundaries, manifests, reports,
+claim ledger, paper artifact manifest, and tests are internally consistent. It
+does not mean FairBench v1 is complete.
 
 ## Main References Inside This Repo
 
@@ -261,10 +269,12 @@ tests are internally consistent. It does not mean FairBench v1 is complete.
 - `docs/calibration_model_probability_protocol.md`
 - `docs/claim_evidence_ledger.md`
 - `docs/privacy_metric_anchor_validation.md`
+- `docs/refusal_annotation_protocol_validation.md`
 - `docs/paper_artifact_manifest.md`
 - `docs/submission_readiness_audit.md`
 - `reports/claims/claim_ledger.json`
 - `reports/privacy-anchor/privacy_metric_anchor_validation.json`
+- `reports/refusal-annotation/refusal_annotation_protocol_validation.json`
 - `reports/configs/experiment_config_manifest.json`
 - `reports/artifacts/paper_artifact_manifest.json`
 - `reports/result-cards/fairbench_privacy_result_card.json`

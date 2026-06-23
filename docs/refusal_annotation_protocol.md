@@ -109,6 +109,20 @@ python -m fairbench.modules.refusal.annotation finalize --items path/to/refusal_
 
 The finalizer exits with code `2` when the quality gate fails.
 
+## Protocol Validation
+
+The paper artifact includes a synthetic pass/fail protocol validation report:
+
+```powershell
+python -m fairbench.modules.refusal.annotation_validation --output-dir reports/refusal-annotation
+```
+
+This report checks that the public packet hides source identities, the private
+key retains re-identification fields, a high-agreement synthetic label case
+releases metric input, and a low-agreement synthetic label case blocks metric
+input. It validates protocol mechanics only; it is not an independent human
+annotation batch.
+
 ## Claim Boundary
 
 A passing annotation gate supports reliability of the observable behavior

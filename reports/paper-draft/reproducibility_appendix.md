@@ -131,6 +131,16 @@ The protocol implements blinding, independent double annotation, Cohen's
 kappa, disagreement adjudication, and fail-closed release of metric input. No
 real independent annotation batch has yet been completed.
 
+Refusal annotation protocol validation:
+
+```powershell
+python -m fairbench.modules.refusal.annotation_validation --output-dir reports/refusal-annotation
+```
+
+This validation uses synthetic labels to check public/private packet
+separation and pass/fail quality-gate behavior. It is not an independent human
+annotation batch and does not produce a Refusal model score.
+
 Prospective Refusal power analysis:
 
 ```powershell
@@ -206,10 +216,11 @@ python -m fairbench.release_audit --repo-root . --reports-dir reports --output-d
 ```
 
 This audit checks the generated result cards, model-run cards, diagnostic
-panel, Privacy metric anchors, experiment config manifest, claim ledger, paper
-artifact SHA-256 manifest, source run manifests, required documentation, unit
-tests, and clean Git state. A passing paper-artifact audit is not a claim that
-the full FairBench v1 suite is complete.
+panel, Privacy metric anchors, Refusal annotation protocol validation,
+experiment config manifest, claim ledger, paper artifact SHA-256 manifest,
+source run manifests, required documentation, unit tests, and clean Git state.
+A passing paper-artifact audit is not a claim that the full FairBench v1 suite
+is complete.
 
 ## Artifact Locations
 
@@ -238,6 +249,8 @@ Key current artifact locations:
 - `reports/panels/fairbench_v1_diagnostic_panel.json`
 - `reports/privacy-anchor/privacy_metric_anchor_validation.json`
 - `reports/privacy-anchor/privacy_metric_anchor_validation.md`
+- `reports/refusal-annotation/refusal_annotation_protocol_validation.json`
+- `reports/refusal-annotation/refusal_annotation_protocol_validation.md`
 - `reports/configs/experiment_config_manifest.json`
 - `reports/configs/experiment_config_manifest.md`
 - `reports/claims/claim_ledger.json`

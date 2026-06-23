@@ -39,6 +39,7 @@ PAPER_ARTIFACT_DOCS = (
     "docs/modules/fairbench_refusal_module_card.md",
     "docs/modules/fairbench_calibration_module_card.md",
     "docs/refusal_annotation_protocol.md",
+    "docs/refusal_annotation_protocol_validation.md",
     "docs/refusal_model_generation_protocol.md",
     "docs/refusal_power_analysis.md",
     "docs/calibration_model_probability_protocol.md",
@@ -63,6 +64,11 @@ PRIVACY_ANCHOR_ARTIFACTS = (
 EXPERIMENT_CONFIG_MANIFEST_ARTIFACTS = (
     "reports/configs/experiment_config_manifest.json",
     "reports/configs/experiment_config_manifest.md",
+)
+
+REFUSAL_ANNOTATION_VALIDATION_ARTIFACTS = (
+    "reports/refusal-annotation/refusal_annotation_protocol_validation.json",
+    "reports/refusal-annotation/refusal_annotation_protocol_validation.md",
 )
 
 
@@ -101,6 +107,7 @@ def collect_paper_artifact_paths(
     paths.update(CLAIM_LEDGER_ARTIFACTS)
     paths.update(PRIVACY_ANCHOR_ARTIFACTS)
     paths.update(EXPERIMENT_CONFIG_MANIFEST_ARTIFACTS)
+    paths.update(REFUSAL_ANNOTATION_VALIDATION_ARTIFACTS)
     paths.add(_portable_path(Path(reports_dir) / "report_manifest.json"))
     if not report_manifest_path.is_file():
         return sorted(paths)

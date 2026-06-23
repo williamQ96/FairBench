@@ -130,6 +130,10 @@ def build_claim_ledger(
     privacy_anchor_path = report_path(
         "privacy-anchor", "privacy_metric_anchor_validation.json"
     )
+    refusal_annotation_validation_path = report_path(
+        "refusal-annotation",
+        "refusal_annotation_protocol_validation.json",
+    )
     config_manifest_path = report_path(
         "configs", "experiment_config_manifest.json"
     )
@@ -143,6 +147,10 @@ def build_claim_ledger(
     refusal = _read_optional_json(root, refusal_path)
     calibration = _read_optional_json(root, calibration_path)
     privacy_anchor = _read_optional_json(root, privacy_anchor_path)
+    refusal_annotation_validation = _read_optional_json(
+        root,
+        refusal_annotation_validation_path,
+    )
     config_manifest = _read_optional_json(root, config_manifest_path)
     model_manifest = _read_optional_json(root, model_manifest_path)
 
@@ -446,6 +454,54 @@ def build_claim_ledger(
             boundaries=[
                 "responses are not behavior-scored",
                 "independent annotation quality gate has not passed",
+            ],
+        ),
+        _claim(
+            claim_id="refusal_annotation_protocol_validation",
+            status="protocol_validation_supported",
+            claim=(
+                "The Refusal annotation workflow has synthetic pass/fail "
+                "quality-gate validation for public/private packet separation "
+                "and metric-input release."
+            ),
+            scope="FairBench-Refusal annotation protocol mechanics",
+            evidence=[
+                evidence_artifact(
+                    refusal_annotation_validation_path,
+                    "protocol_validation_report",
+                    {
+                        "validation_passed": (
+                            refusal_annotation_validation.get(
+                                "validation_passed"
+                            )
+                        ),
+                        "model_evaluation": (
+                            refusal_annotation_validation.get(
+                                "model_evaluation"
+                            )
+                        ),
+                        "human_annotation_batch": (
+                            refusal_annotation_validation.get(
+                                "human_annotation_batch"
+                            )
+                        ),
+                        "item_count": refusal_annotation_validation.get(
+                            "item_count"
+                        ),
+                    },
+                ),
+                evidence_artifact(
+                    report_path(
+                        "refusal-annotation",
+                        "refusal_annotation_protocol_validation.md",
+                    ),
+                    "protocol_validation_report",
+                ),
+            ],
+            boundaries=[
+                "synthetic label simulation only",
+                "validates protocol mechanics, not annotator reliability",
+                "does not create a Refusal model behavior score",
             ],
         ),
         _claim(

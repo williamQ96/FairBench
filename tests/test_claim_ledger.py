@@ -78,6 +78,17 @@ def _write_fixture_reports(root: Path) -> None:
         },
     )
     write_json(
+        reports
+        / "refusal-annotation"
+        / "refusal_annotation_protocol_validation.json",
+        {
+            "validation_passed": True,
+            "model_evaluation": False,
+            "human_annotation_batch": False,
+            "item_count": 8,
+        },
+    )
+    write_json(
         reports / "configs" / "experiment_config_manifest.json",
         {
             "summary": {
@@ -118,6 +129,7 @@ def _write_fixture_reports(root: Path) -> None:
         "tables/probability_calibration_anchor_validation_table.md",
         "tables/calibration_model_evaluation_table.md",
         "privacy-anchor/privacy_metric_anchor_validation.md",
+        "refusal-annotation/refusal_annotation_protocol_validation.md",
         "configs/experiment_config_manifest.md",
         "paper-draft/ethics_limitations.md",
     ):
@@ -143,6 +155,7 @@ class ClaimLedgerTests(unittest.TestCase):
         self.assertIn("privacy_normalized_margin_gap_current", claim_ids)
         self.assertIn("privacy_metric_anchor_validation", claim_ids)
         self.assertIn("paper_experiment_configs_hashed", claim_ids)
+        self.assertIn("refusal_annotation_protocol_validation", claim_ids)
         self.assertIn("unsupported_real_world_claims", claim_ids)
         self.assertIn("blocker_unimplemented_modules", claim_ids)
 

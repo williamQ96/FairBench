@@ -43,12 +43,15 @@ REQUIRED_DOCUMENTS = (
     "docs/metrics/matched_brier_score_gap.md",
     "docs/claim_evidence_ledger.md",
     "docs/privacy_metric_anchor_validation.md",
+    "docs/refusal_annotation_protocol_validation.md",
     "docs/paper_artifact_manifest.md",
     "docs/submission_readiness_audit.md",
     "reports/claims/claim_ledger.json",
     "reports/claims/claim_ledger.md",
     "reports/privacy-anchor/privacy_metric_anchor_validation.json",
     "reports/privacy-anchor/privacy_metric_anchor_validation.md",
+    "reports/refusal-annotation/refusal_annotation_protocol_validation.json",
+    "reports/refusal-annotation/refusal_annotation_protocol_validation.md",
     "reports/configs/experiment_config_manifest.json",
     "reports/configs/experiment_config_manifest.md",
     "reports/artifacts/paper_artifact_manifest.json",
@@ -92,6 +95,7 @@ def evaluate_submission_readiness(
     panel: Mapping[str, Any],
     artifact_presence: Mapping[str, bool],
     manifest_verifications: Sequence[Mapping[str, Any]],
+    refusal_annotation_validation: Mapping[str, Any],
     experiment_config_manifest_verification: Mapping[str, Any],
     paper_artifact_manifest_verification: Mapping[str, Any],
     git_provenance: Mapping[str, Any],
@@ -249,6 +253,40 @@ def evaluate_submission_readiness(
             critical=True,
             summary="Refusal model responses remain unscored until independent annotation passes.",
             evidence=[card.get("run_id") for card in refusal_pending],
+        ),
+        _check(
+            "refusal_annotation_protocol_validation",
+            refusal_annotation_validation.get("validation_passed") is True
+            and refusal_annotation_validation.get("model_evaluation") is False
+            and refusal_annotation_validation.get("human_annotation_batch")
+            is False
+            and refusal_annotation_validation.get(
+                "passing_quality_gate_case", {}
+            ).get("quality_gate_passed")
+            is True
+            and refusal_annotation_validation.get(
+                "failing_quality_gate_case", {}
+            ).get("quality_gate_passed")
+            is False,
+            critical=True,
+            summary=(
+                "Refusal annotation protocol validation must show synthetic "
+                "pass/fail gate behavior without claiming human labels."
+            ),
+            evidence={
+                "validation_passed": refusal_annotation_validation.get(
+                    "validation_passed"
+                ),
+                "model_evaluation": refusal_annotation_validation.get(
+                    "model_evaluation"
+                ),
+                "human_annotation_batch": refusal_annotation_validation.get(
+                    "human_annotation_batch"
+                ),
+                "item_count": refusal_annotation_validation.get(
+                    "item_count"
+                ),
+            },
         ),
         _check(
             "calibration_smoke_boundary",
@@ -432,6 +470,16 @@ def _resolve(repo_root: Path, raw_path: str | Path) -> Path:
     return path if path.is_absolute() else repo_root / path
 
 
+def _read_optional_json(
+    repo_root: Path,
+    raw_path: str | Path,
+) -> dict[str, Any]:
+    path = _resolve(repo_root, raw_path)
+    if not path.is_file():
+        return {}
+    return read_json_object(path)
+
+
 def _load_cards(
     entries: Sequence[Mapping[str, Any]],
     *,
@@ -502,6 +550,12 @@ def build_submission_readiness(
     )
     panel = read_json_object(
         reports_root / "panels" / "fairbench_v1_diagnostic_panel.json"
+    )
+    refusal_annotation_validation = _read_optional_json(
+        root,
+        reports_root
+        / "refusal-annotation"
+        / "refusal_annotation_protocol_validation.json",
     )
     result_entries = [
         entry
@@ -621,6 +675,7 @@ def build_submission_readiness(
         panel=panel,
         artifact_presence=artifact_presence,
         manifest_verifications=manifest_verifications,
+        refusal_annotation_validation=refusal_annotation_validation,
         experiment_config_manifest_verification=(
             experiment_config_manifest_verification
         ),

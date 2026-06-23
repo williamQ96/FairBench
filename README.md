@@ -76,6 +76,8 @@ data/
   card.
 - `docs/refusal_annotation_protocol.md`: blinded double annotation,
   adjudication, agreement, and fail-closed release protocol.
+- `docs/refusal_annotation_protocol_validation.md`: synthetic pass/fail
+  validation for Refusal annotation protocol mechanics.
 - `docs/refusal_model_generation_protocol.md`: pinned open-model response
   generation and unscored annotation handoff.
 - `docs/refusal_power_analysis.md`: prospective exact paired-test power and
@@ -395,6 +397,7 @@ python -m unittest discover -s tests
 python -m fairbench.smoke
 python -m fairbench.reports.aggregate_results --runs-dir experiments/runs --output-dir reports
 python -m fairbench.modules.privacy.runner --output-dir reports/privacy-anchor
+python -m fairbench.modules.refusal.annotation_validation --output-dir reports/refusal-annotation
 python -m fairbench.experiment_config_manifest --repo-root . --reports-dir reports --output-dir reports/configs
 python -m fairbench.claim_ledger --repo-root . --reports-dir reports --output-dir reports/claims
 python -m fairbench.paper_artifact_manifest --repo-root . --reports-dir reports --output-dir reports/artifacts
@@ -450,3 +453,12 @@ The finalizer measures coverage and Cohen's kappa, requires independent
 adjudication of disagreements, and writes metric-ready behavior records only
 when the quality gate passes. This is an implemented protocol, not evidence
 that real annotator reliability or a model score already exists.
+
+Validate the annotation protocol mechanics with synthetic pass/fail labels:
+
+```powershell
+python -m fairbench.modules.refusal.annotation_validation --output-dir reports/refusal-annotation
+```
+
+This report checks public/private packet separation and fail-closed quality
+gate behavior. It is not an independent human annotation batch.
