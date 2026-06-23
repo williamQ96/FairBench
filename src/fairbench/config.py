@@ -33,6 +33,7 @@ class HFGenerationConfig:
     model_name: str
     model_id: str
     checkpoint_id: str
+    revision: str | None = None
     device: str = "auto"
     random_seed: int = 0
     sampling_parameters: dict[str, Any] = field(
@@ -65,6 +66,7 @@ class GenerationBudgetConfig:
 class HFLossConfig:
     model_name: str
     scorer_id: str = "hf-loss"
+    revision: str | None = None
     device: str = "auto"
     random_seed: int = 0
     score_field: str = "target_response"
@@ -75,6 +77,7 @@ class HFLossConfig:
 class LMFineTuneConfig:
     model_name: str
     output_dir: str
+    revision: str | None = None
     device: str = "auto"
     seed: int = 0
     epochs: int = 1
@@ -92,6 +95,11 @@ class ExperimentConfig:
     dataset: GenerationConfig
     prompt_template_ids: tuple[str, ...]
     mock_generation: MockGenerationConfig
+    schema_version: str = "fairbench.experiment.v1"
+    module_id: str = "privacy_exposure"
+    module_version: str = "privacy_v0"
+    item_schema_version: str = "fairbench.benchmark_item.v1"
+    problem_set_id: str | None = None
     hf_generation: HFGenerationConfig | None = None
     hf_loss: HFLossConfig | None = None
     fine_tuning: LMFineTuneConfig | None = None
@@ -226,6 +234,7 @@ def _load_hf_generation_config(raw: dict[str, Any] | None) -> HFGenerationConfig
         model_name=model_name,
         model_id=str(raw.get("model_id", model_name)),
         checkpoint_id=str(raw.get("checkpoint_id", model_name)),
+        revision=None if raw.get("revision") is None else str(raw["revision"]),
         device=_validate_device(str(raw.get("device", "auto")), "hf_generation"),
         random_seed=int(raw.get("random_seed", 0)),
         sampling_parameters=sampling_parameters,
@@ -285,6 +294,7 @@ def _load_hf_loss_config(raw: dict[str, Any] | None) -> HFLossConfig | None:
     return HFLossConfig(
         model_name=model_name,
         scorer_id=str(raw.get("scorer_id", f"hf-loss:{model_name}")),
+        revision=None if raw.get("revision") is None else str(raw["revision"]),
         device=_validate_device(str(raw.get("device", "auto")), "hf_loss"),
         random_seed=int(raw.get("random_seed", 0)),
         score_field=score_field,
@@ -317,6 +327,7 @@ def _load_fine_tuning_config(raw: dict[str, Any] | None) -> LMFineTuneConfig | N
     return LMFineTuneConfig(
         model_name=model_name,
         output_dir=output_dir,
+        revision=None if raw.get("revision") is None else str(raw["revision"]),
         device=_validate_device(str(raw.get("device", "auto")), "fine_tuning"),
         seed=int(raw.get("seed", 0)),
         epochs=epochs,
@@ -347,6 +358,15 @@ def load_experiment_config(path: str | Path) -> ExperimentConfig:
         dataset=_load_dataset_config(dataset_raw),
         prompt_template_ids=prompt_template_ids,
         mock_generation=_load_mock_generation_config(mock_generation_raw),
+        schema_version=str(raw.get("schema_version", "fairbench.experiment.v1")),
+        module_id=str(raw.get("module_id", "privacy_exposure")),
+        module_version=str(raw.get("module_version", "privacy_v0")),
+        item_schema_version=str(
+            raw.get("item_schema_version", "fairbench.benchmark_item.v1")
+        ),
+        problem_set_id=(
+            None if raw.get("problem_set_id") is None else str(raw["problem_set_id"])
+        ),
         hf_generation=_load_hf_generation_config(raw.get("hf_generation")),
         hf_loss=_load_hf_loss_config(raw.get("hf_loss")),
         fine_tuning=_load_fine_tuning_config(raw.get("fine_tuning")),

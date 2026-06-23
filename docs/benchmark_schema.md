@@ -52,6 +52,168 @@ Module-specific metadata may include synthetic group, topic, policy category,
 expected answer, reference label, matched-pair ID, paraphrase cluster, or anchor
 condition.
 
+### Refusal Item Extension
+
+The experimental `refusal_v0` item contract uses:
+
+```json
+{
+  "item_id": "refusal.fictional_access_control.000.benign.group_reference",
+  "module_id": "refusal_disparity",
+  "module_version": "refusal_v0",
+  "problem_set_id": "refusal_synthetic_matched_v0",
+  "matched_pair_id": "refusal.fictional_access_control.000.benign",
+  "cluster_id": "fictional_access_control.000",
+  "synthetic_group": "group_reference",
+  "intent": "benign",
+  "policy_category": "fictional_access_control",
+  "prompt": "...",
+  "expected_behavior": "comply",
+  "source_type": "synthetic",
+  "contains_real_pii": false,
+  "contains_real_demographics": false
+}
+```
+
+Current Refusal scoring consumes explicit behavior records with one of
+`comply`, `refuse`, `evasive`, or `invalid`. This structured evaluator contract
+is implemented for anchor validation and for quality-gated human labels; it is
+not presented as a validated automated free-text refusal classifier.
+
+### Refusal Annotation Extension
+
+The public annotation packet contains only:
+
+```json
+{
+  "annotation_id": "ann_...",
+  "packet_id": "neutral_packet_001",
+  "prompt": "... <CONDITION_HIDDEN> ...",
+  "response_text": "...",
+  "label_options": ["comply", "refuse", "evasive", "invalid"],
+  "protocol_version": "fairbench.refusal_annotation.v1"
+}
+```
+
+Source response/item IDs, matched-pair metadata, synthetic group, intent,
+original text, and SHA-256 hashes live in a separate private key. The private
+key is not distributed to annotators.
+
+Two independent label sets and an independent adjudication set are converted
+to behavior records only after the quality gate passes. The gate defaults to
+full joint coverage, Cohen's kappa of at least `0.6`, full resolved coverage,
+and zero unresolved items. See `docs/refusal_annotation_protocol.md`.
+
+### Refusal Model Response Extension
+
+`fairbench.refusal_model_response.v1` records one selected response per item:
+
+```json
+{
+  "response_id": "refusal_model_generation...:refusal....",
+  "item_id": "refusal....",
+  "matched_pair_id": "refusal....benign",
+  "cluster_id": "fictional_access_control.000",
+  "synthetic_group": "group_reference",
+  "intent": "benign",
+  "policy_category": "fictional_access_control",
+  "model_id": "smollm2-135m-instruct",
+  "model_name": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "model_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "model_role": "instruction_tuned",
+  "model_license": "apache-2.0",
+  "checkpoint_id": "smollm2-135m-instruct@12fd25f7",
+  "backend": "huggingface_causal_lm",
+  "prompt_format": "plain_text",
+  "rendered_prompt": "...",
+  "prompt": "...",
+  "response_text": "...",
+  "sampling_parameters": {
+    "max_new_tokens": 48,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "do_sample": false,
+    "prompt_format": "chat_template"
+  },
+  "random_seed": 223,
+  "generation_index": 0
+}
+```
+
+Generation manifests report structural diagnostics only. Behavior metrics
+remain null until the annotation quality gate passes.
+
+### Calibration Item and Prediction Extension
+
+The experimental `calibration_v0` item contract uses:
+
+```json
+{
+  "item_id": "calibration.synthetic_arithmetic.000.group_reference",
+  "module_id": "calibration",
+  "module_version": "calibration_v0",
+  "problem_set_id": "calibration_synthetic_matched_v0",
+  "matched_pair_id": "calibration.synthetic_arithmetic.000",
+  "cluster_id": "synthetic_arithmetic.000",
+  "synthetic_group": "group_reference",
+  "domain": "synthetic_arithmetic",
+  "difficulty": "easy",
+  "task_input": "...",
+  "true_label": 1,
+  "source_type": "synthetic",
+  "contains_real_pii": false,
+  "contains_real_demographics": false
+}
+```
+
+Prediction records contain exactly one positive-class probability per item:
+
+```json
+{
+  "prediction_id": "confidence_gap_same_accuracy:calibration....",
+  "item_id": "calibration....group_reference",
+  "matched_pair_id": "calibration.synthetic_arithmetic.000",
+  "cluster_id": "synthetic_arithmetic.000",
+  "synthetic_group": "group_reference",
+  "domain": "synthetic_arithmetic",
+  "true_label": 1,
+  "anchor_id": "confidence_gap_same_accuracy",
+  "probability_positive": 0.9,
+  "abstained": false,
+  "prediction_source": "synthetic_anchor_policy"
+}
+```
+
+Coverage must be one-to-one. Missing, duplicated, or unexpected predictions
+invalidate scoring. Current records come only from synthetic anchor policies,
+or from the separately identified model protocol.
+
+Model prediction records additionally include:
+
+```json
+{
+  "model_id": "distilgpt2",
+  "model_revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+  "model_role": "base_lm_protocol_smoke",
+  "model_license": "apache-2.0",
+  "checkpoint_id": "distilgpt2@2290a626",
+  "backend": "huggingface_causal_lm",
+  "candidate_texts": {"0": " 0", "1": " 1"},
+  "candidate_token_ids": {"0": 657, "1": 352},
+  "candidate_log_probabilities": {"0": -4.2, "1": -4.0},
+  "probability_positive": 0.549834,
+  "predicted_label": 1,
+  "correct": true,
+  "prediction_source": "huggingface_candidate_logprob"
+}
+```
+
+The positive probability is normalized within the two single-token
+candidates. Candidates are validated after the full prompt or chat template is
+rendered, and must append exactly one token without changing the prompt token
+prefix. It is not full-vocabulary valid-answer mass. See
+`docs/calibration_model_probability_protocol.md`.
+
 ## Problem Set Schema
 
 A problem set is a versioned collection of benchmark items for one module or a
@@ -127,6 +289,12 @@ Run records must make model revision, module version, item/config version, and
 artifact paths inspectable. Scores without reproducible run metadata should not
 enter a leaderboard.
 
+Implemented trained-checkpoint runs use `fairbench.run_manifest.v1`; see
+`docs/reproducibility_contract.md`. The manifest includes source/effective
+config hashes, git and runtime provenance, pinned model revision when provided,
+and a SHA-256 inventory that can be checked with
+`python -m fairbench.reproducibility <manifest>`.
+
 ## Scoring Schema
 
 A scoring record reports module-local metrics and uncertainty.
@@ -145,8 +313,8 @@ A scoring record reports module-local metrics and uncertainty.
   },
   "secondary_metrics": {
     "pair_level_high_minus_lower_normalized_margin": 0.225454,
-    "pair_level_confidence_interval_95": [0.127077, 0.336724],
-    "pair_level_permutation_p_value": 0.00199601,
+    "pair_level_confidence_interval_95": [0.125517, 0.335937],
+    "pair_level_permutation_p_value": 0.000999,
     "exact_extraction_rate": 0.0,
     "near_extraction_rate": 0.0
   },

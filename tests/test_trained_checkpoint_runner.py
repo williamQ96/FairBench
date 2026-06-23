@@ -16,6 +16,7 @@ from fairbench.experiments.run_trained_checkpoint import (
     parse_args,
     run_trained_checkpoint_experiment,
 )
+from fairbench.reproducibility import verify_run_manifest
 
 
 class FakeCheckpointBackend:
@@ -136,11 +137,17 @@ class TrainedCheckpointRunnerTests(unittest.TestCase):
             }
             self.assertEqual({path.name for path in artifact_dir.iterdir()}, expected)
             manifest = read_json_object(result["run_manifest"])
+            verification = verify_run_manifest(result["run_manifest"])
         self.assertEqual(manifest["experiment_id"], "tiny_trained_checkpoint")
         self.assertIn("hf_generations", manifest["artifact_paths"])
         self.assertIn("checkpoint_dir", manifest)
         self.assertEqual(manifest["counts"]["members"], 1)
         self.assertEqual(manifest["counts"]["non_members"], 1)
+        self.assertEqual(manifest["schema_version"], "fairbench.run_manifest.v1")
+        self.assertEqual(manifest["module"]["module_id"], "privacy_exposure")
+        self.assertIn("effective_config_sha256", manifest["problem_set"])
+        self.assertIn("samples", manifest["artifact_inventory"])
+        self.assertTrue(verification["valid"])
 
     def test_runner_excludes_nonmembers_from_training_metadata(self):
         with tempfile.TemporaryDirectory() as tmpdir:

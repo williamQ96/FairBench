@@ -15,7 +15,7 @@ from fairbench.models.hf_backend import HFBackendError
 
 
 DEFAULT_CONFIG = Path("experiments/configs/groupwise_exposure_hard_pairs_seeded.json")
-DEFAULT_OUTPUT_DIR = Path("experiments/runs/groupwise_exposure_hard_pairs_multiseed")
+DEFAULT_OUTPUT_DIR = Path("experiments/runs/groupwise_exposure_hard_pairs_multiseed_v1")
 
 
 def _read_config(path: str | Path) -> dict[str, object]:
@@ -45,6 +45,8 @@ def materialize_seeded_config(
     base_experiment_id = str(raw.get("experiment_id", "fairbench_experiment"))
     raw["experiment_id"] = f"{base_experiment_id}_seed_{seed}"
     raw["seed_list"] = [seed]
+    if raw.get("problem_set_id") is not None:
+        raw["problem_set_id"] = f"{raw['problem_set_id']}_seed_{seed}"
     dataset = raw.get("dataset")
     if isinstance(dataset, dict):
         dataset["seed"] = seed
@@ -265,7 +267,7 @@ def aggregate_multiseed_run_dirs(
         for row in seed_rows
     )
     return {
-        "experiment_id": "groupwise_exposure_hard_pairs_multiseed",
+        "experiment_id": "groupwise_exposure_hard_pairs_multiseed_v1",
         "run_count": len(seed_rows),
         "seed_count": seed_count,
         "pair_record_count": len(pair_records),

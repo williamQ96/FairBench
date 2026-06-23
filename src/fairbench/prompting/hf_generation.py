@@ -60,7 +60,11 @@ def run_hf_generation(
 ) -> list[GenerationRecord]:
     """Run inference-only generation using a real or fake HF-like backend."""
 
-    hf_backend = backend or HFBackend.from_model_name(config.model_name, device=config.device)
+    hf_backend = backend or HFBackend.from_model_name(
+        config.model_name,
+        revision=config.revision,
+        device=config.device,
+    )
     budget = generation_budget or GenerationBudgetConfig()
     effective_templates = effective_prompt_template_ids(prompt_template_ids, budget)
     sampling_grid = expand_sampling_parameter_grid(config.sampling_parameters, budget)

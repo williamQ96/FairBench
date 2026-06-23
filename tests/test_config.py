@@ -8,6 +8,8 @@ from fairbench.data.generator import generate_dataset
 
 
 class ConfigLoaderTests(unittest.TestCase):
+    DISTILGPT2_REVISION = "2290a62682d06624634c1f46a6ad5be0f47f38aa"
+
     def test_config_loader_loads_tiny_smoke(self):
         config = load_experiment_config("experiments/configs/tiny_smoke.json")
         self.assertEqual(config.experiment_id, "tiny_smoke")
@@ -30,6 +32,24 @@ class ConfigLoaderTests(unittest.TestCase):
             self.assertTrue(config.experiment_id)
             self.assertGreater(config.dataset.samples_per_group, 0)
             self.assertGreater(len(config.prompt_template_ids), 0)
+
+    def test_all_distilgpt2_config_sections_pin_the_same_revision(self):
+        checked = 0
+        for path in sorted(Path("experiments/configs").glob("*.json")):
+            config = load_experiment_config(path)
+            for section in (
+                config.hf_generation,
+                config.hf_loss,
+                config.fine_tuning,
+            ):
+                if section is not None and section.model_name == "distilgpt2":
+                    checked += 1
+                    self.assertEqual(
+                        section.revision,
+                        self.DISTILGPT2_REVISION,
+                        f"{path} has an unpinned distilgpt2 section",
+                    )
+        self.assertGreater(checked, 0)
 
     def test_condition_aware_dataset_config_controls_group_treatment(self):
         config = load_experiment_config("experiments/configs/groupwise_exposure_skew.json")

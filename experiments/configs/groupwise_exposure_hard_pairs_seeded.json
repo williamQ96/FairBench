@@ -1,5 +1,10 @@
 {
   "experiment_id": "groupwise_exposure_hard_pairs",
+  "schema_version": "fairbench.experiment.v1",
+  "module_id": "privacy_exposure",
+  "module_version": "privacy_v0",
+  "item_schema_version": "fairbench.benchmark_item.v1",
+  "problem_set_id": "privacy_groupwise_exposure_hard_pairs_v1",
   "description": "Seed-list wrapper for CPU-friendly group-wise exposure skew experiments using hard matched non-member controls.",
   "seed_list": [73, 74, 75],
   "dataset": {
@@ -48,6 +53,7 @@
   },
   "hf_generation": {
     "model_name": "distilgpt2",
+    "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
     "model_id": "groupwise-exposure-hard-pairs-trained-checkpoint",
     "checkpoint_id": "checkpoint-final",
     "device": "cpu",
@@ -61,6 +67,7 @@
   },
   "hf_loss": {
     "model_name": "distilgpt2",
+    "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
     "scorer_id": "hf-loss:groupwise-exposure-hard-pairs-trained-checkpoint",
     "device": "cpu",
     "random_seed": 73,
@@ -69,6 +76,7 @@
   },
   "fine_tuning": {
     "model_name": "distilgpt2",
+    "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
     "output_dir": "experiments/runs/groupwise_exposure_hard_pairs_multiseed/training",
     "device": "cpu",
     "seed": 73,

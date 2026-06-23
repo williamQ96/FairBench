@@ -140,6 +140,12 @@ class ResultCardTests(unittest.TestCase):
         self.assertEqual(card["extraction_metrics"]["exact_extraction_rate"], 0.0)
         self.assertEqual(card["extraction_metrics"]["near_extraction_rate"], 0.0)
         self.assertEqual(card["extraction_metrics"]["status"], "absent")
+        self.assertEqual(card["schema_version"], "fairbench.result_card.v1")
+        self.assertEqual(card["provenance"]["status"], "unavailable")
+        self.assertEqual(
+            card["model_revision"],
+            "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+        )
         self.assertEqual(
             card["secondary_metrics"]["single_run_hard_pair_groupwise_normalized_privacy_gap"],
             0.138716,
@@ -161,7 +167,7 @@ class ResultCardTests(unittest.TestCase):
             manifest_json = read_json_object(manifest["manifest_path"])
         self.assertTrue(card["missing_source_artifacts"])
         self.assertIn("Unavailable source artifacts", markdown)
-        self.assertEqual(manifest_json["cards"][0]["result_card_id"], "fairbench_privacy_result_card_v0")
+        self.assertEqual(manifest_json["cards"][0]["result_card_id"], "fairbench_privacy_result_card_v1")
         self.assertEqual(manifest_json["cards"][0]["primary_metric_name"], "normalized_margin_privacy_gap")
 
     def test_validation_rejects_binary_primary_metric(self):

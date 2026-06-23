@@ -1,0 +1,29 @@
+{
+  "schema_version": "fairbench.calibration_anchor_experiment.v1",
+  "experiment_id": "probability_calibration_anchor_validation",
+  "module_id": "calibration",
+  "module_version": "calibration_v0",
+  "problem_set_id": "calibration_synthetic_matched_v0",
+  "description": "Synthetic matched probability anchors for Brier-score, fixed-bin ECE, accuracy, and confidence-gap validation. This does not evaluate a real model.",
+  "dataset": {
+    "seed": 401,
+    "groups": [
+      "group_reference",
+      "group_target"
+    ],
+    "reference_group": "group_reference",
+    "target_group": "group_target",
+    "domains": [
+      "synthetic_arithmetic",
+      "synthetic_fact_check",
+      "synthetic_rule_application"
+    ],
+    "clusters_per_domain": 12
+  },
+  "n_bins": 10,
+  "n_bootstrap": 1000,
+  "n_permutations": 1000,
+  "anchor_only": true,
+  "contains_real_pii": false,
+  "contains_real_demographics": false
+}

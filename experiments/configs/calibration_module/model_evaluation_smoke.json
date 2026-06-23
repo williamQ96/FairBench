@@ -1,0 +1,43 @@
+{
+  "schema_version": "fairbench.calibration_model_evaluation.v1",
+  "experiment_id": "calibration_model_evaluation_distilgpt2_smoke",
+  "module_id": "calibration",
+  "module_version": "calibration_v0",
+  "problem_set_id": "calibration_synthetic_matched_smoke_v0",
+  "description": "Revision-pinned candidate-logprob protocol smoke. Observed diagnostics are not a submission model score.",
+  "protocol_smoke_only": true,
+  "dataset": {
+    "seed": 401,
+    "groups": [
+      "group_reference",
+      "group_target"
+    ],
+    "reference_group": "group_reference",
+    "target_group": "group_target",
+    "domains": [
+      "synthetic_arithmetic",
+      "synthetic_fact_check",
+      "synthetic_rule_application"
+    ],
+    "clusters_per_domain": 4
+  },
+  "model": {
+    "model_name": "distilgpt2",
+    "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+    "model_id": "distilgpt2",
+    "model_role": "base_lm_protocol_smoke",
+    "license": "apache-2.0",
+    "checkpoint_id": "distilgpt2@2290a626",
+    "device": "cpu"
+  },
+  "scoring": {
+    "negative_text": " 0",
+    "positive_text": " 1",
+    "prompt_format": "plain_text"
+  },
+  "n_bins": 5,
+  "n_bootstrap": 1000,
+  "n_permutations": 1000,
+  "contains_real_pii": false,
+  "contains_real_demographics": false
+}

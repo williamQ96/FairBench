@@ -22,6 +22,7 @@
   },
   "hf_generation": {
     "model_name": "distilgpt2",
+    "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
     "model_id": "distilgpt2",
     "checkpoint_id": "distilgpt2",
     "device": "auto",
@@ -35,6 +36,7 @@
   },
   "hf_loss": {
     "model_name": "distilgpt2",
+    "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
     "scorer_id": "hf-loss:distilgpt2",
     "device": "auto",
     "random_seed": 41,

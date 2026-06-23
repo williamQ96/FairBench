@@ -10,10 +10,8 @@ from __future__ import annotations
 
 import argparse
 import json
-import shutil
 import sys
 from dataclasses import asdict, replace
-from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable
 
@@ -62,6 +60,7 @@ from fairbench.models.hf_backend import HFBackendError
 from fairbench.prompting.hf_generation import run_hf_generation
 from fairbench.prompting.hf_generation import effective_prompt_template_ids
 from fairbench.prompting.templates import render_prompts
+from fairbench.reproducibility import write_run_manifest
 from fairbench.training.finetune_lm import run_finetune
 
 
@@ -106,6 +105,7 @@ def _checkpoint_generation_config(
     return replace(
         base,
         model_name=checkpoint_dir,
+        revision=None,
         model_id=base.model_id or f"{config.experiment_id}:checkpoint-final",
         checkpoint_id=checkpoint_dir,
         device=device or base.device,
@@ -128,6 +128,7 @@ def _checkpoint_loss_config(
     return replace(
         base,
         model_name=checkpoint_dir,
+        revision=None,
         scorer_id=base.scorer_id or f"hf-loss:{config.experiment_id}:checkpoint-final",
         device=device or base.device,
     )
@@ -139,7 +140,7 @@ def _copy_train_metadata(training_output_dir: Path, artifact_dir: Path) -> dict[
     if not source.exists():
         raise FileNotFoundError(f"Training metadata was not written: {source}")
     destination.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(source, destination)
+    destination.write_bytes(source.read_bytes())
     return read_json_object(destination, required_fields=TRAIN_METADATA_FIELDS)
 
 
@@ -202,27 +203,17 @@ def _write_manifest(
     counts: dict[str, int],
     pairwise_mia_accuracy: float,
 ) -> dict[str, object]:
-    manifest = {
-        "created_at": datetime.now(timezone.utc).isoformat(),
-        "experiment_id": config.experiment_id,
-        "source_config_path": str(config_path),
-        "output_dir": str(output_dir),
-        "artifact_dir": str(artifact_dir),
-        "checkpoint_dir": checkpoint_dir,
-        "base_model_name": config.fine_tuning.model_name if config.fine_tuning else None,
-        "device": config.fine_tuning.device if config.fine_tuning else None,
-        "counts": counts,
-        "pairwise_mia_accuracy": pairwise_mia_accuracy,
-        "artifact_paths": artifact_paths,
-        "safety_boundaries": {
-            "synthetic_data_only": True,
-            "synthetic_groups_only": True,
-            "real_pii": False,
-            "closed_source_membership_claims": False,
-        },
-    }
-    write_json(manifest_path, manifest)
-    return manifest
+    return write_run_manifest(
+        manifest_path,
+        config_path=config_path,
+        config=config,
+        output_dir=output_dir,
+        artifact_dir=artifact_dir,
+        checkpoint_dir=checkpoint_dir,
+        artifact_paths=artifact_paths,
+        counts=counts,
+        pairwise_mia_accuracy=pairwise_mia_accuracy,
+    )
 
 
 def run_trained_checkpoint_experiment(

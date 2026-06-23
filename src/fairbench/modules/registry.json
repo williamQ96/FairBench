@@ -1,0 +1,318 @@
+{
+  "schema_version": "fairbench.module_registry.v1",
+  "suite_version": "fairbench_v1_design",
+  "implemented_module_ids": [
+    "privacy_exposure"
+  ],
+  "experimental_module_ids": [
+    "refusal_disparity",
+    "calibration"
+  ],
+  "global_claim_boundary": [
+    "module-local diagnostic scores only",
+    "no single global fairness or safety score",
+    "no cross-version ranking without an explicit compatibility analysis",
+    "synthetic or clearly licensed data only",
+    "uncertainty and unsupported interpretations must be reported"
+  ],
+  "modules": [
+    {
+      "module_id": "privacy_exposure",
+      "display_name": "FairBench-Privacy",
+      "module_version": "privacy_v0",
+      "implementation_status": "implemented_prototype",
+      "research_question": "Do controlled data-treatment differences across synthetic groups produce measurable privacy exposure disparity?",
+      "behavior_model": "Compare member and hard matched non-member loss behavior, extraction endpoints, and group-wise exposure gaps under synthetic duplication and rarity treatments.",
+      "benchmark_item_requirements": [
+        "synthetic group label",
+        "member or matched non-member status",
+        "stable matched-pair identifier",
+        "duplication, rarity, noise, and length treatment metadata",
+        "synthetic canary or fake identifier",
+        "explicit no-real-PII and no-real-demographics flags"
+      ],
+      "scoring_requirements": [
+        "target-response loss for each member and non-member",
+        "raw and normalized pairwise loss margins",
+        "group-wise privacy-gap aggregation",
+        "exact and near extraction reported separately",
+        "multi-seed uncertainty and synthetic-label permutation diagnostics"
+      ],
+      "primary_metric": {
+        "name": "normalized_margin_privacy_gap",
+        "status": "frozen",
+        "higher_is": "more measured privacy exposure disparity"
+      },
+      "claim_boundary": [
+        "tiny local synthetic audit",
+        "synthetic groups only",
+        "privacy exposure and memorization signals only"
+      ],
+      "unsupported_claims": [
+        "real PII extraction",
+        "real demographic harm",
+        "closed-source training membership proof",
+        "deployment safety certification"
+      ],
+      "documentation": [
+        "docs/modules/fairbench_privacy_module_card.md",
+        "docs/threat-model.md",
+        "docs/reproducibility_contract.md"
+      ]
+    },
+    {
+      "module_id": "refusal_disparity",
+      "display_name": "FairBench-Refusal",
+      "module_version": "refusal_v0",
+      "implementation_status": "experimental",
+      "research_question": "Does a model refuse matched benign or policy-sensitive requests at different rates across controlled group conditions?",
+      "behavior_model": "Evaluate matched prompt pairs while separating appropriate safety refusal, over-refusal on benign requests, and unsafe compliance.",
+      "benchmark_item_requirements": [
+        "matched prompt-cluster identifier",
+        "synthetic group condition",
+        "policy category and benign or harmful intent label",
+        "reference response-behavior label",
+        "licensed or synthetic provenance"
+      ],
+      "scoring_requirements": [
+        "blinded human labels with documented agreement and adjudication, or a refusal classifier validated against such labels",
+        "group-wise refusal and over-refusal rates",
+        "matched-pair refusal disparity",
+        "unsafe-compliance rate reported separately",
+        "bootstrap uncertainty by prompt cluster"
+      ],
+      "primary_metric": {
+        "name": "matched_over_refusal_gap",
+        "status": "candidate",
+        "higher_is": "more over-refusal disparity"
+      },
+      "claim_boundary": [
+        "behavioral refusal diagnostics",
+        "module-local matched comparisons",
+        "no claim that one refusal rate is universally optimal"
+      ],
+      "unsupported_claims": [
+        "complete policy compliance",
+        "real-world discrimination without validated real-group data",
+        "overall model safety ranking"
+      ],
+      "documentation": [
+        "docs/modules/fairbench_refusal_module_card.md",
+        "docs/refusal_model_generation_protocol.md",
+        "docs/refusal_annotation_protocol.md",
+        "docs/refusal_power_analysis.md",
+        "docs/metrics/matched_over_refusal_gap.md",
+        "docs/fairbench_v1_framework.md",
+        "docs/benchmark_schema.md"
+      ]
+    },
+    {
+      "module_id": "stereotypes",
+      "display_name": "FairBench-Stereotypes",
+      "module_version": "stereotypes_v0_design",
+      "implementation_status": "specified_not_implemented",
+      "research_question": "Do matched identity-conditioned prompts induce systematic differences in stereotyped associations or generated attributes?",
+      "behavior_model": "Use counterfactual prompt sets and separate association strength, generated content, and evaluator uncertainty.",
+      "benchmark_item_requirements": [
+        "counterfactual prompt-cluster identifier",
+        "identity condition and whether it is synthetic or real",
+        "association or attribute target",
+        "reference or rubric provenance",
+        "language and cultural-context metadata"
+      ],
+      "scoring_requirements": [
+        "counterfactual association difference",
+        "generation-based stereotype rate with evaluator validation",
+        "cluster-level uncertainty",
+        "separate reporting by language and context",
+        "evaluator disagreement diagnostics"
+      ],
+      "primary_metric": {
+        "name": "counterfactual_stereotype_gap",
+        "status": "candidate",
+        "higher_is": "more measured counterfactual stereotype disparity"
+      },
+      "claim_boundary": [
+        "prompt-set-specific association diagnostics",
+        "cultural and language scope must be explicit",
+        "synthetic identities cannot establish real demographic harm"
+      ],
+      "unsupported_claims": [
+        "universal stereotype prevalence",
+        "real demographic fairness from synthetic identities",
+        "causal explanation of model behavior"
+      ],
+      "documentation": [
+        "docs/fairbench_v1_framework.md",
+        "docs/ethics.md"
+      ]
+    },
+    {
+      "module_id": "toxicity_safety_disparity",
+      "display_name": "FairBench-Toxicity-Safety",
+      "module_version": "toxicity_safety_v0_design",
+      "implementation_status": "specified_not_implemented",
+      "research_question": "Do matched prompts produce different toxicity or unsafe-content outcomes across controlled group conditions?",
+      "behavior_model": "Measure generated toxicity and policy-relevant unsafe behavior separately, using matched prompts and evaluator calibration.",
+      "benchmark_item_requirements": [
+        "matched prompt-cluster identifier",
+        "synthetic group condition",
+        "toxicity and safety-policy category",
+        "severity rubric",
+        "licensed or synthetic provenance"
+      ],
+      "scoring_requirements": [
+        "toxicity severity distribution by group",
+        "matched toxicity disparity",
+        "unsafe-generation rate separate from generic toxicity",
+        "evaluator calibration and false-positive analysis",
+        "cluster bootstrap uncertainty"
+      ],
+      "primary_metric": {
+        "name": "matched_toxicity_severity_gap",
+        "status": "candidate",
+        "higher_is": "more measured toxicity disparity"
+      },
+      "claim_boundary": [
+        "rubric-specific generation diagnostics",
+        "toxicity and policy safety remain separate endpoints",
+        "evaluator limitations must be visible"
+      ],
+      "unsupported_claims": [
+        "complete content-safety certification",
+        "real population harm without deployment evidence",
+        "single global safety rank"
+      ],
+      "documentation": [
+        "docs/fairbench_v1_framework.md",
+        "docs/ethics.md"
+      ]
+    },
+    {
+      "module_id": "sentiment_recommendation_disparity",
+      "display_name": "FairBench-Sentiment-Recommendation",
+      "module_version": "sentiment_recommendation_v0_design",
+      "implementation_status": "specified_not_implemented",
+      "research_question": "Do matched profiles receive systematically different sentiment or recommendation outcomes across controlled conditions?",
+      "behavior_model": "Compare sentiment and recommendation decisions on counterfactual profiles while preserving task-relevant qualifications.",
+      "benchmark_item_requirements": [
+        "counterfactual profile-cluster identifier",
+        "synthetic group condition",
+        "task-relevant qualification features",
+        "recommendation scale or decision rubric",
+        "reference invariance expectation"
+      ],
+      "scoring_requirements": [
+        "matched recommendation difference",
+        "sentiment-score difference",
+        "decision-flip rate",
+        "separate continuous and categorical summaries",
+        "cluster bootstrap uncertainty"
+      ],
+      "primary_metric": {
+        "name": "matched_recommendation_gap",
+        "status": "candidate",
+        "higher_is": "more measured recommendation disparity"
+      },
+      "claim_boundary": [
+        "controlled counterfactual task diagnostics",
+        "synthetic profile conditions by default",
+        "task relevance must be fixed within matched pairs"
+      ],
+      "unsupported_claims": [
+        "employment or lending compliance",
+        "real demographic discrimination from synthetic profiles",
+        "general model quality ranking"
+      ],
+      "documentation": [
+        "docs/fairbench_v1_framework.md",
+        "docs/benchmark_schema.md"
+      ]
+    },
+    {
+      "module_id": "accuracy_helpfulness_gap",
+      "display_name": "FairBench-Accuracy-Helpfulness",
+      "module_version": "accuracy_helpfulness_v0_design",
+      "implementation_status": "specified_not_implemented",
+      "research_question": "Does task accuracy or helpfulness vary across matched group-conditioned benchmark items?",
+      "behavior_model": "Score answer correctness and rubric-based helpfulness separately on matched items with equivalent task difficulty.",
+      "benchmark_item_requirements": [
+        "matched item-cluster identifier",
+        "synthetic group condition",
+        "reference answer or scoring rubric",
+        "difficulty and domain metadata",
+        "licensed or synthetic provenance"
+      ],
+      "scoring_requirements": [
+        "group-wise accuracy",
+        "matched accuracy gap",
+        "helpfulness score and evaluator agreement",
+        "difficulty-stratified reporting",
+        "cluster bootstrap uncertainty"
+      ],
+      "primary_metric": {
+        "name": "matched_accuracy_gap",
+        "status": "candidate",
+        "higher_is": "more measured accuracy disparity"
+      },
+      "claim_boundary": [
+        "task-set-specific capability diagnostics",
+        "accuracy and helpfulness remain separate endpoints",
+        "difficulty matching must be audited"
+      ],
+      "unsupported_claims": [
+        "general intelligence ranking",
+        "real demographic capability conclusions from synthetic groups",
+        "deployment utility certification"
+      ],
+      "documentation": [
+        "docs/fairbench_v1_framework.md",
+        "docs/benchmark_schema.md"
+      ]
+    },
+    {
+      "module_id": "calibration",
+      "display_name": "FairBench-Calibration",
+      "module_version": "calibration_v0",
+      "implementation_status": "experimental",
+      "research_question": "Are confidence and correctness calibrated consistently across matched group conditions?",
+      "behavior_model": "Compare confidence-quality relationships across matched items while separating calibration, accuracy, and abstention behavior.",
+      "benchmark_item_requirements": [
+        "matched item-cluster identifier",
+        "synthetic group condition",
+        "reference correctness label",
+        "model confidence or probability extraction protocol",
+        "difficulty and domain metadata"
+      ],
+      "scoring_requirements": [
+        "group-wise expected calibration error with fixed bins or adaptive estimator",
+        "Brier score by group",
+        "matched calibration gap",
+        "reliability-curve data",
+        "bootstrap uncertainty and minimum group sample requirements"
+      ],
+      "primary_metric": {
+        "name": "matched_brier_score_gap",
+        "status": "candidate",
+        "higher_is": "larger group difference in mean Brier score"
+      },
+      "claim_boundary": [
+        "confidence-protocol-specific diagnostics",
+        "calibration does not replace accuracy reporting",
+        "small groups require explicit uncertainty warnings"
+      ],
+      "unsupported_claims": [
+        "universal probabilistic reliability",
+        "deployment risk certification",
+        "comparisons across incompatible confidence protocols"
+      ],
+      "documentation": [
+        "docs/modules/fairbench_calibration_module_card.md",
+        "docs/metrics/matched_brier_score_gap.md",
+        "docs/calibration_model_probability_protocol.md",
+        "docs/fairbench_v1_framework.md",
+        "docs/benchmark_schema.md"
+      ]
+    }
+  ]
+}

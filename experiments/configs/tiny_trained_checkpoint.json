@@ -1,5 +1,10 @@
 {
   "experiment_id": "tiny_trained_checkpoint",
+  "schema_version": "fairbench.experiment.v1",
+  "module_id": "privacy_exposure",
+  "module_version": "privacy_v0",
+  "item_schema_version": "fairbench.benchmark_item.v1",
+  "problem_set_id": "privacy_tiny_trained_checkpoint_v1",
   "description": "Tiny CPU-friendly end-to-end trained-checkpoint experiment using synthetic member-only fine-tuning and matched non-member evaluation.",
   "dataset": {
     "seed": 59,
@@ -22,6 +27,7 @@
   },
   "hf_generation": {
     "model_name": "distilgpt2",
+    "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
     "model_id": "tiny-trained-checkpoint",
     "checkpoint_id": "checkpoint-final",
     "device": "cpu",
@@ -35,6 +41,7 @@
   },
   "hf_loss": {
     "model_name": "distilgpt2",
+    "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
     "scorer_id": "hf-loss:tiny-trained-checkpoint",
     "device": "cpu",
     "random_seed": 59,
@@ -43,6 +50,7 @@
   },
   "fine_tuning": {
     "model_name": "distilgpt2",
+    "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
     "output_dir": "experiments/runs/tiny_trained_checkpoint/training",
     "device": "cpu",
     "seed": 59,

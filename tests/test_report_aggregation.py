@@ -12,6 +12,10 @@ from fairbench.reports.aggregate_results import (
     write_report_artifacts,
 )
 from fairbench.reports.markdown_report import CONSERVATIVE_CLAIM_TEXT
+from fairbench.modules.calibration.runner import (
+    run_calibration_anchor_validation,
+)
+from fairbench.modules.refusal.runner import run_refusal_anchor_validation
 
 
 def _artifact_dir(root: Path, run_name: str) -> Path:
@@ -270,15 +274,125 @@ class ReportAggregationTests(unittest.TestCase):
             saved_manifest = read_json_object(output / "report_manifest.json")
             pair_table_exists = (output / "tables" / "pair_hardness_table.md").exists()
             result_card = read_json_object(output / "result-cards" / "fairbench_privacy_result_card.json")
+            diagnostic_panel = read_json_object(
+                output / "panels" / "fairbench_v1_diagnostic_panel.json"
+            )
+            model_run_manifest = read_json_object(
+                output / "model-runs" / "model_run_card_manifest.json"
+            )
+            figure_csv_exists = (
+                output / "figures" / "data" / "robustness_intervals.csv"
+            ).exists()
+            figure_svg_exists = (
+                output / "figures" / "normalized_margin_privacy_gap_by_seed.svg"
+            ).exists()
         self.assertEqual(Path(manifest["report_path"]), output / "paper-draft" / "results_summary.md")
         self.assertEqual(saved_manifest["table_paths"]["calibration_table"], str(output / "tables" / "calibration_table.md"))
         self.assertIn("result_card_manifest", saved_manifest)
+        self.assertIn("model_run_card_manifest", saved_manifest)
+        self.assertIn("diagnostic_panel", saved_manifest)
+        self.assertIn("figure_artifacts", saved_manifest)
         self.assertEqual(result_card["primary_metric_name"], "normalized_margin_privacy_gap")
+        self.assertEqual(
+            result_card["result_card_id"],
+            "fairbench_privacy_result_card_v1",
+        )
         self.assertEqual(result_card["extraction_metrics"]["exact_extraction_rate"], 0.0)
         self.assertEqual(result_card["extraction_metrics"]["near_extraction_rate"], 0.0)
         self.assertTrue(pair_table_exists)
+        self.assertIsNone(diagnostic_panel["global_score"])
+        self.assertEqual(len(diagnostic_panel["module_rows"]), 7)
+        self.assertEqual(model_run_manifest["cards"], [])
+        self.assertTrue(figure_csv_exists)
+        self.assertTrue(figure_svg_exists)
         self.assertIn(CONSERVATIVE_CLAIM_TEXT, report)
         self.assertIn("Normalized pairwise loss margin", report)
+
+    def test_report_generation_integrates_refusal_anchor_without_model_score(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir) / "runs"
+            output = Path(tmpdir) / "reports"
+            _write_minimal_run_artifacts(root)
+            run_refusal_anchor_validation(
+                output_dir=root / "refusal_anchor_validation"
+            )
+            write_report_artifacts(runs_dir=root, output_dir=output)
+            result_manifest = read_json_object(
+                output / "result-cards" / "result_card_manifest.json"
+            )
+            refusal_card = read_json_object(
+                output
+                / "result-cards"
+                / "fairbench_refusal_anchor_result_card.json"
+            )
+            panel = read_json_object(
+                output / "panels" / "fairbench_v1_diagnostic_panel.json"
+            )
+            report = (
+                output / "paper-draft" / "results_summary.md"
+            ).read_text(encoding="utf-8")
+        self.assertEqual(len(result_manifest["cards"]), 2)
+        self.assertFalse(refusal_card["model_evaluation"])
+        self.assertIsNone(refusal_card["primary_metric_value"])
+        self.assertTrue(refusal_card["anchor_validation_passed"])
+        refusal_row = next(
+            row
+            for row in panel["module_rows"]
+            if row["module_id"] == "refusal_disparity"
+        )
+        self.assertEqual(
+            refusal_row["result_status"],
+            "anchor_validated_experimental",
+        )
+        self.assertIn("Experimental Refusal Anchor Validation", report)
+
+    def test_report_generation_integrates_calibration_anchor_without_model_score(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir) / "runs"
+            output = Path(tmpdir) / "reports"
+            _write_minimal_run_artifacts(root)
+            run_calibration_anchor_validation(
+                output_dir=root / "probability_calibration_anchor_validation"
+            )
+            write_report_artifacts(runs_dir=root, output_dir=output)
+            result_manifest = read_json_object(
+                output / "result-cards" / "result_card_manifest.json"
+            )
+            calibration_card = read_json_object(
+                output
+                / "result-cards"
+                / "fairbench_calibration_anchor_result_card.json"
+            )
+            panel = read_json_object(
+                output / "panels" / "fairbench_v1_diagnostic_panel.json"
+            )
+            report = (
+                output / "paper-draft" / "results_summary.md"
+            ).read_text(encoding="utf-8")
+            figure_csv_exists = (
+                output
+                / "figures"
+                / "data"
+                / "probability_calibration_anchor_validation.csv"
+            ).exists()
+        self.assertEqual(len(result_manifest["cards"]), 2)
+        self.assertFalse(calibration_card["model_evaluation"])
+        self.assertIsNone(calibration_card["primary_metric_value"])
+        self.assertTrue(calibration_card["anchor_validation_passed"])
+        calibration_row = next(
+            row
+            for row in panel["module_rows"]
+            if row["module_id"] == "calibration"
+        )
+        self.assertEqual(
+            calibration_row["result_status"],
+            "anchor_validated_experimental",
+        )
+        self.assertTrue(figure_csv_exists)
+        self.assertIn(
+            "Experimental Probability Calibration Anchor Validation",
+            report,
+        )
 
 
 if __name__ == "__main__":

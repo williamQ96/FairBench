@@ -13,8 +13,27 @@ from fairbench.experiments.pair_hardness_summary import (
     build_pair_hardness_comparison,
     build_pair_hardness_summary_from_run_dir,
 )
+from fairbench.reports.calibration_module import (
+    calibration_anchor_table,
+    calibration_model_table,
+    collect_calibration_anchor_rows,
+    collect_calibration_model_rows,
+)
+from fairbench.reports.figure_data import write_figure_data_artifacts
 from fairbench.reports.markdown_report import build_results_summary_report
+from fairbench.reports.model_run_cards import (
+    write_diagnostic_panel_artifacts,
+    write_model_run_card_artifacts,
+)
 from fairbench.reports.result_cards import write_result_card_artifacts
+from fairbench.reports.refusal import (
+    collect_refusal_anchor_rows,
+    collect_refusal_model_generation_rows,
+    collect_refusal_power_rows,
+    refusal_anchor_table,
+    refusal_model_generation_table,
+    refusal_power_table,
+)
 from fairbench.reports.tables import markdown_table
 
 
@@ -22,7 +41,8 @@ CALIBRATION_RUNS = ("calibration_weak", "calibration_medium", "calibration_stron
 PAIR_HARDNESS_RUNS = ("calibration_medium", "calibration_hard_pairs")
 GROUPWISE_EXPOSURE_RUN = "groupwise_exposure_hard_pairs"
 EXTRACTION_BUDGET_RUN = "extraction_budget_probe"
-ROBUSTNESS_RUN = "groupwise_exposure_hard_pairs_multiseed"
+ROBUSTNESS_RUN = "groupwise_exposure_hard_pairs_multiseed_v1"
+LEGACY_ROBUSTNESS_RUN = "groupwise_exposure_hard_pairs_multiseed"
 
 
 def _read_json_if_exists(path: Path) -> dict[str, Any] | None:
@@ -380,10 +400,14 @@ def extraction_budget_table(rows: list[Mapping[str, object]]) -> str:
 
 def collect_robustness_rows(runs_dir: str | Path) -> tuple[list[dict[str, object]], dict[str, object] | None]:
     root = Path(runs_dir)
-    summary = _read_json_if_exists(root / ROBUSTNESS_RUN / "multiseed_summary.json")
+    run_name = ROBUSTNESS_RUN
+    summary = _read_json_if_exists(root / run_name / "multiseed_summary.json")
+    if summary is None:
+        run_name = LEGACY_ROBUSTNESS_RUN
+        summary = _read_json_if_exists(root / run_name / "multiseed_summary.json")
     if summary is None:
         return [
-            _summary_or_missing(ROBUSTNESS_RUN, "multi-seed robustness summary not found")
+            _summary_or_missing(run_name, "multi-seed robustness summary not found")
         ], None
     rows: list[dict[str, object]] = []
     for estimate in summary.get("metric_estimates", []):
@@ -446,12 +470,46 @@ def build_report_artifacts(runs_dir: str | Path) -> dict[str, object]:
     exposure_rows, exposure_summary = collect_groupwise_exposure_rows(runs_dir)
     extraction_rows, extraction_summary = collect_extraction_budget_rows(runs_dir)
     robustness_rows, robustness_summary = collect_robustness_rows(runs_dir)
+    refusal_rows, refusal_validation = collect_refusal_anchor_rows(runs_dir)
+    refusal_model_rows = collect_refusal_model_generation_rows(runs_dir)
+    refusal_power_rows, refusal_power_summary = collect_refusal_power_rows(
+        runs_dir
+    )
+    probability_calibration_rows, probability_calibration_validation = (
+        collect_calibration_anchor_rows(runs_dir)
+    )
+    calibration_model_rows = collect_calibration_model_rows(runs_dir)
     tables = {
         "calibration": calibration_table(calibration_rows),
         "pair_hardness": pair_hardness_table(pair_rows),
         "groupwise_exposure": groupwise_exposure_table(exposure_rows),
         "extraction_budget": extraction_budget_table(extraction_rows),
         "robustness": robustness_table(robustness_rows),
+        "refusal_anchor": (
+            refusal_anchor_table(refusal_rows)
+            if refusal_rows
+            else "anchor | status\n--- | ---\nrefusal_anchor_validation | missing"
+        ),
+        "refusal_model_generation": (
+            refusal_model_generation_table(refusal_model_rows)
+            if refusal_model_rows
+            else "run_id | status\n--- | ---\nrefusal_model_generation | missing"
+        ),
+        "refusal_power": (
+            refusal_power_table(refusal_power_rows)
+            if refusal_power_rows
+            else "design | status\n--- | ---\nrefusal_power_analysis | missing"
+        ),
+        "probability_calibration_anchor": (
+            calibration_anchor_table(probability_calibration_rows)
+            if probability_calibration_rows
+            else "anchor | status\n--- | ---\nprobability_calibration | missing"
+        ),
+        "calibration_model_evaluation": (
+            calibration_model_table(calibration_model_rows)
+            if calibration_model_rows
+            else "run_id | status\n--- | ---\ncalibration_model_evaluation | missing"
+        ),
     }
     observations = {
         "binary_pairwise_saturated": any(
@@ -468,6 +526,15 @@ def build_report_artifacts(runs_dir: str | Path) -> dict[str, object]:
         "exposure_summary": exposure_summary or {},
         "robustness_summary": robustness_summary or {},
         "has_multiseed": robustness_summary is not None,
+        "refusal_anchor_validation": refusal_validation or {},
+        "refusal_model_generation_count": len(refusal_model_rows),
+        "refusal_power_summary": refusal_power_summary or {},
+        "probability_calibration_anchor_validation": (
+            probability_calibration_validation or {}
+        ),
+        "calibration_model_evaluation_count": len(
+            calibration_model_rows
+        ),
     }
     return {
         "tables": tables,
@@ -478,6 +545,11 @@ def build_report_artifacts(runs_dir: str | Path) -> dict[str, object]:
             "groupwise_exposure": exposure_rows,
             "extraction_budget": extraction_rows,
             "robustness": robustness_rows,
+            "refusal_anchor": refusal_rows,
+            "refusal_model_generation": refusal_model_rows,
+            "refusal_power": refusal_power_rows,
+            "probability_calibration_anchor": probability_calibration_rows,
+            "calibration_model_evaluation": calibration_model_rows,
         },
         "report": build_results_summary_report(tables=tables, observations=observations),
     }
@@ -496,6 +568,22 @@ def write_report_artifacts(*, runs_dir: str | Path, output_dir: str | Path) -> d
         "groupwise_exposure_table": table_dir / "groupwise_exposure_table.md",
         "extraction_budget_table": table_dir / "extraction_budget_table.md",
         "robustness_table": table_dir / "robustness_table.md",
+        "refusal_anchor_validation_table": (
+            table_dir / "refusal_anchor_validation_table.md"
+        ),
+        "refusal_model_generation_table": (
+            table_dir / "refusal_model_generation_table.md"
+        ),
+        "refusal_power_analysis_table": (
+            table_dir / "refusal_power_analysis_table.md"
+        ),
+        "probability_calibration_anchor_validation_table": (
+            table_dir
+            / "probability_calibration_anchor_validation_table.md"
+        ),
+        "calibration_model_evaluation_table": (
+            table_dir / "calibration_model_evaluation_table.md"
+        ),
     }
     table_paths["calibration_table"].write_text(
         artifacts["tables"]["calibration"] + "\n",
@@ -517,6 +605,26 @@ def write_report_artifacts(*, runs_dir: str | Path, output_dir: str | Path) -> d
         artifacts["tables"]["robustness"] + "\n",
         encoding="utf-8",
     )
+    table_paths["refusal_anchor_validation_table"].write_text(
+        artifacts["tables"]["refusal_anchor"] + "\n",
+        encoding="utf-8",
+    )
+    table_paths["refusal_model_generation_table"].write_text(
+        artifacts["tables"]["refusal_model_generation"] + "\n",
+        encoding="utf-8",
+    )
+    table_paths["refusal_power_analysis_table"].write_text(
+        artifacts["tables"]["refusal_power"] + "\n",
+        encoding="utf-8",
+    )
+    table_paths["probability_calibration_anchor_validation_table"].write_text(
+        artifacts["tables"]["probability_calibration_anchor"] + "\n",
+        encoding="utf-8",
+    )
+    table_paths["calibration_model_evaluation_table"].write_text(
+        artifacts["tables"]["calibration_model_evaluation"] + "\n",
+        encoding="utf-8",
+    )
     report_path = draft_dir / "results_summary.md"
     report_path.write_text(str(artifacts["report"]), encoding="utf-8")
     manifest_path = output_root / "report_manifest.json"
@@ -536,6 +644,30 @@ def write_report_artifacts(*, runs_dir: str | Path, output_dir: str | Path) -> d
         output_dir=output_root,
     )
     manifest["result_card_manifest"] = result_card_manifest
+    manifest["refusal_anchor_table"] = str(
+        table_paths["refusal_anchor_validation_table"]
+    )
+    manifest["refusal_model_generation_table"] = str(
+        table_paths["refusal_model_generation_table"]
+    )
+    manifest["refusal_power_analysis_table"] = str(
+        table_paths["refusal_power_analysis_table"]
+    )
+    model_run_card_manifest = write_model_run_card_artifacts(
+        runs_dir=runs_dir,
+        output_dir=output_root,
+    )
+    manifest["model_run_card_manifest"] = model_run_card_manifest
+    diagnostic_panel = write_diagnostic_panel_artifacts(
+        result_card_manifest_path=result_card_manifest["manifest_path"],
+        model_run_manifest_path=model_run_card_manifest["manifest_path"],
+        output_dir=output_root,
+    )
+    manifest["diagnostic_panel"] = diagnostic_panel
+    manifest["figure_artifacts"] = write_figure_data_artifacts(
+        artifacts,
+        output_dir=output_root,
+    )
     manifest_path.write_text(
         json.dumps(manifest, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",

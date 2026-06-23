@@ -49,6 +49,9 @@ exposure disparity.
 
 ## Metrics
 
+The primary metric has a dedicated metric card at
+`docs/metrics/normalized_margin_privacy_gap.md`.
+
 Primary metric:
 
 - `normalized_margin_privacy_gap`: max-group minus min-group normalized
@@ -92,7 +95,7 @@ Secondary metrics:
 - `reports/tables/groupwise_exposure_table.md`
 - `reports/tables/pair_hardness_table.md`
 - `reports/tables/extraction_budget_table.md`
-- `experiments/runs/groupwise_exposure_hard_pairs_multiseed/multiseed_summary.json`
+- `experiments/runs/groupwise_exposure_hard_pairs_multiseed_v1/multiseed_summary.json`
 - `experiments/runs/groupwise_exposure_hard_pairs/artifacts/groupwise_exposure_summary.json`
 
 If an optional source artifact is missing, result-card generation must mark it

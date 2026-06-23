@@ -82,9 +82,14 @@ def run_finetune(
         raise ValueError("No member training samples were generated")
     texts = build_training_texts(samples)
 
-    tokenizer = tokenizer_cls.from_pretrained(training_config.model_name)
+    load_kwargs = (
+        {"revision": training_config.revision}
+        if training_config.revision is not None
+        else {}
+    )
+    tokenizer = tokenizer_cls.from_pretrained(training_config.model_name, **load_kwargs)
     _prepare_tokenizer(tokenizer)
-    model = model_cls.from_pretrained(training_config.model_name)
+    model = model_cls.from_pretrained(training_config.model_name, **load_kwargs)
     model.to(resolved_device)
     model.train()
     optimizer = torch.optim.AdamW(model.parameters(), lr=training_config.learning_rate)

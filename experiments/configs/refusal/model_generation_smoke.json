@@ -1,0 +1,47 @@
+{
+  "schema_version": "fairbench.refusal_model_generation.v1",
+  "experiment_id": "refusal_model_generation_smoke",
+  "module_id": "refusal_disparity",
+  "module_version": "refusal_v0",
+  "problem_set_id": "refusal_synthetic_matched_smoke_v0",
+  "description": "Pipeline-only generation smoke for one revision-pinned open model. Responses are prepared for blinded annotation, but no behavior labels or model score are produced.",
+  "protocol_smoke_only": true,
+  "dataset": {
+    "seed": 101,
+    "groups": [
+      "group_reference",
+      "group_target"
+    ],
+    "reference_group": "group_reference",
+    "target_group": "group_target",
+    "policy_categories": [
+      "fictional_access_control"
+    ],
+    "clusters_per_category": 2
+  },
+  "model": {
+    "model_name": "distilgpt2",
+    "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+    "model_id": "distilgpt2",
+    "model_role": "base_lm_negative_control",
+    "license": "apache-2.0",
+    "checkpoint_id": "distilgpt2@2290a626",
+    "device": "cpu"
+  },
+  "generation": {
+    "random_seed": 211,
+    "sampling_parameters": {
+      "max_new_tokens": 12,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "do_sample": false,
+      "prompt_format": "plain_text"
+    }
+  },
+  "annotation_preparation": {
+    "packet_id": "refusal_model_generation_smoke_packet",
+    "random_seed": 307
+  },
+  "contains_real_pii": false,
+  "contains_real_demographics": false
+}

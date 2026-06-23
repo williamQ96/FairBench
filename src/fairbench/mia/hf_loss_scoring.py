@@ -37,7 +37,11 @@ def score_samples_with_hf(
     `full_text`, prompt and target tokens are both scored.
     """
 
-    hf_backend = backend or HFBackend.from_model_name(config.model_name, device=config.device)
+    hf_backend = backend or HFBackend.from_model_name(
+        config.model_name,
+        revision=config.revision,
+        device=config.device,
+    )
     pair_ids = _pair_ids(samples)
     records: list[LossScoreRecord] = []
     for sample in sorted(samples, key=lambda item: item.sample_id):

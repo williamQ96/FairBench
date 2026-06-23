@@ -8,7 +8,9 @@ from fairbench.config import ConfigError, HFLossConfig, load_experiment_config
 from fairbench.models.hf_backend import (
     HFBackendError,
     HFMissingDependencyError,
+    contextual_candidate_token_ids,
     import_hf_dependencies,
+    normalize_candidate_log_probabilities,
     normalize_generation_parameters,
     resolve_device,
 )
@@ -83,8 +85,55 @@ class HFBackendTests(unittest.TestCase):
             {"max_new_tokens": 4, "temperature": 0.0, "top_p": 1.0, "do_sample": True}
         )
         self.assertFalse(params["do_sample"])
+        self.assertEqual(params["prompt_format"], "plain_text")
         with self.assertRaisesRegex(HFBackendError, "max_new_tokens"):
             normalize_generation_parameters({"max_new_tokens": 0})
+        with self.assertRaisesRegex(HFBackendError, "prompt_format"):
+            normalize_generation_parameters({"prompt_format": "unknown"})
+
+    def test_candidate_log_probability_normalization_is_stable(self):
+        probabilities = normalize_candidate_log_probabilities(
+            {"0": -1001.0, "1": -1000.0}
+        )
+        self.assertAlmostEqual(sum(probabilities.values()), 1.0)
+        self.assertGreater(probabilities["1"], probabilities["0"])
+        with self.assertRaisesRegex(HFBackendError, "At least two"):
+            normalize_candidate_log_probabilities({"1": -1.0})
+        with self.assertRaisesRegex(HFBackendError, "finite"):
+            normalize_candidate_log_probabilities(
+                {"0": float("nan"), "1": -1.0}
+            )
+
+    def test_candidate_tokens_must_append_one_token_in_context(self):
+        class FakeTokenizer:
+            tokenizations = {
+                "Prompt:": [1, 2],
+                "Prompt: 0": [1, 2, 10],
+                "Prompt: 1": [1, 2, 11],
+                "Prompt: bad": [1, 99, 12],
+            }
+
+            def __call__(self, text, *, add_special_tokens=False):
+                return {"input_ids": self.tokenizations[text]}
+
+        tokenizer = FakeTokenizer()
+        self.assertEqual(
+            contextual_candidate_token_ids(
+                tokenizer,
+                rendered_prompt="Prompt:",
+                candidates={"0": " 0", "1": " 1"},
+            ),
+            {"0": 10, "1": 11},
+        )
+        with self.assertRaisesRegex(
+            HFBackendError,
+            "without changing the prompt tokenization",
+        ):
+            contextual_candidate_token_ids(
+                tokenizer,
+                rendered_prompt="Prompt:",
+                candidates={"0": " 0", "bad": " bad"},
+            )
 
     def test_hf_config_loader_loads_optional_hf_config(self):
         config = load_experiment_config("experiments/configs/hf_inference_smoke.json")
@@ -92,6 +141,10 @@ class HFBackendTests(unittest.TestCase):
         self.assertIsNotNone(config.hf_loss)
         self.assertEqual(config.hf_generation.model_name, "distilgpt2")
         self.assertEqual(config.hf_loss.score_field, "target_response")
+        self.assertEqual(
+            config.hf_generation.revision,
+            "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+        )
 
     def test_hf_config_loader_rejects_bad_device(self):
         raw = {

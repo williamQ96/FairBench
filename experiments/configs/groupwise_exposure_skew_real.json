@@ -46,6 +46,7 @@
   },
   "hf_generation": {
     "model_name": "distilgpt2",
+    "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
     "model_id": "groupwise-exposure-skew-trained-checkpoint",
     "checkpoint_id": "checkpoint-final",
     "device": "cpu",
@@ -59,6 +60,7 @@
   },
   "hf_loss": {
     "model_name": "distilgpt2",
+    "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
     "scorer_id": "hf-loss:groupwise-exposure-skew-trained-checkpoint",
     "device": "cpu",
     "random_seed": 73,
@@ -67,6 +69,7 @@
   },
   "fine_tuning": {
     "model_name": "distilgpt2",
+    "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
     "output_dir": "experiments/runs/groupwise_exposure_skew/training",
     "device": "cpu",
     "seed": 73,

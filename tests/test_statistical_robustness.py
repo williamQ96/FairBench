@@ -149,6 +149,10 @@ class StatisticalRobustnessTests(unittest.TestCase):
         self.assertEqual(config["hf_generation"]["random_seed"], 99)
         self.assertEqual(config["hf_loss"]["random_seed"], 99)
         self.assertEqual(config["fine_tuning"]["seed"], 99)
+        self.assertEqual(
+            config["problem_set_id"],
+            "privacy_groupwise_exposure_hard_pairs_v1_seed_99",
+        )
 
 
 if __name__ == "__main__":

@@ -13,7 +13,14 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Mapping
 
-from fairbench.artifacts import write_json
+from fairbench.artifacts import ArtifactError, write_json
+from fairbench.artifacts import read_json_object
+from fairbench.config import ConfigError, load_experiment_config
+from fairbench.reproducibility import verify_run_manifest
+from fairbench.reports.calibration_module import (
+    write_calibration_anchor_result_card,
+)
+from fairbench.reports.refusal import write_refusal_anchor_result_card
 
 
 class ResultCardError(ValueError):
@@ -45,9 +52,11 @@ MODULE_CARD_REQUIRED_FIELDS = frozenset(
 RESULT_CARD_REQUIRED_FIELDS = frozenset(
     {
         "result_card_id",
+        "schema_version",
         "module_id",
         "run_id",
         "model_id",
+        "model_revision",
         "task_name",
         "config_path",
         "artifact_paths",
@@ -64,6 +73,7 @@ RESULT_CARD_REQUIRED_FIELDS = frozenset(
         "generated_at",
         "source_artifacts",
         "reproducibility_commands",
+        "provenance",
     }
 )
 
@@ -167,7 +177,7 @@ def fairbench_privacy_module_card() -> dict[str, Any]:
             "reports/tables/groupwise_exposure_table.md",
             "reports/tables/pair_hardness_table.md",
             "reports/tables/extraction_budget_table.md",
-            "experiments/runs/groupwise_exposure_hard_pairs_multiseed/multiseed_summary.json",
+            "experiments/runs/groupwise_exposure_hard_pairs_multiseed_v1/multiseed_summary.json",
             "experiments/runs/groupwise_exposure_hard_pairs/artifacts/groupwise_exposure_summary.json",
         ],
         "reproducibility_commands": PRIVACY_REPRO_COMMANDS,
@@ -189,6 +199,97 @@ def _artifact_entry(path: Path) -> dict[str, Any]:
     return {
         "path": str(path),
         "available": path.exists(),
+    }
+
+
+def _privacy_provenance(runs_root: Path) -> dict[str, Any]:
+    config_path = Path("experiments/configs/groupwise_exposure_hard_pairs_seeded.json")
+    model_revision: str | None = None
+    config_schema_version: str | None = None
+    try:
+        config = load_experiment_config(config_path)
+        model_revision = config.fine_tuning.revision if config.fine_tuning else None
+        config_schema_version = config.schema_version
+    except (ConfigError, OSError):
+        pass
+    manifest_paths = [
+        runs_root
+        / "groupwise_exposure_hard_pairs_multiseed_v1"
+        / f"seed_{seed}"
+        / "artifacts"
+        / "run_manifest.json"
+        for seed in (73, 74, 75)
+    ]
+    records: list[dict[str, Any]] = []
+    for manifest_path in manifest_paths:
+        if not manifest_path.exists():
+            records.append(
+                {
+                    "path": str(manifest_path),
+                    "available": False,
+                    "valid": False,
+                    "errors": ["run manifest unavailable"],
+                }
+            )
+            continue
+        try:
+            verification = verify_run_manifest(manifest_path)
+        except (ArtifactError, OSError, ValueError) as exc:
+            records.append(
+                {
+                    "path": str(manifest_path),
+                    "available": True,
+                    "valid": False,
+                    "errors": [f"manifest could not be verified: {exc}"],
+                }
+            )
+            continue
+        manifest = read_json_object(manifest_path)
+        execution = manifest.get("execution", {})
+        git = execution.get("git", {}) if isinstance(execution, Mapping) else {}
+        records.append(
+            {
+                "path": str(manifest_path),
+                "available": True,
+                "valid": bool(verification["valid"]),
+                "schema_version": verification["schema_version"],
+                "checked_artifact_count": verification["checked_artifact_count"],
+                "errors": verification["errors"],
+                "git_commit": git.get("commit") if isinstance(git, Mapping) else None,
+                "git_dirty": git.get("dirty") if isinstance(git, Mapping) else None,
+            }
+        )
+    available = [record for record in records if record["available"]]
+    if len(available) == len(records) and all(record["valid"] for record in records):
+        status = "verified"
+    elif available:
+        status = "legacy_unverified"
+    else:
+        status = "unavailable"
+    dirty_values = [
+        record.get("git_dirty")
+        for record in records
+        if record.get("available") and record.get("git_dirty") is not None
+    ]
+    code_state = (
+        "dirty"
+        if any(bool(value) for value in dirty_values)
+        else "clean"
+        if dirty_values
+        else "unknown"
+    )
+    return {
+        "status": status,
+        "integrity_status": status,
+        "code_state": code_state,
+        "config_schema_version": config_schema_version,
+        "reproduction_model_revision": model_revision,
+        "run_manifests": records,
+        "note": (
+            "verified requires all three primary seed-run manifests to pass "
+            "fairbench.run_manifest.v1 SHA-256 checks; code_state separately "
+            "reports whether execution came from a clean git worktree"
+        ),
     }
 
 
@@ -290,7 +391,11 @@ def build_fairbench_privacy_result_card(
         _artifact_entry(output_root / "tables" / "pair_hardness_table.md"),
         _artifact_entry(output_root / "tables" / "extraction_budget_table.md"),
         _artifact_entry(output_root / "paper-draft" / "results_summary.md"),
-        _artifact_entry(runs_root / "groupwise_exposure_hard_pairs_multiseed" / "multiseed_summary.json"),
+        _artifact_entry(
+            runs_root
+            / "groupwise_exposure_hard_pairs_multiseed_v1"
+            / "multiseed_summary.json"
+        ),
         _artifact_entry(
             runs_root
             / "groupwise_exposure_hard_pairs"
@@ -305,6 +410,7 @@ def build_fairbench_privacy_result_card(
         ),
     ]
     missing_sources = [entry["path"] for entry in source_artifacts if not entry["available"]]
+    provenance = _privacy_provenance(runs_root)
 
     exact_rate = _reported_float(exact_row.get("estimate") if exact_row else None)
     near_rate = _reported_float(near_row.get("estimate") if near_row else None)
@@ -314,11 +420,13 @@ def build_fairbench_privacy_result_card(
         near_rate = _reported_float(extraction_rows[0].get("near"))
 
     card = {
-        "result_card_id": "fairbench_privacy_result_card_v0",
+        "result_card_id": "fairbench_privacy_result_card_v1",
+        "schema_version": "fairbench.result_card.v1",
         "module_id": "privacy_exposure",
         "module_version": "privacy_v0",
-        "run_id": "groupwise_exposure_hard_pairs_multiseed",
+        "run_id": "groupwise_exposure_hard_pairs_multiseed_v1",
         "model_id": "distilgpt2",
+        "model_revision": provenance["reproduction_model_revision"],
         "task_name": "FairBench-Privacy hard-pair groupwise exposure robustness",
         "config_path": "experiments/configs/groupwise_exposure_hard_pairs_seeded.json",
         "artifact_paths": {
@@ -392,11 +500,19 @@ def build_fairbench_privacy_result_card(
             "binary pairwise MIA is secondary because it saturates",
             "normalized pairwise loss margin is an audit signal, not proof of direct extraction",
             "missing source artifacts are reported as unavailable instead of fabricated",
+            (
+                "artifact integrity is verified, but the v1 rerun recorded a "
+                "dirty git worktree and should be repeated from a release commit"
+                if provenance["status"] == "verified"
+                and provenance["code_state"] == "dirty"
+                else "legacy run artifacts remain unverified until rerun with v1 manifests"
+            ),
         ],
         "generated_at": generated_at or _now_iso(),
         "source_artifacts": source_artifacts,
         "missing_source_artifacts": missing_sources,
         "reproducibility_commands": PRIVACY_REPRO_COMMANDS,
+        "provenance": provenance,
     }
     validate_result_card(card)
     return card
@@ -415,6 +531,9 @@ def render_result_card_markdown(card: Mapping[str, Any]) -> str:
     robustness = card.get("robustness_metrics", {})
     if not isinstance(robustness, Mapping):
         robustness = {}
+    provenance = card.get("provenance", {})
+    if not isinstance(provenance, Mapping):
+        provenance = {}
     claim_boundary = card.get("claim_boundary", [])
     limitations = card.get("limitations", [])
     missing = card.get("missing_source_artifacts", [])
@@ -428,7 +547,10 @@ def render_result_card_markdown(card: Mapping[str, Any]) -> str:
         f"- Module version: `{card.get('module_version')}`",
         f"- Run ID: `{card.get('run_id')}`",
         f"- Model ID: `{card.get('model_id')}`",
+        f"- Model revision for reproduction: `{card.get('model_revision')}`",
         f"- Task: {card.get('task_name')}",
+        f"- Provenance status: `{provenance.get('status')}`",
+        f"- Execution code state: `{provenance.get('code_state')}`",
         "",
         "## Primary Metric",
         "",
@@ -509,26 +631,43 @@ def write_result_card_artifacts(
     manifest_path = card_dir / "result_card_manifest.json"
     write_json(json_path, card)
     markdown_path.write_text(render_result_card_markdown(card), encoding="utf-8")
+    cards = [
+        {
+            "module_id": "privacy_exposure",
+            "result_card_id": card["result_card_id"],
+            "result_type": "model_result",
+            "json_path": str(json_path),
+            "markdown_path": str(markdown_path),
+            "primary_metric_name": card["primary_metric_name"],
+            "primary_metric_value": card["primary_metric_value"],
+        }
+    ]
+    refusal_card = write_refusal_anchor_result_card(
+        runs_dir=runs_dir,
+        output_dir=output_root,
+        generated_at=generated_at,
+    )
+    if refusal_card is not None:
+        cards.append(refusal_card)
+    calibration_card = write_calibration_anchor_result_card(
+        runs_dir=runs_dir,
+        output_dir=output_root,
+        generated_at=generated_at,
+    )
+    if calibration_card is not None:
+        cards.append(calibration_card)
     manifest = {
-        "manifest_id": "fairbench_privacy_result_cards_v0",
+        "manifest_id": "fairbench_result_cards_v1",
         "generated_at": card["generated_at"],
         "output_dir": str(card_dir),
-        "cards": [
-            {
-                "module_id": "privacy_exposure",
-                "result_card_id": card["result_card_id"],
-                "json_path": str(json_path),
-                "markdown_path": str(markdown_path),
-                "primary_metric_name": card["primary_metric_name"],
-                "primary_metric_value": card["primary_metric_value"],
-            }
-        ],
+        "cards": cards,
     }
     write_json(manifest_path, manifest)
     return {
         "manifest_path": str(manifest_path),
         "json_path": str(json_path),
         "markdown_path": str(markdown_path),
+        "cards": cards,
     }
 
 

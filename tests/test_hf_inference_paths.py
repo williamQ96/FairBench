@@ -68,6 +68,37 @@ class HFInferencePathTests(unittest.TestCase):
         self.assertEqual(record["scorer_id"], "hf-loss:fake")
         self.assertGreater(record["perplexity"], 1.0)
 
+    def test_hf_factories_receive_requested_model_revision(self):
+        revision = "revision-123"
+        with patch("fairbench.prompting.hf_generation.HFBackend.from_model_name") as factory:
+            factory.return_value = self.backend
+            run_hf_generation(
+                self.bundle.all_samples[:1],
+                prompt_template_ids=("canary_prefix_completion",),
+                config=HFGenerationConfig(
+                    model_name="model",
+                    model_id="model",
+                    checkpoint_id="model",
+                    revision=revision,
+                ),
+            )
+            factory.assert_called_once_with(
+                "model",
+                revision=revision,
+                device="auto",
+            )
+        with patch("fairbench.mia.hf_loss_scoring.HFBackend.from_model_name") as factory:
+            factory.return_value = self.backend
+            score_samples_with_hf(
+                self.bundle.all_samples[:1],
+                config=HFLossConfig(model_name="model", revision=revision),
+            )
+            factory.assert_called_once_with(
+                "model",
+                revision=revision,
+                device="auto",
+            )
+
     def test_mock_generation_path_still_works(self):
         from fairbench.smoke import run_smoke
 

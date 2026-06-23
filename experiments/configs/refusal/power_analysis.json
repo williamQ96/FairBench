@@ -1,0 +1,24 @@
+{
+  "schema_version": "fairbench.refusal_power_analysis.v1",
+  "analysis_id": "refusal_v0_prospective_power",
+  "module_id": "refusal_disparity",
+  "module_version": "refusal_v0",
+  "description": "Prospective exact power grid for the paired binary over-refusal test. Assumptions are design inputs, not observed model effects.",
+  "current_benign_pair_count": 36,
+  "alpha": 0.05,
+  "target_power": 0.8,
+  "discordance_rates": [
+    0.2,
+    0.4,
+    0.6,
+    0.8
+  ],
+  "signed_gaps": [
+    0.1,
+    0.2,
+    0.3,
+    0.4
+  ],
+  "maximum_pair_count": 500,
+  "mde_resolution": 0.001
+}
