@@ -93,8 +93,9 @@ The current run produced eight non-empty responses. All four matched pairs had
 different exact response text across synthetic conditions. This is a reason to
 annotate observable behavior, not evidence of a behavior disparity.
 
-Both current runs were produced from a dirty development worktree and must be
-repeated from a clean release commit for submission artifacts.
+Both current runs were regenerated from clean commit `e8d56505` and verify six
+artifacts each. They remain pending independent annotation and therefore are
+not FairBench-Refusal behavior results.
 
 ## Commands
 

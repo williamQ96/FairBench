@@ -215,9 +215,8 @@ python -m fairbench.reproducibility experiments/runs/tiny_trained_checkpoint/art
 
 Paper-facing `distilgpt2` configs pin revision
 `2290a62682d06624634c1f46a6ad5be0f47f38aa`. The primary three-seed v1 rerun
-passes artifact-integrity verification for all three seed manifests. Those
-manifests record a dirty Git worktree, so a final submission-quality run should
-still be repeated from a clean release commit.
+passes artifact-integrity verification for all three seed manifests. The
+release rerun records clean commit `e8d56505` for all three seeds.
 
 ## Config Files
 
@@ -261,12 +260,12 @@ Some older or exploratory configs are present for continuity, including `groupwi
 - No DP-SGD or privacy-aware fine-tuning is implemented.
 - Exact and near extraction remain absent in current tiny runs.
 - Robustness results use 3 seeds and should be expanded before stronger paper claims.
-- The verified-integrity Privacy and Refusal runs recorded dirty Git worktrees;
-  final submission runs should be repeated from a clean release commit.
+- All current paper-facing Privacy, Refusal, and Calibration manifests record
+  clean commit `e8d56505` and pass artifact-integrity verification.
 - Refusal does not yet have a validated free-text behavior evaluator or a
   language-model behavior result. Model-response smoke runs and the
   human-annotation protocol are implemented, but no independent annotation
   batch has yet passed its quality gate.
 - Calibration has synthetic probability-policy anchors and a real-model
   candidate-logprob protocol smoke. No submission-grade model evaluation
-  exists; the smoke is small and records a dirty worktree.
+  exists; the clean-release smoke remains small and protocol-scoped.

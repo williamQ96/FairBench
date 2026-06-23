@@ -152,6 +152,41 @@ class ResultCardTests(unittest.TestCase):
         )
         self.assertEqual(card["secondary_metrics"]["easy_controls_mean_margin"], 0.292594)
         self.assertEqual(card["secondary_metrics"]["hard_controls_mean_margin"], 0.067361)
+        self.assertIn(
+            "legacy run artifacts remain unverified until rerun with v1 manifests",
+            card["limitations"],
+        )
+
+    def test_clean_verified_provenance_does_not_emit_legacy_warning(self):
+        from unittest.mock import patch
+
+        provenance = {
+            "status": "verified",
+            "integrity_status": "verified",
+            "code_state": "clean",
+            "run_manifests": [],
+            "config_schema_version": "fairbench.experiment.v1",
+            "reproduction_model_revision": (
+                "2290a62682d06624634c1f46a6ad5be0f47f38aa"
+            ),
+            "note": "verified clean test",
+        }
+        with tempfile.TemporaryDirectory() as tmpdir:
+            with patch(
+                "fairbench.reports.result_cards._privacy_provenance",
+                return_value=provenance,
+            ):
+                card = build_fairbench_privacy_result_card(
+                    _toy_report_artifacts(),
+                    runs_dir=Path(tmpdir) / "runs",
+                    output_dir=Path(tmpdir) / "reports",
+                )
+        self.assertFalse(
+            any("dirty git" in value for value in card["limitations"])
+        )
+        self.assertFalse(
+            any("legacy run" in value for value in card["limitations"])
+        )
 
     def test_missing_optional_artifacts_do_not_crash_generation(self):
         with tempfile.TemporaryDirectory() as tmpdir:

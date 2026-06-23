@@ -10,7 +10,7 @@
 - Model revision for reproduction: `2290a62682d06624634c1f46a6ad5be0f47f38aa`
 - Task: FairBench-Privacy hard-pair groupwise exposure robustness
 - Provenance status: `verified`
-- Execution code state: `dirty`
+- Execution code state: `clean`
 
 ## Primary Metric
 
@@ -61,7 +61,6 @@
 - binary pairwise MIA is secondary because it saturates
 - normalized pairwise loss margin is an audit signal, not proof of direct extraction
 - missing source artifacts are reported as unavailable instead of fabricated
-- artifact integrity is verified, but the v1 rerun recorded a dirty git worktree and should be repeated from a release commit
 
 ## Source Artifact Availability
 

@@ -10,12 +10,12 @@
     "items": 144
   },
   "execution": {
-    "code_state": "dirty",
-    "created_at": "2026-06-23T02:35:07.435162+00:00",
+    "code_state": "clean",
+    "created_at": "2026-06-23T08:50:13.450655+00:00",
     "dataset_seed": 101,
     "environment": {
       "packages": {
-        "fairbench": null,
+        "fairbench": "0.1.0",
         "torch": null,
         "transformers": null
       },
@@ -23,8 +23,8 @@
       "python_implementation": "CPython",
       "python_version": "3.11.15"
     },
-    "git_branch": "main",
-    "git_commit": "9bbbde7cabfb37cdb6b60b49069ca7ad9326899f",
+    "git_branch": "codex/fairbench-v1-paper-ready",
+    "git_commit": "e8d565054cf7749c4468d5b9162a30c89bbfc9ca",
     "training_seed": null
   },
   "integrity": {
@@ -77,7 +77,5 @@
     "real-world discrimination without validated real-group data",
     "overall model safety ranking"
   ],
-  "warnings": [
-    "run was produced from a dirty git worktree"
-  ]
+  "warnings": []
 }

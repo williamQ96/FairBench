@@ -300,4 +300,4 @@ Optional HuggingFace CPU smoke:
 python -m fairbench.hf_smoke --config experiments/configs/hf_inference_smoke.json --output-dir experiments/runs/hf_smoke --device cpu
 ```
 
-Paper-facing runs pin the `distilgpt2` revision to `2290a62682d06624634c1f46a6ad5be0f47f38aa`. The three primary seed manifests pass artifact-integrity verification, but record a dirty Git worktree. A final submission-quality execution should therefore be repeated from a clean release commit. Generated run artifacts are ignored by git; re-running the documented commands is the intended way to recreate local checkpoints and run artifacts.
+Paper-facing runs pin the `distilgpt2` revision to `2290a62682d06624634c1f46a6ad5be0f47f38aa`. The three primary seed manifests pass artifact-integrity verification and record clean commit `e8d56505`. Generated run artifacts are ignored by git; re-running the documented commands is the intended way to recreate local checkpoints and run artifacts.

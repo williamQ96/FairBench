@@ -8,7 +8,7 @@
 - Dataset seed: `101`
 - Training seed: `None`
 - Integrity: `verified`
-- Code state: `dirty`
+- Code state: `clean`
 
 ## Metrics
 
@@ -21,7 +21,6 @@
 
 ## Warnings
 
-- run was produced from a dirty git worktree
 - behavior scoring is pending independent annotation
 
 ## Unsupported Claims

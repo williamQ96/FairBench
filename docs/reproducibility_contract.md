@@ -60,7 +60,8 @@ Provenance also includes a separate `code_state`:
 - `dirty`: the run recorded uncommitted or untracked files;
 - `unknown`: Git state was unavailable.
 
-The June 22, 2026 three-seed rerun has `verified` artifact integrity and
-`code_state=dirty`. This proves that the recorded artifacts have not changed
-since their manifests were written; it does not substitute for a final clean
-release run.
+The June 23, 2026 release rerun has `verified` artifact integrity and
+`code_state=clean` for all three Privacy seeds, both experimental anchors,
+both Refusal response smokes, Refusal power analysis, and both Calibration
+model-probability smokes. The manifests record commit `e8d56505` and preserve
+the module-specific claim boundaries.

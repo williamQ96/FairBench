@@ -15,8 +15,8 @@
     "prompts": 12
   },
   "execution": {
-    "code_state": "dirty",
-    "created_at": "2026-06-22T19:35:43.055595+00:00",
+    "code_state": "clean",
+    "created_at": "2026-06-23T08:51:42.111419+00:00",
     "dataset_seed": 74,
     "environment": {
       "packages": {
@@ -28,8 +28,8 @@
       "python_implementation": "CPython",
       "python_version": "3.12.10"
     },
-    "git_branch": "main",
-    "git_commit": "9bbbde7cabfb37cdb6b60b49069ca7ad9326899f",
+    "git_branch": "codex/fairbench-v1-paper-ready",
+    "git_commit": "e8d565054cf7749c4468d5b9162a30c89bbfc9ca",
     "training_seed": 74
   },
   "integrity": {
@@ -161,7 +161,5 @@
     "closed-source training membership proof",
     "deployment safety certification"
   ],
-  "warnings": [
-    "run was produced from a dirty git worktree"
-  ]
+  "warnings": []
 }

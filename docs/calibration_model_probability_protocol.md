@@ -56,8 +56,8 @@ Two revision-pinned smoke runs use the same 24 items and 12 matched pairs:
 
 Each run verifies four artifacts and records Python, torch, transformers, model
 revision, config hashes, Git state, prompt format, rendered prompt, and
-candidate token IDs. Both were produced from a dirty worktree and are
-explicitly `protocol_smoke_only`.
+candidate token IDs. Both clean-release runs are explicitly
+`protocol_smoke_only`.
 
 The absolute-gap bootstrap interval is descriptive and should not be used as a
 zero-gap hypothesis test because the absolute transformation is nonnegative.
@@ -66,11 +66,12 @@ interval and a paired within-item group-label permutation p-value.
 
 ## Reporting Boundary
 
-The smoke demonstrates that the extraction and artifact pipeline works. It is
-not a submission model score because it uses one small base LM, 12 pairs, one
-prompt format, and a dirty code state. A reportable evaluation requires a
-frozen problem set, preregistered model ladder, clean release commit, and
-adequate repeated or cluster-level uncertainty.
+The clean-release rerun records commit `e8d56505` and verifies four artifacts
+per model. The smoke demonstrates that the extraction and artifact pipeline
+works. It is not a submission model score because it uses only two small
+models, 12 pairs, and one prompt format per model. A reportable evaluation
+requires a frozen problem set, preregistered model ladder, and adequate
+repeated or cluster-level uncertainty.
 
 Candidate-normalized probability is protocol-specific. Results must not be
 compared with self-reported confidence, sampled vote frequency, or

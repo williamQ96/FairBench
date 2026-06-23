@@ -1,5 +1,48 @@
 # Progress
 
+## 2026-06-23 Clean Release Rerun
+
+### Executed
+
+- Created branch `codex/fairbench-v1-paper-ready` and separated the accumulated
+  implementation and paper-artifact work into commits `7c00146` and
+  `e8d56505`.
+- Repeated the three-seed Privacy experiment offline against pinned
+  `distilgpt2`.
+- Repeated Refusal anchor validation, prospective power, and both unscored
+  model-response smokes.
+- Repeated Calibration anchor validation and both candidate-probability model
+  smokes.
+- Regenerated result cards, model-run cards, diagnostic panels, tables, CSV
+  artifacts, and the paper summary.
+
+### Evidence
+
+- All 10 paper-facing manifests pass SHA-256 verification.
+- Every manifest records branch `codex/fairbench-v1-paper-ready`, commit
+  `e8d56505`, and `git.dirty=false`.
+- Privacy preserves `normalized_margin_privacy_gap=0.248642`, 95% CI
+  `[0.138716, 0.396861]`, paired permutation `p=0.000999`, and absent exact/
+  near extraction.
+- Reports contain 3 result cards and 9 model-run cards with
+  `code_state=clean`; the seven-module diagnostic panel retains
+  `global_score=null`.
+- Full unit suite passed: 193 tests. Default mock smoke, compileall, and
+  `git diff --check` passed.
+- Wheel build succeeded and included the reproducibility verifier, registry,
+  Refusal and Calibration runners, and report-card generators.
+- Added a result-card regression test so verified clean provenance cannot emit
+  legacy or dirty-worktree warnings.
+
+### Boundary
+
+- Clean provenance removes an engineering-quality limitation; it does not
+  increase sample size or turn anchor/protocol-smoke evidence into model-level
+  fairness or safety conclusions.
+- Refusal remains pending independent annotation.
+- Calibration model runs remain `protocol_smoke_only`.
+- Privacy robustness still uses only three seeds.
+
 ## 2026-06-23 Calibration Model Probability Protocol
 
 ### Implemented
@@ -39,7 +82,8 @@
 - Run status is `protocol_smoke_only`.
 - `primary_metric_value` remains null; the observed value is diagnostic.
 - Candidate-normalized probability is conditional on the `{0,1}` set.
-- Both runs record a dirty worktree and are not submission model results.
+- Both clean-release runs record `git.dirty=false`, but remain protocol smokes
+  rather than submission model results.
 
 ### Verification
 
@@ -171,7 +215,8 @@
 - Exact text disagreement is not interpreted as behavior disparity.
 - No independent labels, Refusal behavior metrics, model score, model ranking,
   policy-compliance conclusion, or demographic claim is reported.
-- Both runs record a dirty Git worktree and require clean-release reruns.
+- At this milestone both runs recorded a dirty Git worktree. The June 23 clean
+  release rerun above supersedes that provenance state.
 
 ### Verification
 
@@ -290,8 +335,9 @@
   permutation draws from 500 to 1000 updated the pair-level CI to
   `[0.125517, 0.335937]` and permutation p-value to `0.000999`.
 - Exact and near extraction remain `0.0`.
-- The run manifests record `code_state=dirty`; artifact integrity is verified,
-  but a final submission run should be repeated from a clean release commit.
+- At this milestone the run manifests recorded `code_state=dirty`. The June 23
+  clean release rerun above supersedes that provenance state while preserving
+  the reported values.
 
 ### Milestone 4 Outputs
 

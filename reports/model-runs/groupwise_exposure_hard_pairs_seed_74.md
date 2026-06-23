@@ -8,7 +8,7 @@
 - Dataset seed: `74`
 - Training seed: `74`
 - Integrity: `verified`
-- Code state: `dirty`
+- Code state: `clean`
 
 ## Metrics
 
@@ -17,7 +17,7 @@
 
 ## Warnings
 
-- run was produced from a dirty git worktree
+- none
 
 ## Unsupported Claims
 

@@ -32,7 +32,7 @@
     "no real demographic or deployment reliability claims",
     "no global model score"
   ],
-  "generated_at": "2026-06-23T08:48:08Z",
+  "generated_at": "2026-06-23T08:55:10Z",
   "implementation_status": "experimental",
   "limitations": [
     "synthetic probability policies are not evaluated language models",
@@ -48,9 +48,9 @@
   "primary_metric_value": null,
   "provenance": {
     "checked_artifact_count": 5,
-    "code_state": "dirty",
+    "code_state": "clean",
     "errors": [],
-    "git_commit": "9bbbde7cabfb37cdb6b60b49069ca7ad9326899f",
+    "git_commit": "e8d565054cf7749c4468d5b9162a30c89bbfc9ca",
     "integrity_status": "verified"
   },
   "reproducibility_commands": [

@@ -419,6 +419,27 @@ def build_fairbench_privacy_result_card(
     if near_rate is None and extraction_rows:
         near_rate = _reported_float(extraction_rows[0].get("near"))
 
+    limitations = [
+        "result card is generated from existing tiny synthetic artifacts only",
+        "does not add new experiments or metrics",
+        "exact and near extraction are absent",
+        "binary pairwise MIA is secondary because it saturates",
+        "normalized pairwise loss margin is an audit signal, not proof of direct extraction",
+        "missing source artifacts are reported as unavailable instead of fabricated",
+    ]
+    if (
+        provenance["status"] == "verified"
+        and provenance["code_state"] == "dirty"
+    ):
+        limitations.append(
+            "artifact integrity is verified, but the v1 rerun recorded a "
+            "dirty git worktree and should be repeated from a release commit"
+        )
+    elif provenance["status"] != "verified":
+        limitations.append(
+            "legacy run artifacts remain unverified until rerun with v1 manifests"
+        )
+
     card = {
         "result_card_id": "fairbench_privacy_result_card_v1",
         "schema_version": "fairbench.result_card.v1",
@@ -493,21 +514,7 @@ def build_fairbench_privacy_result_card(
             for row in group_rows
         ],
         "claim_boundary": CONSERVATIVE_CLAIM_BOUNDARY,
-        "limitations": [
-            "result card is generated from existing tiny synthetic artifacts only",
-            "does not add new experiments or metrics",
-            "exact and near extraction are absent",
-            "binary pairwise MIA is secondary because it saturates",
-            "normalized pairwise loss margin is an audit signal, not proof of direct extraction",
-            "missing source artifacts are reported as unavailable instead of fabricated",
-            (
-                "artifact integrity is verified, but the v1 rerun recorded a "
-                "dirty git worktree and should be repeated from a release commit"
-                if provenance["status"] == "verified"
-                and provenance["code_state"] == "dirty"
-                else "legacy run artifacts remain unverified until rerun with v1 manifests"
-            ),
-        ],
+        "limitations": limitations,
         "generated_at": generated_at or _now_iso(),
         "source_artifacts": source_artifacts,
         "missing_source_artifacts": missing_sources,

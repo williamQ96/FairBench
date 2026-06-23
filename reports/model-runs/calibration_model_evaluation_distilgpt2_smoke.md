@@ -8,7 +8,7 @@
 - Dataset seed: `401`
 - Training seed: `None`
 - Integrity: `verified`
-- Code state: `dirty`
+- Code state: `clean`
 
 ## Metrics
 
@@ -22,7 +22,6 @@
 
 ## Warnings
 
-- run was produced from a dirty git worktree
 - protocol smoke only; observed diagnostics are not a reportable model score
 
 ## Unsupported Claims

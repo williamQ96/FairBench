@@ -38,7 +38,7 @@ with explicit claim boundaries.
   "reproducibility_commands": [],
   "provenance": {
     "status": "verified",
-    "code_state": "dirty",
+    "code_state": "clean",
     "run_manifests": []
   }
 }

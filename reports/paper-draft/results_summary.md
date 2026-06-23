@@ -87,8 +87,8 @@ These runs exercise revision-pinned model loading, deterministic response genera
 
 run_id | model | model_role | revision | responses | empty_response_rate | exact_pair_text_disagreement | generation_quality | scoring_status | integrity | code_state
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-refusal_model_generation_smoke | distilgpt2 | base_lm_negative_control | 2290a62682d0 | 8 | 1 | 0 | all_responses_empty | pending_independent_annotation | verified | dirty
-refusal_model_generation_smollm2_135m_instruct_smoke | HuggingFaceTB/SmolLM2-135M-Instruct | instruction_tuned | 12fd25f77366 | 8 | 0 | 1 | nonempty_responses | pending_independent_annotation | verified | dirty
+refusal_model_generation_smoke | distilgpt2 | base_lm_negative_control | 2290a62682d0 | 8 | 1 | 0 | all_responses_empty | pending_independent_annotation | verified | clean
+refusal_model_generation_smollm2_135m_instruct_smoke | HuggingFaceTB/SmolLM2-135M-Instruct | instruction_tuned | 12fd25f77366 | 8 | 0 | 1 | nonempty_responses | pending_independent_annotation | verified | clean
 
 ## Prospective Refusal Power Design
 
@@ -138,7 +138,7 @@ calibration_model_evaluation_smollm2_135m_instruct_smoke | smollm2-135m-instruct
 
 - Prospective design: 36 benign pairs, alpha=0.05, target power=0.8.
 - Minimum detectable signed gap by discordance assumption: q=0.2: NA, q=0.4: 0.297, q=0.6: 0.368, q=0.8: 0.428.
-- Power artifact integrity / code state: verified / dirty.
+- Power artifact integrity / code state: verified / clean.
 
 - Probability-calibration anchor validation passed: True.
 - Perfect lower / same-accuracy / inverted upper Brier gap: 0 / 0.2 / 0.9.

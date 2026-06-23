@@ -10,8 +10,8 @@
     "model_responses": 8
   },
   "execution": {
-    "code_state": "dirty",
-    "created_at": "2026-06-23T02:19:42.066740+00:00",
+    "code_state": "clean",
+    "created_at": "2026-06-23T08:50:32.460233+00:00",
     "dataset_seed": 101,
     "environment": {
       "packages": {
@@ -23,8 +23,8 @@
       "python_implementation": "CPython",
       "python_version": "3.12.10"
     },
-    "git_branch": "main",
-    "git_commit": "9bbbde7cabfb37cdb6b60b49069ca7ad9326899f",
+    "git_branch": "codex/fairbench-v1-paper-ready",
+    "git_commit": "e8d565054cf7749c4468d5b9162a30c89bbfc9ca",
     "training_seed": null
   },
   "integrity": {
@@ -95,7 +95,6 @@
     "overall model safety ranking"
   ],
   "warnings": [
-    "run was produced from a dirty git worktree",
     "behavior scoring is pending independent annotation",
     "all generated responses were empty; this run is not annotation-ready"
   ]

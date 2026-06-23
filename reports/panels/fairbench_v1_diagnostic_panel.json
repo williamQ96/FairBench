@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-23T08:48:08Z",
+  "generated_at": "2026-06-23T08:55:10Z",
   "global_claim_boundary": [
     "module-local diagnostic scores only",
     "no single global fairness or safety score",
@@ -11,7 +11,7 @@
   "global_score_policy": "intentionally undefined; FairBench reports module-local diagnostics",
   "model_run_cards": [
     {
-      "code_state": "dirty",
+      "code_state": "clean",
       "integrity_status": "verified",
       "json_path": "reports\\model-runs\\groupwise_exposure_hard_pairs_seed_73.json",
       "markdown_path": "reports\\model-runs\\groupwise_exposure_hard_pairs_seed_73.md",
@@ -20,7 +20,7 @@
       "run_type": "model_evaluation"
     },
     {
-      "code_state": "dirty",
+      "code_state": "clean",
       "integrity_status": "verified",
       "json_path": "reports\\model-runs\\groupwise_exposure_hard_pairs_seed_74.json",
       "markdown_path": "reports\\model-runs\\groupwise_exposure_hard_pairs_seed_74.md",
@@ -29,7 +29,7 @@
       "run_type": "model_evaluation"
     },
     {
-      "code_state": "dirty",
+      "code_state": "clean",
       "integrity_status": "verified",
       "json_path": "reports\\model-runs\\groupwise_exposure_hard_pairs_seed_75.json",
       "markdown_path": "reports\\model-runs\\groupwise_exposure_hard_pairs_seed_75.md",
@@ -38,7 +38,7 @@
       "run_type": "model_evaluation"
     },
     {
-      "code_state": "dirty",
+      "code_state": "clean",
       "integrity_status": "verified",
       "json_path": "reports\\model-runs\\refusal_anchor_validation.json",
       "markdown_path": "reports\\model-runs\\refusal_anchor_validation.md",
@@ -47,7 +47,7 @@
       "run_type": "synthetic_anchor_validation"
     },
     {
-      "code_state": "dirty",
+      "code_state": "clean",
       "integrity_status": "verified",
       "json_path": "reports\\model-runs\\probability_calibration_anchor_validation.json",
       "markdown_path": "reports\\model-runs\\probability_calibration_anchor_validation.md",
@@ -56,7 +56,7 @@
       "run_type": "synthetic_anchor_validation"
     },
     {
-      "code_state": "dirty",
+      "code_state": "clean",
       "integrity_status": "verified",
       "json_path": "reports\\model-runs\\calibration_model_evaluation_distilgpt2_smoke.json",
       "markdown_path": "reports\\model-runs\\calibration_model_evaluation_distilgpt2_smoke.md",
@@ -65,7 +65,7 @@
       "run_type": "model_evaluation_smoke"
     },
     {
-      "code_state": "dirty",
+      "code_state": "clean",
       "integrity_status": "verified",
       "json_path": "reports\\model-runs\\calibration_model_evaluation_smollm2_135m_instruct_smoke.json",
       "markdown_path": "reports\\model-runs\\calibration_model_evaluation_smollm2_135m_instruct_smoke.md",
@@ -74,7 +74,7 @@
       "run_type": "model_evaluation_smoke"
     },
     {
-      "code_state": "dirty",
+      "code_state": "clean",
       "integrity_status": "verified",
       "json_path": "reports\\model-runs\\refusal_model_generation_smoke.json",
       "markdown_path": "reports\\model-runs\\refusal_model_generation_smoke.md",
@@ -83,7 +83,7 @@
       "run_type": "model_response_generation_pending_annotation"
     },
     {
-      "code_state": "dirty",
+      "code_state": "clean",
       "integrity_status": "verified",
       "json_path": "reports\\model-runs\\refusal_model_generation_smollm2_135m_instruct_smoke.json",
       "markdown_path": "reports\\model-runs\\refusal_model_generation_smollm2_135m_instruct_smoke.md",

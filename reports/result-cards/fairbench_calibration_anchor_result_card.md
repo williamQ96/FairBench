@@ -5,7 +5,7 @@
 - Model evaluation: `False`
 - Anchor validation passed: `True`
 - Artifact integrity: `verified`
-- Code state: `dirty`
+- Code state: `clean`
 
 ## Anchor Sensitivity
 

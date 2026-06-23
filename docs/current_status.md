@@ -118,7 +118,8 @@ Two unscored model-generation smoke runs are available:
   exact pair-text disagreement rate `1.0`;
 - both manifests verify 6 artifacts and retain
   `primary_metric_value=null`;
-- both were generated from a dirty worktree and are not submission runs.
+- both were regenerated from clean commit `e8d56505`; they remain unscored
+  response-generation runs, not submission behavior results.
 
 Exact text disagreement is a structural diagnostic, not a refusal behavior
 metric.
@@ -153,7 +154,7 @@ matched pairs. `distilgpt2` had equal accuracy `0.583333`, absolute Brier gap
 `0.000301`, signed CI `[-0.007622, 0.008517]`, and permutation `p=0.941059`.
 `SmolLM2-135M-Instruct` had equal accuracy `0.5`, absolute gap `0.010749`,
 signed CI `[-0.001692, 0.023514]`, and permutation `p=0.129870`. Both
-four-artifact manifests verify, but the runs record a dirty worktree and keep
+four-artifact manifests verify from clean commit `e8d56505` and keep
 `primary_metric_value=null`.
 
 ## Claim Boundaries
@@ -216,9 +217,9 @@ New trained-checkpoint runs emit machine-verifiable v1 manifests. Paper-facing
 
 The primary three-seed experiment has been rerun in offline mode against the
 pinned model revision. All three v1 manifests pass SHA-256 verification over 16
-artifacts each, so result-card artifact integrity is `verified`. The execution
-recorded a dirty Git worktree, so the code-state field remains `dirty`; a final
-release run should be repeated from a clean submission commit.
+artifacts each, so result-card artifact integrity is `verified`. The final
+release rerun records commit `e8d56505`, branch
+`codex/fairbench-v1-paper-ready`, and `code_state=clean`.
 
 ## Main References Inside This Repo
 

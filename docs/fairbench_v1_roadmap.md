@@ -145,4 +145,6 @@ independent Refusal label pilot, expand the benign matched set according to a
 predeclared power region, freeze and preregister the Calibration
 candidate-probability protocol, expand the revision-pinned open-source model
 ladder beyond smoke scale, validate any automated behavior evaluator, and
-repeat primary runs from a clean release commit before reporting comparisons.
+predeclare comparison criteria before reporting model-level conclusions. The
+current lightweight paper-facing runs have already been repeated from clean
+commit `e8d56505`.

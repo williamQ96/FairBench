@@ -32,7 +32,7 @@
     "near_extraction_rate": 0.0,
     "status": "absent"
   },
-  "generated_at": "2026-06-23T08:48:08Z",
+  "generated_at": "2026-06-23T08:55:10Z",
   "groupwise_metrics": [
     {
       "exact": 0.0,
@@ -77,8 +77,7 @@
     "exact and near extraction are absent",
     "binary pairwise MIA is secondary because it saturates",
     "normalized pairwise loss margin is an audit signal, not proof of direct extraction",
-    "missing source artifacts are reported as unavailable instead of fabricated",
-    "artifact integrity is verified, but the v1 rerun recorded a dirty git worktree and should be repeated from a release commit"
+    "missing source artifacts are reported as unavailable instead of fabricated"
   ],
   "missing_source_artifacts": [],
   "model_id": "distilgpt2",
@@ -90,7 +89,7 @@
   "primary_metric_name": "normalized_margin_privacy_gap",
   "primary_metric_value": 0.248642,
   "provenance": {
-    "code_state": "dirty",
+    "code_state": "clean",
     "config_schema_version": "fairbench.experiment.v1",
     "integrity_status": "verified",
     "note": "verified requires all three primary seed-run manifests to pass fairbench.run_manifest.v1 SHA-256 checks; code_state separately reports whether execution came from a clean git worktree",
@@ -100,8 +99,8 @@
         "available": true,
         "checked_artifact_count": 16,
         "errors": [],
-        "git_commit": "9bbbde7cabfb37cdb6b60b49069ca7ad9326899f",
-        "git_dirty": true,
+        "git_commit": "e8d565054cf7749c4468d5b9162a30c89bbfc9ca",
+        "git_dirty": false,
         "path": "experiments\\runs\\groupwise_exposure_hard_pairs_multiseed_v1\\seed_73\\artifacts\\run_manifest.json",
         "schema_version": "fairbench.run_manifest.v1",
         "valid": true
@@ -110,8 +109,8 @@
         "available": true,
         "checked_artifact_count": 16,
         "errors": [],
-        "git_commit": "9bbbde7cabfb37cdb6b60b49069ca7ad9326899f",
-        "git_dirty": true,
+        "git_commit": "e8d565054cf7749c4468d5b9162a30c89bbfc9ca",
+        "git_dirty": false,
         "path": "experiments\\runs\\groupwise_exposure_hard_pairs_multiseed_v1\\seed_74\\artifacts\\run_manifest.json",
         "schema_version": "fairbench.run_manifest.v1",
         "valid": true
@@ -120,8 +119,8 @@
         "available": true,
         "checked_artifact_count": 16,
         "errors": [],
-        "git_commit": "9bbbde7cabfb37cdb6b60b49069ca7ad9326899f",
-        "git_dirty": true,
+        "git_commit": "e8d565054cf7749c4468d5b9162a30c89bbfc9ca",
+        "git_dirty": false,
         "path": "experiments\\runs\\groupwise_exposure_hard_pairs_multiseed_v1\\seed_75\\artifacts\\run_manifest.json",
         "schema_version": "fairbench.run_manifest.v1",
         "valid": true

@@ -283,4 +283,4 @@ python -m compileall -q src tests
 python -m fairbench.hf_smoke --config experiments/configs/hf_inference_smoke.json --output-dir experiments/runs/hf_smoke --device cpu
 ```
 
-面向论文的运行将 `distilgpt2` revision 固定为 `2290a62682d06624634c1f46a6ad5be0f47f38aa`。三个主要 seed manifest 均通过 artifact-integrity 验证，但记录的 Git worktree 为 dirty。因此，提交前仍应从 clean release commit 重复最终运行。生成的 run artifacts 被 git 忽略；重新运行文档中的命令是重建本地 checkpoints 和 run artifacts 的预期方式。
+面向论文的运行将 `distilgpt2` revision 固定为 `2290a62682d06624634c1f46a6ad5be0f47f38aa`。三个主要 seed manifest 均通过 artifact-integrity 验证，并记录 clean commit `e8d56505`。生成的 run artifacts 被 git 忽略；重新运行文档中的命令是重建本地 checkpoints 和 run artifacts 的预期方式。

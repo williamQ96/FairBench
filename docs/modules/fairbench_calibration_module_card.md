@@ -82,9 +82,9 @@ matched pairs:
   `p=0.129870`.
 
 Both runs are marked `protocol_smoke_only`, retain
-`primary_metric_value=null`, verify four artifacts, and record a dirty Git
-state. These values validate execution, prompt formatting, and provenance, not
-a paper-facing model comparison.
+`primary_metric_value=null`, verify four artifacts, and record clean commit
+`e8d56505`. These values validate execution, prompt formatting, and
+provenance, not a paper-facing model comparison.
 
 ## Claim Boundary
 
