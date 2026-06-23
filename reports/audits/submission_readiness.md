@@ -1,6 +1,6 @@
 # FairBench Submission Readiness Audit
 
-- Generated at: `2026-06-23T15:42:20Z`
+- Generated at: `2026-06-23T15:49:03Z`
 - Paper artifact ready: `True`
 - FairBench v1 complete: `False`
 - Scope: FairBench-Privacy prototype result with experimental Refusal and Calibration methods
@@ -19,6 +19,7 @@
 | calibration_smoke_boundary | pass | True | Calibration model executions remain protocol smokes with null reportable scores. |
 | run_manifest_integrity | pass | True | Every source run manifest must pass direct verification and record a clean worktree. |
 | paper_artifact_inventory | pass | True | All declared tables, figures, cards, panels, and required documents must exist. |
+| paper_artifact_manifest_integrity | pass | True | The paper-facing documentation and report bundle must match its SHA-256 artifact manifest. |
 | unit_tests | pass | True | The repository unit suite must pass in the audited environment. |
 | audit_git_state | pass | True | The readiness audit must start from a clean Git worktree. |
 

@@ -2,7 +2,7 @@
   "check_summary": {
     "critical_failed": 0,
     "failed": 0,
-    "passed": 12
+    "passed": 13
   },
   "checks": [
     {
@@ -225,22 +225,36 @@
       "check_id": "paper_artifact_inventory",
       "critical": true,
       "evidence": {
-        "declared": 65,
+        "declared": 68,
         "missing": [],
-        "present": 65
+        "present": 68
       },
       "status": "pass",
       "summary": "All declared tables, figures, cards, panels, and required documents must exist."
+    },
+    {
+      "check_id": "paper_artifact_manifest_integrity",
+      "critical": true,
+      "evidence": {
+        "checked_artifact_count": 82,
+        "errors": [],
+        "manifest_path": "D:\\github\\researches\\FairBench\\reports\\artifacts\\paper_artifact_manifest.json",
+        "missing_count": 0,
+        "schema_version": "fairbench.paper_artifact_manifest.v1",
+        "valid": true
+      },
+      "status": "pass",
+      "summary": "The paper-facing documentation and report bundle must match its SHA-256 artifact manifest."
     },
     {
       "check_id": "unit_tests",
       "critical": true,
       "evidence": {
         "command": "python -m unittest discover -s tests",
-        "duration_seconds": 5.828,
+        "duration_seconds": 6.015,
         "passed": true,
         "return_code": 0,
-        "test_count": 200
+        "test_count": 203
       },
       "status": "pass",
       "summary": "The repository unit suite must pass in the audited environment."
@@ -251,7 +265,7 @@
       "evidence": {
         "available": true,
         "branch": "codex/fairbench-v1-paper-ready",
-        "commit": "5fbd52a674ec186ee87e23235f68155b018639da",
+        "commit": "cae1c203e19fc39b4d90fad01b02bb76c844c8b7",
         "dirty": false,
         "status_short": []
       },
@@ -260,7 +274,7 @@
     }
   ],
   "fairbench_v1_complete": false,
-  "generated_at": "2026-06-23T15:42:20Z",
+  "generated_at": "2026-06-23T15:49:03Z",
   "paper_artifact_ready": true,
   "paper_artifact_scope": "FairBench-Privacy prototype result with experimental Refusal and Calibration methods",
   "schema_version": "fairbench.submission_readiness.v1",
