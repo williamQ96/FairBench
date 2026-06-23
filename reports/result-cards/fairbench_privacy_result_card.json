@@ -32,7 +32,7 @@
     "near_extraction_rate": 0.0,
     "status": "absent"
   },
-  "generated_at": "2026-06-23T08:55:10Z",
+  "generated_at": "2026-06-23T15:33:28Z",
   "groupwise_metrics": [
     {
       "exact": 0.0,
@@ -135,6 +135,7 @@
     "python -m compileall -q src tests"
   ],
   "result_card_id": "fairbench_privacy_result_card_v1",
+  "result_type": "model_result",
   "robustness_metrics": {
     "bootstrap_records": 3.0,
     "pair_level_permutation_p_value": 0.000999,

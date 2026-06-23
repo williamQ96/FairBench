@@ -37,7 +37,7 @@
     "no real demographic claims",
     "no global model score"
   ],
-  "generated_at": "2026-06-23T08:55:10Z",
+  "generated_at": "2026-06-23T15:33:28Z",
   "implementation_status": "experimental",
   "limitations": [
     "synthetic anchor policies are not evaluated language models",

@@ -82,6 +82,6 @@
       "run_type": "model_response_generation_pending_annotation"
     }
   ],
-  "generated_at": "2026-06-23T08:55:10Z",
+  "generated_at": "2026-06-23T15:33:28Z",
   "schema_version": "fairbench.model_run_card_manifest.v1"
 }
