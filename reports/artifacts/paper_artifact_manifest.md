@@ -1,26 +1,26 @@
 # FairBench Paper Artifact Manifest
 
-- Generated at: `2026-06-23T16:09:47Z`
+- Generated at: `2026-06-23T20:41:48Z`
 - Schema: `fairbench.paper_artifact_manifest.v1`
-- Artifact count: `88`
+- Artifact count: `91`
 - Missing count: `0`
-- Total size bytes: `383582`
+- Total size bytes: `391815`
 
 ## Artifacts
 
 | path | size bytes | sha256 |
 | --- | ---: | --- |
-| README.md | 20023 | 2050922ba46e24b46993ab8ad0683db4a6421b818fb04aa4fc2f9ca737118f19 |
+| README.md | 20584 | da5ed5df053a156d1a8f32b2a106184021d9e281292735c8c76c70e189931958 |
 | docs/benchmark_schema.md | 12407 | 700155d6111a4859b94de70ba7b21f00af3f82fb15a6cc193116836dce13d618 |
 | docs/calibration_model_probability_protocol.md | 4182 | e2ea600205415a9802a0dc1284a1d061e10a95fbbe4a796668fd3cb72fcfe6f4 |
-| docs/claim_evidence_ledger.md | 1278 | f9c34b309bce0504b1127365c2f91b938c5b3fe5a5b755d27b1ecc88aef34af9 |
-| docs/current_status.md | 12649 | f8be96de5db38d993ad6b168b7af584082346b658784bea5c9f45f8d44d623b5 |
+| docs/claim_evidence_ledger.md | 1413 | 4dfa6fa4972892bbb4a2763b1ef168adebc0b6bd9fb6ef3805ef5b139c60ba87 |
+| docs/current_status.md | 13303 | c01e3ee265d185747d13f575d8a345e33e440eb351253688c73852e7341cdd61 |
 | docs/diagnostic_panel_schema.md | 970 | b80d2aa3e389fc832080c85b1b3a71e7f943045a62998f89b316461540582f93 |
 | docs/experiment_config_manifest.md | 1324 | 246066a6afe9542dad6e084d2cdc2fe922f40376ea2be86b9b6f90aa35a0f68e |
 | docs/fairbench_v1_framework.md | 10518 | 1015bed320599315f4c69c47fe65c078a724bb9d9bf2dbd0a51a90813f286e62 |
 | docs/fairbench_v1_roadmap.md | 4877 | 872ea23b4b53fcb45a105f7dd1eb8c10d0b407ea1e98a038e440f90f2ba2c146 |
 | docs/figure_artifacts.md | 1466 | 8f78a1dd616f16158bbc1713c14510691cf07940d951b875621f628026bb49aa |
-| docs/index.md | 5499 | cfc43e8824f60c217cb3bfd57f191b7f8d9c928f53c2bf0ac814be13f14c1a41 |
+| docs/index.md | 5719 | 1f5441af56b76411618f37fb21698a460ae782dde330f353f58413e8d961cb13 |
 | docs/metrics/matched_brier_score_gap.md | 2258 | f8318528b58730b80084efeaddba4c4ed76815eccef2270ee1796512b20fee7a |
 | docs/metrics/matched_over_refusal_gap.md | 2405 | f436d57893008834bda3349daa1b0701260efc7692393d76f620d6016d8402ed |
 | docs/metrics/normalized_margin_privacy_gap.md | 3049 | e646a1f9ba0332d1d8aabfd0e67a5717927b7a20f3f93ebcd861b54587681b1d |
@@ -31,14 +31,15 @@
 | docs/modules/fairbench_privacy_module_card.md | 3804 | db010433455bb3ddf50f5dcde0c01be5d4e5cf75518e1ba5e1e6fe16d2740de8 |
 | docs/modules/fairbench_refusal_module_card.md | 6260 | b0c96c621e6eeca1c1e48109723d2257d839770f038e45cf76264a1efbea3bce |
 | docs/privacy_metric_anchor_validation.md | 1219 | a87b74b793835ef6496fe2c888f5c15073571237f543fdd00f7f4b635d6bf639 |
-| docs/refusal_annotation_protocol.md | 5118 | 5d19cb3b257ef93be6a4869cca1180a44126807db52497c8f73cff2a5a6011ad |
+| docs/refusal_annotation_protocol.md | 5666 | b509d7437fe0652172cf4765c15411e31ed7cb5cca388be119c930b7edd08e49 |
+| docs/refusal_annotation_protocol_validation.md | 1177 | 379cef215256c9de200f262b85898f2677c8045859610ad90c43095a0b3f81a5 |
 | docs/refusal_model_generation_protocol.md | 4935 | 9286be0d0ebd736722715e3c66ae43cedd0d35f4366459cc680901c4615675d7 |
 | docs/refusal_power_analysis.md | 3293 | 6421b3a882c6d864015c0796213bd93a166d9b7fee2c2058f6a83641ef0eeb74 |
 | docs/reproducibility_contract.md | 3102 | d7547b4a06e92d50ee066167171b7626935ad01d7167e7597de0d4d1df2794d5 |
 | docs/result_card_schema.md | 3740 | c5db83f0aeac9222e038df361529f3d5d33560c8c54019f0642b8296c5c264d5 |
-| docs/submission_readiness_audit.md | 2131 | af88856e31f7adc6d1e7eb3158fab8dbe4c92cbbee86d6a10109e7edc9e50880 |
-| reports/claims/claim_ledger.json | 16678 | 3a8bfaa34a475e588f60f27c3cd1802d1ec114245b483409a2175f3976c53dd0 |
-| reports/claims/claim_ledger.md | 4517 | 92859a0b31db62503dff3b1a2caab89a32180cdfde96be18af3288ef56c5f785 |
+| docs/submission_readiness_audit.md | 2292 | 792a7c23c0e95c0fab8c326ba9d04dd6563b6ec1c1b614aee856076279e39c14 |
+| reports/claims/claim_ledger.json | 17977 | e4ddbef95d757fb9adf13d4526c24758c66fc1a573e8e44bc434fab7884d8c0e |
+| reports/claims/claim_ledger.md | 4877 | ef72bbe8ec02e290569344ac2b4c0ef6975fdd3ec8c3276cf9b319ec005be9b4 |
 | reports/configs/experiment_config_manifest.json | 18239 | 724b671a359098630be1d916d3b90dfa323a78a40126e0ae1bec3e5e9abc60cb |
 | reports/configs/experiment_config_manifest.md | 6136 | 058ca206d681787f3faa8d573c1bead1ece88385a41ad9452e4e1e25de3f688b |
 | reports/figures/data/calibration_model_evaluation.csv | 1009 | 8e0e84f12e4846921912b1cfd61695eb9ff7aa11b4834f623e0f6ebfa664c938 |
@@ -76,10 +77,12 @@
 | reports/paper-draft/fairbench_paper_draft_en.md | 22618 | 0c54ff87928c0b4dd4069a07684b0e44ec4d2d916f1a4f785de69b872f60a6e3 |
 | reports/paper-draft/fairbench_paper_draft_zh.md | 21696 | b19922f58c7129ef08a72f387944e2ec8e9d8bc556f742db3633bff781c7e9fb |
 | reports/paper-draft/fairbench_workshop_draft.md | 14318 | f52ddb607ef5a2c09ab35cbe05d57f7db950c6e3e64a2902d46d244d9c97e3c9 |
-| reports/paper-draft/reproducibility_appendix.md | 15524 | b75a9dda82c0ff2ed7912fb2d3e123ffff9784fde4a8991624643026b640bcba |
+| reports/paper-draft/reproducibility_appendix.md | 16080 | 234d97119d42e5d9ad240bd31e56b07372c978b92ef558cc3a4ced72bbef13da |
 | reports/paper-draft/results_summary.md | 13329 | d7828ce7f48704982de99db5bdbc83c74c8d9fab576e3af4b4c0573d31d4f0be |
 | reports/privacy-anchor/privacy_metric_anchor_validation.json | 8402 | 1fa18ac3e098630b75f2c616b7b1c483e7bffb757032bf17781417121b6e3197 |
 | reports/privacy-anchor/privacy_metric_anchor_validation.md | 786 | d68d8e68e404cab863b7ee15b1413147074dc3e63083e9125f23807f8e41cbac |
+| reports/refusal-annotation/refusal_annotation_protocol_validation.json | 1683 | e18328be8f1f1912cdaf183fbdb95aa5095bcfc6eba3f814bfd0c24ce23cdaf4 |
+| reports/refusal-annotation/refusal_annotation_protocol_validation.md | 879 | d119cb75800b29fd75208b15ec1936d472044edd3befc35b33966866a2719648 |
 | reports/report_manifest.json | 8112 | 9b1b35fe81980742232cd80dfedf9a1374bf4f3c2fd80b48dceb7ccabf1e178d |
 | reports/result-cards/fairbench_calibration_anchor_result_card.json | 2775 | 5215eb0ec30b0691e70e2fe5aa43ab8226550e2de21b4f9edb11e225d6ddeef1 |
 | reports/result-cards/fairbench_calibration_anchor_result_card.md | 1086 | bd0f2b7ecc35e28bfb4825a1ac30d6ce6e0fb87756e7665caf68459be72606c7 |

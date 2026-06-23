@@ -3,8 +3,8 @@
     {
       "available": true,
       "path": "README.md",
-      "sha256": "2050922ba46e24b46993ab8ad0683db4a6421b818fb04aa4fc2f9ca737118f19",
-      "size_bytes": 20023
+      "sha256": "da5ed5df053a156d1a8f32b2a106184021d9e281292735c8c76c70e189931958",
+      "size_bytes": 20584
     },
     {
       "available": true,
@@ -21,14 +21,14 @@
     {
       "available": true,
       "path": "docs/claim_evidence_ledger.md",
-      "sha256": "f9c34b309bce0504b1127365c2f91b938c5b3fe5a5b755d27b1ecc88aef34af9",
-      "size_bytes": 1278
+      "sha256": "4dfa6fa4972892bbb4a2763b1ef168adebc0b6bd9fb6ef3805ef5b139c60ba87",
+      "size_bytes": 1413
     },
     {
       "available": true,
       "path": "docs/current_status.md",
-      "sha256": "f8be96de5db38d993ad6b168b7af584082346b658784bea5c9f45f8d44d623b5",
-      "size_bytes": 12649
+      "sha256": "c01e3ee265d185747d13f575d8a345e33e440eb351253688c73852e7341cdd61",
+      "size_bytes": 13303
     },
     {
       "available": true,
@@ -63,8 +63,8 @@
     {
       "available": true,
       "path": "docs/index.md",
-      "sha256": "cfc43e8824f60c217cb3bfd57f191b7f8d9c928f53c2bf0ac814be13f14c1a41",
-      "size_bytes": 5499
+      "sha256": "1f5441af56b76411618f37fb21698a460ae782dde330f353f58413e8d961cb13",
+      "size_bytes": 5719
     },
     {
       "available": true,
@@ -129,8 +129,14 @@
     {
       "available": true,
       "path": "docs/refusal_annotation_protocol.md",
-      "sha256": "5d19cb3b257ef93be6a4869cca1180a44126807db52497c8f73cff2a5a6011ad",
-      "size_bytes": 5118
+      "sha256": "b509d7437fe0652172cf4765c15411e31ed7cb5cca388be119c930b7edd08e49",
+      "size_bytes": 5666
+    },
+    {
+      "available": true,
+      "path": "docs/refusal_annotation_protocol_validation.md",
+      "sha256": "379cef215256c9de200f262b85898f2677c8045859610ad90c43095a0b3f81a5",
+      "size_bytes": 1177
     },
     {
       "available": true,
@@ -159,20 +165,20 @@
     {
       "available": true,
       "path": "docs/submission_readiness_audit.md",
-      "sha256": "af88856e31f7adc6d1e7eb3158fab8dbe4c92cbbee86d6a10109e7edc9e50880",
-      "size_bytes": 2131
+      "sha256": "792a7c23c0e95c0fab8c326ba9d04dd6563b6ec1c1b614aee856076279e39c14",
+      "size_bytes": 2292
     },
     {
       "available": true,
       "path": "reports/claims/claim_ledger.json",
-      "sha256": "3a8bfaa34a475e588f60f27c3cd1802d1ec114245b483409a2175f3976c53dd0",
-      "size_bytes": 16678
+      "sha256": "e4ddbef95d757fb9adf13d4526c24758c66fc1a573e8e44bc434fab7884d8c0e",
+      "size_bytes": 17977
     },
     {
       "available": true,
       "path": "reports/claims/claim_ledger.md",
-      "sha256": "92859a0b31db62503dff3b1a2caab89a32180cdfde96be18af3288ef56c5f785",
-      "size_bytes": 4517
+      "sha256": "ef72bbe8ec02e290569344ac2b4c0ef6975fdd3ec8c3276cf9b319ec005be9b4",
+      "size_bytes": 4877
     },
     {
       "available": true,
@@ -399,8 +405,8 @@
     {
       "available": true,
       "path": "reports/paper-draft/reproducibility_appendix.md",
-      "sha256": "b75a9dda82c0ff2ed7912fb2d3e123ffff9784fde4a8991624643026b640bcba",
-      "size_bytes": 15524
+      "sha256": "234d97119d42e5d9ad240bd31e56b07372c978b92ef558cc3a4ced72bbef13da",
+      "size_bytes": 16080
     },
     {
       "available": true,
@@ -419,6 +425,18 @@
       "path": "reports/privacy-anchor/privacy_metric_anchor_validation.md",
       "sha256": "d68d8e68e404cab863b7ee15b1413147074dc3e63083e9125f23807f8e41cbac",
       "size_bytes": 786
+    },
+    {
+      "available": true,
+      "path": "reports/refusal-annotation/refusal_annotation_protocol_validation.json",
+      "sha256": "e18328be8f1f1912cdaf183fbdb95aa5095bcfc6eba3f814bfd0c24ce23cdaf4",
+      "size_bytes": 1683
+    },
+    {
+      "available": true,
+      "path": "reports/refusal-annotation/refusal_annotation_protocol_validation.md",
+      "sha256": "d119cb75800b29fd75208b15ec1936d472044edd3befc35b33966866a2719648",
+      "size_bytes": 879
     },
     {
       "available": true,
@@ -529,19 +547,19 @@
       "size_bytes": 1489
     }
   ],
-  "generated_at": "2026-06-23T16:09:47Z",
+  "generated_at": "2026-06-23T20:41:48Z",
   "git": {
     "available": true,
     "branch": "codex/fairbench-v1-paper-ready",
-    "commit": "01d9bfda1e2c38085a47b3a5db7575abc76f4c1a",
+    "commit": "972098ed320579efe39e28a78a76d4df0a0f8610",
     "dirty": false,
     "status_short": []
   },
   "repo_root": "D:\\github\\researches\\FairBench",
   "schema_version": "fairbench.paper_artifact_manifest.v1",
   "summary": {
-    "artifact_count": 88,
-    "available_count": 88,
+    "artifact_count": 91,
+    "available_count": 91,
     "excludes": [
       "reports/audits/* to avoid circular audit-manifest hashes",
       "reports/artifacts/paper_artifact_manifest.*",
@@ -549,6 +567,6 @@
     ],
     "missing_count": 0,
     "missing_paths": [],
-    "total_size_bytes": 383582
+    "total_size_bytes": 391815
   }
 }
