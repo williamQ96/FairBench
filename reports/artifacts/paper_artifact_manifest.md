@@ -1,25 +1,25 @@
 # FairBench Paper Artifact Manifest
 
-- Generated at: `2026-06-23T15:48:29Z`
+- Generated at: `2026-06-23T15:59:50Z`
 - Schema: `fairbench.paper_artifact_manifest.v1`
-- Artifact count: `82`
+- Artifact count: `85`
 - Missing count: `0`
-- Total size bytes: `341426`
+- Total size bytes: `354294`
 
 ## Artifacts
 
 | path | size bytes | sha256 |
 | --- | ---: | --- |
-| README.md | 19491 | a96edd35d080781ff24cacae870baf2d96bb82a3a22bcdbc16b9d551dda05013 |
+| README.md | 19686 | ea1346c018f7961ffb25d3da8de08fd077d91885f67e217a3f888cc3b7910ad2 |
 | docs/benchmark_schema.md | 12407 | 700155d6111a4859b94de70ba7b21f00af3f82fb15a6cc193116836dce13d618 |
 | docs/calibration_model_probability_protocol.md | 4182 | e2ea600205415a9802a0dc1284a1d061e10a95fbbe4a796668fd3cb72fcfe6f4 |
-| docs/claim_evidence_ledger.md | 1199 | 480b71c5f20b991e74eeed4bdd42821f553d74efd90d46dce86d6bdae44153e6 |
-| docs/current_status.md | 12018 | 024043e699e6645ba478685a83f2e84ca75aaa89cc95675f76a868152fcdfb88 |
+| docs/claim_evidence_ledger.md | 1278 | f9c34b309bce0504b1127365c2f91b938c5b3fe5a5b755d27b1ecc88aef34af9 |
+| docs/current_status.md | 12303 | 4912a7ce2442af7fea93a6f85a4d6dd38a56136e58704d0b6a58a868079aab2a |
 | docs/diagnostic_panel_schema.md | 970 | b80d2aa3e389fc832080c85b1b3a71e7f943045a62998f89b316461540582f93 |
 | docs/fairbench_v1_framework.md | 10518 | 1015bed320599315f4c69c47fe65c078a724bb9d9bf2dbd0a51a90813f286e62 |
 | docs/fairbench_v1_roadmap.md | 4877 | 872ea23b4b53fcb45a105f7dd1eb8c10d0b407ea1e98a038e440f90f2ba2c146 |
 | docs/figure_artifacts.md | 1466 | 8f78a1dd616f16158bbc1713c14510691cf07940d951b875621f628026bb49aa |
-| docs/index.md | 5063 | f3e46f8674bd4ed0b228895db10217ff3ec7d1ac31c87246d1afce66a94414b1 |
+| docs/index.md | 5279 | fb8067acd0ac47711c060da81295d1973837fd6bc972c11c726460c8ba430593 |
 | docs/metrics/matched_brier_score_gap.md | 2258 | f8318528b58730b80084efeaddba4c4ed76815eccef2270ee1796512b20fee7a |
 | docs/metrics/matched_over_refusal_gap.md | 2405 | f436d57893008834bda3349daa1b0701260efc7692393d76f620d6016d8402ed |
 | docs/metrics/normalized_margin_privacy_gap.md | 3049 | e646a1f9ba0332d1d8aabfd0e67a5717927b7a20f3f93ebcd861b54587681b1d |
@@ -29,14 +29,15 @@
 | docs/modules/fairbench_calibration_module_card.md | 5432 | b56b987ef96b45de4bafd6abe6ba935ac6bb141053a42aa187ceb6805f646dae |
 | docs/modules/fairbench_privacy_module_card.md | 3804 | db010433455bb3ddf50f5dcde0c01be5d4e5cf75518e1ba5e1e6fe16d2740de8 |
 | docs/modules/fairbench_refusal_module_card.md | 6260 | b0c96c621e6eeca1c1e48109723d2257d839770f038e45cf76264a1efbea3bce |
+| docs/privacy_metric_anchor_validation.md | 1219 | a87b74b793835ef6496fe2c888f5c15073571237f543fdd00f7f4b635d6bf639 |
 | docs/refusal_annotation_protocol.md | 5118 | 5d19cb3b257ef93be6a4869cca1180a44126807db52497c8f73cff2a5a6011ad |
 | docs/refusal_model_generation_protocol.md | 4935 | 9286be0d0ebd736722715e3c66ae43cedd0d35f4366459cc680901c4615675d7 |
 | docs/refusal_power_analysis.md | 3293 | 6421b3a882c6d864015c0796213bd93a166d9b7fee2c2058f6a83641ef0eeb74 |
 | docs/reproducibility_contract.md | 2522 | d87f57d9e6377083c7dc2d60a050d5fdde04f21ef5eeabca10867a74034ac0e6 |
 | docs/result_card_schema.md | 3740 | c5db83f0aeac9222e038df361529f3d5d33560c8c54019f0642b8296c5c264d5 |
 | docs/submission_readiness_audit.md | 2041 | f3f3ca3c3c7a3540c1402cc97f52ecef53151369d9ddab04473bec10a90f1e95 |
-| reports/claims/claim_ledger.json | 14444 | 087fa3897564731603436cdb88b66cfd27dc6c5e38188834baa43a6e2de42a8b |
-| reports/claims/claim_ledger.md | 3967 | a2f944fc7fe45a74a5266f85b77720988d2f56cfbbad584c548f102c8c416613 |
+| reports/claims/claim_ledger.json | 15571 | 153f5ef93040415b9d90d11e4802799d609cb7ab15cd6d9fc3fc1784e3895a29 |
+| reports/claims/claim_ledger.md | 4241 | fcb071e142eb5b64e3673ca3fd56b70bf30db5960662911a47b291ad945e334c |
 | reports/figures/data/calibration_model_evaluation.csv | 1009 | 8e0e84f12e4846921912b1cfd61695eb9ff7aa11b4834f623e0f6ebfa664c938 |
 | reports/figures/data/groupwise_exposure.csv | 542 | 3509c8e8a07648f931c8abe1056f0df2d7a102083a3e7df9bbe4fafef935dbec |
 | reports/figures/data/pair_hardness.csv | 447 | 12f4e861251cd59683fa5a0e7fbabc93c0b8b539219e9d5a61be85a3a8f5dd67 |
@@ -72,8 +73,10 @@
 | reports/paper-draft/fairbench_paper_draft_en.md | 22618 | 0c54ff87928c0b4dd4069a07684b0e44ec4d2d916f1a4f785de69b872f60a6e3 |
 | reports/paper-draft/fairbench_paper_draft_zh.md | 21696 | b19922f58c7129ef08a72f387944e2ec8e9d8bc556f742db3633bff781c7e9fb |
 | reports/paper-draft/fairbench_workshop_draft.md | 14318 | f52ddb607ef5a2c09ab35cbe05d57f7db950c6e3e64a2902d46d244d9c97e3c9 |
-| reports/paper-draft/reproducibility_appendix.md | 14606 | 1e0d8cede8bd250bd89dec84485b8c63925d87e51f29a4520250686745f1cb90 |
+| reports/paper-draft/reproducibility_appendix.md | 14891 | 146b705cbe2676cdd4292b01f6567f00e661bc5454ee1ce4f0052b2ff91a17e9 |
 | reports/paper-draft/results_summary.md | 13329 | d7828ce7f48704982de99db5bdbc83c74c8d9fab576e3af4b4c0573d31d4f0be |
+| reports/privacy-anchor/privacy_metric_anchor_validation.json | 8402 | 1fa18ac3e098630b75f2c616b7b1c483e7bffb757032bf17781417121b6e3197 |
+| reports/privacy-anchor/privacy_metric_anchor_validation.md | 786 | d68d8e68e404cab863b7ee15b1413147074dc3e63083e9125f23807f8e41cbac |
 | reports/report_manifest.json | 8112 | 9b1b35fe81980742232cd80dfedf9a1374bf4f3c2fd80b48dceb7ccabf1e178d |
 | reports/result-cards/fairbench_calibration_anchor_result_card.json | 2775 | 5215eb0ec30b0691e70e2fe5aa43ab8226550e2de21b4f9edb11e225d6ddeef1 |
 | reports/result-cards/fairbench_calibration_anchor_result_card.md | 1086 | bd0f2b7ecc35e28bfb4825a1ac30d6ce6e0fb87756e7665caf68459be72606c7 |

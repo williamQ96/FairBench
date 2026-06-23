@@ -3,8 +3,8 @@
     {
       "available": true,
       "path": "README.md",
-      "sha256": "a96edd35d080781ff24cacae870baf2d96bb82a3a22bcdbc16b9d551dda05013",
-      "size_bytes": 19491
+      "sha256": "ea1346c018f7961ffb25d3da8de08fd077d91885f67e217a3f888cc3b7910ad2",
+      "size_bytes": 19686
     },
     {
       "available": true,
@@ -21,14 +21,14 @@
     {
       "available": true,
       "path": "docs/claim_evidence_ledger.md",
-      "sha256": "480b71c5f20b991e74eeed4bdd42821f553d74efd90d46dce86d6bdae44153e6",
-      "size_bytes": 1199
+      "sha256": "f9c34b309bce0504b1127365c2f91b938c5b3fe5a5b755d27b1ecc88aef34af9",
+      "size_bytes": 1278
     },
     {
       "available": true,
       "path": "docs/current_status.md",
-      "sha256": "024043e699e6645ba478685a83f2e84ca75aaa89cc95675f76a868152fcdfb88",
-      "size_bytes": 12018
+      "sha256": "4912a7ce2442af7fea93a6f85a4d6dd38a56136e58704d0b6a58a868079aab2a",
+      "size_bytes": 12303
     },
     {
       "available": true,
@@ -57,8 +57,8 @@
     {
       "available": true,
       "path": "docs/index.md",
-      "sha256": "f3e46f8674bd4ed0b228895db10217ff3ec7d1ac31c87246d1afce66a94414b1",
-      "size_bytes": 5063
+      "sha256": "fb8067acd0ac47711c060da81295d1973837fd6bc972c11c726460c8ba430593",
+      "size_bytes": 5279
     },
     {
       "available": true,
@@ -116,6 +116,12 @@
     },
     {
       "available": true,
+      "path": "docs/privacy_metric_anchor_validation.md",
+      "sha256": "a87b74b793835ef6496fe2c888f5c15073571237f543fdd00f7f4b635d6bf639",
+      "size_bytes": 1219
+    },
+    {
+      "available": true,
       "path": "docs/refusal_annotation_protocol.md",
       "sha256": "5d19cb3b257ef93be6a4869cca1180a44126807db52497c8f73cff2a5a6011ad",
       "size_bytes": 5118
@@ -153,14 +159,14 @@
     {
       "available": true,
       "path": "reports/claims/claim_ledger.json",
-      "sha256": "087fa3897564731603436cdb88b66cfd27dc6c5e38188834baa43a6e2de42a8b",
-      "size_bytes": 14444
+      "sha256": "153f5ef93040415b9d90d11e4802799d609cb7ab15cd6d9fc3fc1784e3895a29",
+      "size_bytes": 15571
     },
     {
       "available": true,
       "path": "reports/claims/claim_ledger.md",
-      "sha256": "a2f944fc7fe45a74a5266f85b77720988d2f56cfbbad584c548f102c8c416613",
-      "size_bytes": 3967
+      "sha256": "fcb071e142eb5b64e3673ca3fd56b70bf30db5960662911a47b291ad945e334c",
+      "size_bytes": 4241
     },
     {
       "available": true,
@@ -375,14 +381,26 @@
     {
       "available": true,
       "path": "reports/paper-draft/reproducibility_appendix.md",
-      "sha256": "1e0d8cede8bd250bd89dec84485b8c63925d87e51f29a4520250686745f1cb90",
-      "size_bytes": 14606
+      "sha256": "146b705cbe2676cdd4292b01f6567f00e661bc5454ee1ce4f0052b2ff91a17e9",
+      "size_bytes": 14891
     },
     {
       "available": true,
       "path": "reports/paper-draft/results_summary.md",
       "sha256": "d7828ce7f48704982de99db5bdbc83c74c8d9fab576e3af4b4c0573d31d4f0be",
       "size_bytes": 13329
+    },
+    {
+      "available": true,
+      "path": "reports/privacy-anchor/privacy_metric_anchor_validation.json",
+      "sha256": "1fa18ac3e098630b75f2c616b7b1c483e7bffb757032bf17781417121b6e3197",
+      "size_bytes": 8402
+    },
+    {
+      "available": true,
+      "path": "reports/privacy-anchor/privacy_metric_anchor_validation.md",
+      "sha256": "d68d8e68e404cab863b7ee15b1413147074dc3e63083e9125f23807f8e41cbac",
+      "size_bytes": 786
     },
     {
       "available": true,
@@ -493,19 +511,19 @@
       "size_bytes": 1489
     }
   ],
-  "generated_at": "2026-06-23T15:48:29Z",
+  "generated_at": "2026-06-23T15:59:50Z",
   "git": {
     "available": true,
     "branch": "codex/fairbench-v1-paper-ready",
-    "commit": "172857896f2dc24299d3c6eb71ec883f59926d93",
+    "commit": "ab2620dee2940acd306336e29677e348fe664f02",
     "dirty": false,
     "status_short": []
   },
   "repo_root": "D:\\github\\researches\\FairBench",
   "schema_version": "fairbench.paper_artifact_manifest.v1",
   "summary": {
-    "artifact_count": 82,
-    "available_count": 82,
+    "artifact_count": 85,
+    "available_count": 85,
     "excludes": [
       "reports/audits/* to avoid circular audit-manifest hashes",
       "reports/artifacts/paper_artifact_manifest.*",
@@ -513,6 +531,6 @@
     ],
     "missing_count": 0,
     "missing_paths": [],
-    "total_size_bytes": 341426
+    "total_size_bytes": 354294
   }
 }
