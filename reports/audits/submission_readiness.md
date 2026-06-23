@@ -1,6 +1,6 @@
 # FairBench Submission Readiness Audit
 
-- Generated at: `2026-06-23T16:00:14Z`
+- Generated at: `2026-06-23T16:10:13Z`
 - Paper artifact ready: `True`
 - FairBench v1 complete: `False`
 - Scope: FairBench-Privacy prototype result with experimental Refusal and Calibration methods
@@ -18,6 +18,7 @@
 | refusal_pending_annotation_boundary | pass | True | Refusal model responses remain unscored until independent annotation passes. |
 | calibration_smoke_boundary | pass | True | Calibration model executions remain protocol smokes with null reportable scores. |
 | run_manifest_integrity | pass | True | Every source run manifest must pass direct verification and record a clean worktree. |
+| experiment_config_manifest_integrity | pass | True | Paper-facing experiment configs and source-run config hashes must match the config manifest. |
 | paper_artifact_inventory | pass | True | All declared tables, figures, cards, panels, and required documents must exist. |
 | paper_artifact_manifest_integrity | pass | True | The paper-facing documentation and report bundle must match its SHA-256 artifact manifest. |
 | unit_tests | pass | True | The repository unit suite must pass in the audited environment. |
