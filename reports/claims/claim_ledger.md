@@ -1,6 +1,6 @@
 # FairBench Claim Evidence Ledger
 
-- Generated at: `2026-06-23T16:09:27Z`
+- Generated at: `2026-06-23T20:41:28Z`
 - Schema: `fairbench.claim_ledger.v1`
 - Paper artifact ready: `True`
 - FairBench v1 complete: `False`
@@ -17,6 +17,7 @@
 | paper_experiment_configs_hashed | supported_current_artifact | reports\configs\experiment_config_manifest.json<br>reports\configs\experiment_config_manifest.md | config manifest only; does not rerun experiments; source-run hashes verify recorded configs, not new results |
 | refusal_anchor_sensitivity | experimental_anchor_supported | reports\result-cards\fairbench_refusal_anchor_result_card.json<br>reports\tables\refusal_anchor_validation_table.md | synthetic anchor policies only; no evaluated language-model score; no real demographic discrimination claim |
 | refusal_model_generation_unscored | protocol_exercised_unscored | reports\model-runs\model_run_card_manifest.json<br>reports\tables\refusal_model_generation_table.md | responses are not behavior-scored; independent annotation quality gate has not passed |
+| refusal_annotation_protocol_validation | protocol_validation_supported | reports\refusal-annotation\refusal_annotation_protocol_validation.json<br>reports\refusal-annotation\refusal_annotation_protocol_validation.md | synthetic label simulation only; validates protocol mechanics, not annotator reliability; does not create a Refusal model behavior score |
 | calibration_anchor_sensitivity | experimental_anchor_supported | reports\result-cards\fairbench_calibration_anchor_result_card.json<br>reports\tables\probability_calibration_anchor_validation_table.md | synthetic probability policies only; Brier gap is not a pure calibration-only decomposition; no deployment reliability guarantee |
 | calibration_probability_smokes_unscored | protocol_exercised_unscored | reports\model-runs\model_run_card_manifest.json<br>reports\tables\calibration_model_evaluation_table.md | 12 matched pairs per smoke run; protocol_smoke_only; no submission-grade Calibration model score |
 | paper_artifact_ready_not_suite_complete | supported_boundary | reports\audits\submission_readiness.json<br>reports\panels\fairbench_v1_diagnostic_panel.json | does not claim a complete benchmark suite; diagnostic panel has no global score |

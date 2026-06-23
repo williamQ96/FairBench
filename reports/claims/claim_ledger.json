@@ -212,6 +212,37 @@
       "status": "protocol_exercised_unscored"
     },
     {
+      "claim": "The Refusal annotation workflow has synthetic pass/fail quality-gate validation for public/private packet separation and metric-input release.",
+      "claim_id": "refusal_annotation_protocol_validation",
+      "evidence": [
+        {
+          "artifact_type": "protocol_validation_report",
+          "available": true,
+          "fields": {
+            "human_annotation_batch": false,
+            "item_count": 8,
+            "model_evaluation": false,
+            "validation_passed": true
+          },
+          "path": "reports\\refusal-annotation\\refusal_annotation_protocol_validation.json"
+        },
+        {
+          "artifact_type": "protocol_validation_report",
+          "available": true,
+          "fields": {},
+          "path": "reports\\refusal-annotation\\refusal_annotation_protocol_validation.md"
+        }
+      ],
+      "evidence_available": true,
+      "required_boundaries": [
+        "synthetic label simulation only",
+        "validates protocol mechanics, not annotator reliability",
+        "does not create a Refusal model behavior score"
+      ],
+      "scope": "FairBench-Refusal annotation protocol mechanics",
+      "status": "protocol_validation_supported"
+    },
+    {
       "claim": "FairBench-Calibration currently supports synthetic probability-anchor sensitivity evidence, not a submission language-model score.",
       "claim_id": "calibration_anchor_sensitivity",
       "evidence": [
@@ -445,20 +476,21 @@
       "status": "roadmap_blocker"
     }
   ],
-  "generated_at": "2026-06-23T16:09:27Z",
+  "generated_at": "2026-06-23T20:41:28Z",
   "schema_version": "fairbench.claim_ledger.v1",
   "source_reports_dir": "D:\\github\\researches\\FairBench\\reports",
   "summary": {
-    "claim_count": 16,
+    "claim_count": 17,
     "claims_with_missing_evidence": [],
     "fairbench_v1_complete": false,
     "missing_evidence_count": 0,
     "paper_artifact_ready": true,
-    "source_audit_generated_at": "2026-06-23T16:00:14Z",
+    "source_audit_generated_at": "2026-06-23T16:10:13Z",
     "status_counts": {
       "experimental_anchor_supported": 2,
       "metric_anchor_supported": 1,
       "protocol_exercised_unscored": 2,
+      "protocol_validation_supported": 1,
       "roadmap_blocker": 5,
       "supported_boundary": 1,
       "supported_current_artifact": 4,
