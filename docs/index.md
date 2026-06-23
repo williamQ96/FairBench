@@ -81,6 +81,8 @@
   unsupported, experimental, and roadmap claims to evidence artifacts.
 - `docs/privacy_metric_anchor_validation.md`: deterministic anchor checks for
   the Privacy normalized-margin primary metric.
+- `docs/privacy_training_audit.md`: recorded training-metadata isolation audit
+  for matched non-member controls in Privacy runs.
 - `docs/paper_artifact_manifest.md`: SHA-256 manifest for the paper-facing
   documentation and generated report bundle.
 - `docs/submission_readiness_audit.md`: fail-closed audit contract for the
@@ -97,6 +99,8 @@
   Privacy model-result plus Refusal and Calibration anchor-validation cards.
 - `reports/privacy-anchor/`: generated Privacy primary-metric anchor
   validation report.
+- `reports/privacy-training-audit/`: generated Privacy training-isolation
+  report.
 - `reports/refusal-annotation/`: generated Refusal annotation protocol
   validation report.
 - `reports/preregistration/`: generated prospective study preregistration

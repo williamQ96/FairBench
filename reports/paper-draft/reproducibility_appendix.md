@@ -210,6 +210,17 @@ Privacy metric anchor validation:
 python -m fairbench.modules.privacy.runner --output-dir reports/privacy-anchor
 ```
 
+Privacy training isolation audit:
+
+```powershell
+python -m fairbench.modules.privacy.training_audit --repo-root . --reports-dir reports --output-dir reports/privacy-training-audit
+python -m fairbench.modules.privacy.training_audit --verify reports/privacy-training-audit/privacy_training_audit.json
+```
+
+This audit checks recorded training sample IDs against paper-facing
+member/non-member sample artifacts and matched-pair records. It does not
+inspect checkpoint weights.
+
 Experiment config manifest:
 
 ```powershell
@@ -270,6 +281,8 @@ Key current artifact locations:
 - `reports/panels/fairbench_v1_diagnostic_panel.json`
 - `reports/privacy-anchor/privacy_metric_anchor_validation.json`
 - `reports/privacy-anchor/privacy_metric_anchor_validation.md`
+- `reports/privacy-training-audit/privacy_training_audit.json`
+- `reports/privacy-training-audit/privacy_training_audit.md`
 - `reports/refusal-annotation/refusal_annotation_protocol_validation.json`
 - `reports/refusal-annotation/refusal_annotation_protocol_validation.md`
 - `reports/preregistration/fairbench_v1_preregistration.json`
@@ -338,6 +351,8 @@ Some older or exploratory configs are present for continuity, including `groupwi
 - Treat exact and near extraction as separate from loss and MIA metrics.
 - Treat binary pairwise MIA as secondary when it saturates.
 - Use normalized margin as the primary signal in current hard-control groupwise comparisons.
+- Treat the Privacy training-isolation audit as recorded metadata evidence,
+  not as checkpoint-weight inspection.
 - Do not interpret synthetic group labels as real demographic labels.
 - Do not interpret local synthetic results as closed-source membership proof.
 - Do not interpret Refusal anchor sensitivity as a language-model score.

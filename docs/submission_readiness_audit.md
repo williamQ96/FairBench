@@ -22,6 +22,8 @@ critical engineering and evidence checks:
 - the module registry matches the intended seven-module design;
 - the diagnostic panel leaves the global score undefined;
 - the Privacy model result has verified clean provenance;
+- the Privacy training-isolation audit shows matched non-member controls are
+  excluded from recorded training sample IDs;
 - experimental result cards retain null model scores;
 - all nine model-run cards and their source manifests verify;
 - Refusal annotation protocol validation shows synthetic pass/fail
@@ -54,7 +56,8 @@ fairness result, or global model ranking.
 - Privacy robustness remains a tiny three-seed local experiment.
 
 The audit is intentionally fail-closed: missing artifacts, failed annotation
-protocol validation, missing or invalid preregistration, config-manifest or
-artifact-manifest hash mismatches, stale paper-text consistency checks, dirty
-or unverified runs, non-null experimental model scores, a non-null global
-score, or failing tests set `paper_artifact_ready=false`.
+protocol validation, missing or invalid preregistration, failed Privacy
+training-isolation audit, config-manifest or artifact-manifest hash mismatches,
+stale paper-text consistency checks, dirty or unverified runs, non-null
+experimental model scores, a non-null global score, or failing tests set
+`paper_artifact_ready=false`.

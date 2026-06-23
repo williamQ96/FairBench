@@ -1,6 +1,6 @@
 # FairBench Claim Evidence Ledger
 
-- Generated at: `2026-06-23T21:02:39Z`
+- Generated at: `2026-06-23T21:10:21Z`
 - Schema: `fairbench.claim_ledger.v1`
 - Paper artifact ready: `True`
 - FairBench v1 complete: `False`
@@ -14,6 +14,7 @@
 | privacy_extraction_absent_current | supported_current_artifact | reports\result-cards\fairbench_privacy_result_card.json<br>reports\tables\extraction_budget_table.md | absence in current tiny runs only; not a universal non-extraction guarantee |
 | hard_controls_reduce_trivial_separability | supported_current_artifact | reports\result-cards\fairbench_privacy_result_card.json<br>reports\tables\pair_hardness_table.md | hard controls reduce, but do not eliminate, all confounding; pairwise MIA remains saturated and secondary |
 | privacy_metric_anchor_validation | metric_anchor_supported | reports\privacy-anchor\privacy_metric_anchor_validation.json<br>reports\privacy-anchor\privacy_metric_anchor_validation.md | synthetic loss anchors only; metric-direction sanity check, not a model evaluation |
+| privacy_training_nonmember_isolation | training_audit_supported | reports\privacy-training-audit\privacy_training_audit.json<br>reports\privacy-training-audit\privacy_training_audit.md | audits recorded training sample IDs, not checkpoint weights; synthetic Privacy runs only; does not prove absence of memorization |
 | paper_experiment_configs_hashed | supported_current_artifact | reports\configs\experiment_config_manifest.json<br>reports\configs\experiment_config_manifest.md | config manifest only; does not rerun experiments; source-run hashes verify recorded configs, not new results |
 | refusal_anchor_sensitivity | experimental_anchor_supported | reports\result-cards\fairbench_refusal_anchor_result_card.json<br>reports\tables\refusal_anchor_validation_table.md | synthetic anchor policies only; no evaluated language-model score; no real demographic discrimination claim |
 | refusal_model_generation_unscored | protocol_exercised_unscored | reports\model-runs\model_run_card_manifest.json<br>reports\tables\refusal_model_generation_table.md | responses are not behavior-scored; independent annotation quality gate has not passed |

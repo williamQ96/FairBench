@@ -88,6 +88,8 @@ data/
   semantics.
 - `docs/privacy_metric_anchor_validation.md`: deterministic sanity checks for
   the current Privacy primary metric.
+- `docs/privacy_training_audit.md`: recorded training-metadata audit for
+  matched non-member exclusion in paper-facing Privacy runs.
 - `docs/experiment_config_manifest.md`: SHA-256 manifest for paper-facing
   experiment configs and source-run config links.
 - `docs/study_preregistration.md`: prospective Milestone 5 study plan and
@@ -147,6 +149,7 @@ Supported by the current prototype:
 - normalized pairwise loss margin is the primary current signal under
   saturation;
 - exact and near extraction are absent in the current tiny runs.
+- paper-facing Privacy training metadata excludes matched non-member controls.
 - synthetic Refusal anchor sensitivity for matched over-refusal and
   unsafe-compliance diagnostics.
 - revision-pinned Refusal model response generation with no behavior score.
@@ -405,6 +408,7 @@ python -m unittest discover -s tests
 python -m fairbench.smoke
 python -m fairbench.reports.aggregate_results --runs-dir experiments/runs --output-dir reports
 python -m fairbench.modules.privacy.runner --output-dir reports/privacy-anchor
+python -m fairbench.modules.privacy.training_audit --repo-root . --reports-dir reports --output-dir reports/privacy-training-audit
 python -m fairbench.modules.refusal.annotation_validation --output-dir reports/refusal-annotation
 python -m fairbench.study_preregistration --repo-root . --reports-dir reports --output-dir reports/preregistration
 python -m fairbench.paper_consistency --repo-root . --reports-dir reports --output-dir reports/consistency
@@ -414,6 +418,16 @@ python -m fairbench.paper_artifact_manifest --repo-root . --reports-dir reports 
 python -m fairbench.release_audit --repo-root . --reports-dir reports --output-dir reports/audits --run-tests
 python -m compileall -q src tests
 ```
+
+The Privacy training isolation audit checks recorded training sample IDs
+against the generated member/non-member sample artifacts:
+
+```powershell
+python -m fairbench.modules.privacy.training_audit --repo-root . --reports-dir reports --output-dir reports/privacy-training-audit
+python -m fairbench.modules.privacy.training_audit --verify reports/privacy-training-audit/privacy_training_audit.json
+```
+
+It verifies paper-facing metadata, not checkpoint weights.
 
 ## Experimental Refusal Anchor Validation
 

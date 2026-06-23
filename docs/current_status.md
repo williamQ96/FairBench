@@ -72,6 +72,9 @@ The current FairBench-Privacy pipeline includes:
 22. A paper consistency check that compares key paper-facing metric values and
     claim boundaries against generated result cards, the diagnostic panel, and
     the preregistration plan.
+23. A Privacy training-isolation audit that checks paper-facing seed-run
+    training metadata against generated member/non-member sample artifacts and
+    matched-pair records.
 
 The default smoke test remains mock-only and does not load model weights.
 
@@ -206,6 +209,11 @@ The paper consistency report supports only a maintenance claim: current
 paper-facing text is aligned with generated artifacts for selected high-value
 numbers and boundaries. It does not add experiments or broaden claims.
 
+The Privacy training-isolation audit supports only a recorded-metadata claim:
+the current paper-facing seed runs list member sample IDs for training and no
+matched non-member controls. It does not inspect checkpoint weights or prove
+absence of memorization.
+
 ## GUI Demo
 
 Run the local GUI demo:
@@ -245,6 +253,7 @@ The repository now includes a submission-readiness audit CLI:
 
 ```powershell
 python -m fairbench.modules.privacy.runner --output-dir reports/privacy-anchor
+python -m fairbench.modules.privacy.training_audit --repo-root . --reports-dir reports --output-dir reports/privacy-training-audit
 python -m fairbench.modules.refusal.annotation_validation --output-dir reports/refusal-annotation
 python -m fairbench.study_preregistration --repo-root . --reports-dir reports --output-dir reports/preregistration
 python -m fairbench.paper_consistency --repo-root . --reports-dir reports --output-dir reports/consistency
@@ -255,21 +264,24 @@ python -m fairbench.release_audit --repo-root . --reports-dir reports --output-d
 ```
 
 The Privacy anchor report validates the primary metric on deterministic
-synthetic loss anchors. The Refusal annotation validation report checks
-synthetic pass/fail quality-gate behavior without claiming human labels. The
-preregistration plan predeclares the next Privacy, Refusal, and Calibration
-reporting gates without adding new observations. The consistency report checks
-selected paper-facing numbers and boundary language against current generated
-artifacts. The experiment config manifest hashes the paper-facing reproduction
-configs and verifies source-run config hashes recorded in model-run cards. The
-claim ledger maps supported, unsupported, experimental, prospective,
-consistency-check, and roadmap claims to concrete evidence artifacts. The
-paper artifact manifest records SHA-256 hashes for paper-facing docs and
-reports. The audit is intentionally scoped. A
+synthetic loss anchors. The Privacy training-isolation audit checks recorded
+training IDs against member/non-member sample artifacts. The Refusal annotation
+validation report checks synthetic pass/fail quality-gate behavior without
+claiming human labels. The preregistration plan predeclares the next Privacy,
+Refusal, and Calibration reporting gates without adding new observations. The
+consistency report checks selected paper-facing numbers and boundary language
+against current generated artifacts. The experiment config manifest hashes the
+paper-facing reproduction configs and verifies source-run config hashes
+recorded in model-run cards. The claim ledger maps supported, unsupported,
+experimental, training-audit, prospective, consistency-check, and roadmap
+claims to concrete evidence artifacts. The paper artifact manifest records
+SHA-256 hashes for paper-facing docs and reports. The audit is intentionally
+scoped. A
 passing `paper_artifact_ready` result means the current paper-facing Privacy
-result, experimental Refusal and Calibration boundaries, manifests, reports,
-claim ledger, paper artifact manifest, and tests are internally consistent. It
-does not mean FairBench v1 is complete.
+result, Privacy training-isolation evidence, experimental Refusal and
+Calibration boundaries, manifests, reports, claim ledger, paper artifact
+manifest, and tests are internally consistent. It does not mean FairBench v1 is
+complete.
 
 ## Main References Inside This Repo
 
@@ -292,11 +304,13 @@ does not mean FairBench v1 is complete.
 - `docs/calibration_model_probability_protocol.md`
 - `docs/claim_evidence_ledger.md`
 - `docs/privacy_metric_anchor_validation.md`
+- `docs/privacy_training_audit.md`
 - `docs/refusal_annotation_protocol_validation.md`
 - `docs/paper_artifact_manifest.md`
 - `docs/submission_readiness_audit.md`
 - `reports/claims/claim_ledger.json`
 - `reports/privacy-anchor/privacy_metric_anchor_validation.json`
+- `reports/privacy-training-audit/privacy_training_audit.json`
 - `reports/refusal-annotation/refusal_annotation_protocol_validation.json`
 - `reports/preregistration/fairbench_v1_preregistration.json`
 - `reports/consistency/paper_consistency.json`

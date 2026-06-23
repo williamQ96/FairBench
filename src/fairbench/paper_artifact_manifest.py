@@ -33,6 +33,7 @@ PAPER_ARTIFACT_DOCS = (
     "docs/figure_artifacts.md",
     "docs/claim_evidence_ledger.md",
     "docs/privacy_metric_anchor_validation.md",
+    "docs/privacy_training_audit.md",
     "docs/submission_readiness_audit.md",
     "docs/metrics/normalized_margin_privacy_gap.md",
     "docs/metrics/matched_over_refusal_gap.md",
@@ -61,6 +62,11 @@ CLAIM_LEDGER_ARTIFACTS = (
 PRIVACY_ANCHOR_ARTIFACTS = (
     "reports/privacy-anchor/privacy_metric_anchor_validation.json",
     "reports/privacy-anchor/privacy_metric_anchor_validation.md",
+)
+
+PRIVACY_TRAINING_AUDIT_ARTIFACTS = (
+    "reports/privacy-training-audit/privacy_training_audit.json",
+    "reports/privacy-training-audit/privacy_training_audit.md",
 )
 
 EXPERIMENT_CONFIG_MANIFEST_ARTIFACTS = (
@@ -118,6 +124,7 @@ def collect_paper_artifact_paths(
     paths: set[str] = set(PAPER_ARTIFACT_DOCS)
     paths.update(CLAIM_LEDGER_ARTIFACTS)
     paths.update(PRIVACY_ANCHOR_ARTIFACTS)
+    paths.update(PRIVACY_TRAINING_AUDIT_ARTIFACTS)
     paths.update(EXPERIMENT_CONFIG_MANIFEST_ARTIFACTS)
     paths.update(REFUSAL_ANNOTATION_VALIDATION_ARTIFACTS)
     paths.update(PREREGISTRATION_ARTIFACTS)

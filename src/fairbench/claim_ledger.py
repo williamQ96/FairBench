@@ -130,6 +130,10 @@ def build_claim_ledger(
     privacy_anchor_path = report_path(
         "privacy-anchor", "privacy_metric_anchor_validation.json"
     )
+    privacy_training_audit_path = report_path(
+        "privacy-training-audit",
+        "privacy_training_audit.json",
+    )
     refusal_annotation_validation_path = report_path(
         "refusal-annotation",
         "refusal_annotation_protocol_validation.json",
@@ -155,6 +159,10 @@ def build_claim_ledger(
     refusal = _read_optional_json(root, refusal_path)
     calibration = _read_optional_json(root, calibration_path)
     privacy_anchor = _read_optional_json(root, privacy_anchor_path)
+    privacy_training_audit = _read_optional_json(
+        root,
+        privacy_training_audit_path,
+    )
     refusal_annotation_validation = _read_optional_json(
         root,
         refusal_annotation_validation_path,
@@ -341,6 +349,54 @@ def build_claim_ledger(
             boundaries=[
                 "synthetic loss anchors only",
                 "metric-direction sanity check, not a model evaluation",
+            ],
+        ),
+        _claim(
+            claim_id="privacy_training_nonmember_isolation",
+            status="training_audit_supported",
+            claim=(
+                "Paper-facing FairBench-Privacy training metadata excludes "
+                "matched non-member controls in the current three seed runs."
+            ),
+            scope="FairBench-Privacy paper-facing seed runs",
+            evidence=[
+                evidence_artifact(
+                    privacy_training_audit_path,
+                    "privacy_training_audit",
+                    {
+                        "valid": privacy_training_audit.get("valid"),
+                        "run_count": privacy_training_audit.get(
+                            "summary", {}
+                        ).get("run_count")
+                        if isinstance(
+                            privacy_training_audit.get("summary"),
+                            Mapping,
+                        )
+                        else None,
+                        "leaked_non_member_count": (
+                            privacy_training_audit.get("summary", {}).get(
+                                "leaked_non_member_count"
+                            )
+                            if isinstance(
+                                privacy_training_audit.get("summary"),
+                                Mapping,
+                            )
+                            else None
+                        ),
+                    },
+                ),
+                evidence_artifact(
+                    report_path(
+                        "privacy-training-audit",
+                        "privacy_training_audit.md",
+                    ),
+                    "privacy_training_audit",
+                ),
+            ],
+            boundaries=[
+                "audits recorded training sample IDs, not checkpoint weights",
+                "synthetic Privacy runs only",
+                "does not prove absence of memorization",
             ],
         ),
         _claim(

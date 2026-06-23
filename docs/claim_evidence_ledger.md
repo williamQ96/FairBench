@@ -22,6 +22,8 @@ Claim statuses distinguish:
 
 - `supported_current_artifact`: supported by the current scoped artifact;
 - `metric_anchor_supported`: supported as a deterministic metric sanity check;
+- `training_audit_supported`: supported as a recorded training-metadata
+  isolation audit, not as checkpoint-weight inspection;
 - `experimental_anchor_supported`: supported only as synthetic anchor
   sensitivity evidence;
 - `protocol_validation_supported`: supported as synthetic protocol-mechanics

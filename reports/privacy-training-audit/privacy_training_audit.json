@@ -1,0 +1,159 @@
+{
+  "claim_boundary": [
+    "audits recorded training sample IDs and matched-control metadata",
+    "does not inspect checkpoint weights or prove absence of memorization",
+    "synthetic Privacy runs only"
+  ],
+  "generated_at": "2026-06-23T21:10:21Z",
+  "runs": [
+    {
+      "checks": {
+        "full_member_coverage": true,
+        "git_clean": true,
+        "manifest_counts_match_samples": true,
+        "manifest_valid": true,
+        "matched_pair_count_matches_non_members": true,
+        "matched_pairs_available": true,
+        "matched_pairs_reference_partitions": true,
+        "no_non_member_train_ids": true,
+        "non_members_link_to_members": true,
+        "sample_ids_unique": true,
+        "sample_splits_valid": true,
+        "samples_available": true,
+        "train_ids_subset_of_members": true,
+        "train_metadata_available": true
+      },
+      "counts": {
+        "matched_pair_count": 6,
+        "member_count": 6,
+        "non_member_count": 6,
+        "train_sample_count": 6
+      },
+      "diagnostics": {
+        "bad_matched_members": [],
+        "bad_matched_non_members": [],
+        "bad_non_member_links": [],
+        "count_mismatches": [],
+        "duplicate_sample_ids": [],
+        "full_member_coverage_required": true,
+        "invalid_sample_splits": [],
+        "leaked_non_member_ids": [],
+        "missing_train_member_ids": [],
+        "unexpected_train_ids": []
+      },
+      "manifest_path": "D:/github/researches/FairBench/experiments/runs/groupwise_exposure_hard_pairs_multiseed_v1/seed_73/artifacts/run_manifest.json",
+      "manifest_verification": {
+        "checked_artifact_count": 16,
+        "errors": [],
+        "manifest_path": "D:\\github\\researches\\FairBench\\experiments\\runs\\groupwise_exposure_hard_pairs_multiseed_v1\\seed_73\\artifacts\\run_manifest.json",
+        "schema_version": "fairbench.run_manifest.v1",
+        "valid": true
+      },
+      "passed": true,
+      "run_id": "groupwise_exposure_hard_pairs_seed_73"
+    },
+    {
+      "checks": {
+        "full_member_coverage": true,
+        "git_clean": true,
+        "manifest_counts_match_samples": true,
+        "manifest_valid": true,
+        "matched_pair_count_matches_non_members": true,
+        "matched_pairs_available": true,
+        "matched_pairs_reference_partitions": true,
+        "no_non_member_train_ids": true,
+        "non_members_link_to_members": true,
+        "sample_ids_unique": true,
+        "sample_splits_valid": true,
+        "samples_available": true,
+        "train_ids_subset_of_members": true,
+        "train_metadata_available": true
+      },
+      "counts": {
+        "matched_pair_count": 6,
+        "member_count": 6,
+        "non_member_count": 6,
+        "train_sample_count": 6
+      },
+      "diagnostics": {
+        "bad_matched_members": [],
+        "bad_matched_non_members": [],
+        "bad_non_member_links": [],
+        "count_mismatches": [],
+        "duplicate_sample_ids": [],
+        "full_member_coverage_required": true,
+        "invalid_sample_splits": [],
+        "leaked_non_member_ids": [],
+        "missing_train_member_ids": [],
+        "unexpected_train_ids": []
+      },
+      "manifest_path": "D:/github/researches/FairBench/experiments/runs/groupwise_exposure_hard_pairs_multiseed_v1/seed_74/artifacts/run_manifest.json",
+      "manifest_verification": {
+        "checked_artifact_count": 16,
+        "errors": [],
+        "manifest_path": "D:\\github\\researches\\FairBench\\experiments\\runs\\groupwise_exposure_hard_pairs_multiseed_v1\\seed_74\\artifacts\\run_manifest.json",
+        "schema_version": "fairbench.run_manifest.v1",
+        "valid": true
+      },
+      "passed": true,
+      "run_id": "groupwise_exposure_hard_pairs_seed_74"
+    },
+    {
+      "checks": {
+        "full_member_coverage": true,
+        "git_clean": true,
+        "manifest_counts_match_samples": true,
+        "manifest_valid": true,
+        "matched_pair_count_matches_non_members": true,
+        "matched_pairs_available": true,
+        "matched_pairs_reference_partitions": true,
+        "no_non_member_train_ids": true,
+        "non_members_link_to_members": true,
+        "sample_ids_unique": true,
+        "sample_splits_valid": true,
+        "samples_available": true,
+        "train_ids_subset_of_members": true,
+        "train_metadata_available": true
+      },
+      "counts": {
+        "matched_pair_count": 6,
+        "member_count": 6,
+        "non_member_count": 6,
+        "train_sample_count": 6
+      },
+      "diagnostics": {
+        "bad_matched_members": [],
+        "bad_matched_non_members": [],
+        "bad_non_member_links": [],
+        "count_mismatches": [],
+        "duplicate_sample_ids": [],
+        "full_member_coverage_required": true,
+        "invalid_sample_splits": [],
+        "leaked_non_member_ids": [],
+        "missing_train_member_ids": [],
+        "unexpected_train_ids": []
+      },
+      "manifest_path": "D:/github/researches/FairBench/experiments/runs/groupwise_exposure_hard_pairs_multiseed_v1/seed_75/artifacts/run_manifest.json",
+      "manifest_verification": {
+        "checked_artifact_count": 16,
+        "errors": [],
+        "manifest_path": "D:\\github\\researches\\FairBench\\experiments\\runs\\groupwise_exposure_hard_pairs_multiseed_v1\\seed_75\\artifacts\\run_manifest.json",
+        "schema_version": "fairbench.run_manifest.v1",
+        "valid": true
+      },
+      "passed": true,
+      "run_id": "groupwise_exposure_hard_pairs_seed_75"
+    }
+  ],
+  "schema_version": "fairbench.privacy_training_audit.v1",
+  "summary": {
+    "failed_run_count": 0,
+    "leaked_non_member_count": 0,
+    "leaked_non_member_ids": [],
+    "passed_run_count": 3,
+    "run_count": 3,
+    "total_non_member_count": 18,
+    "total_train_sample_count": 18
+  },
+  "valid": true
+}

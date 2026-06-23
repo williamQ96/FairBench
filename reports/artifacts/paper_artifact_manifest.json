@@ -3,8 +3,8 @@
     {
       "available": true,
       "path": "README.md",
-      "sha256": "72190ebbade4ac4b33021b21e10fe1f4d124046292faf40acd9d61c9673ffda1",
-      "size_bytes": 22237
+      "sha256": "52ba99b2846c66766a71caac41bb70d3fa620251c8d705d4b0f6ecc7e81efb7e",
+      "size_bytes": 23042
     },
     {
       "available": true,
@@ -21,14 +21,14 @@
     {
       "available": true,
       "path": "docs/claim_evidence_ledger.md",
-      "sha256": "fdadac271fd7d2107f818a93b004752f4f3c0afaf1362d1c80d32d661990f8e4",
-      "size_bytes": 1683
+      "sha256": "aa4b2af523059844635d36927edf1d57eead19bf38548996ff459e71035d0663",
+      "size_bytes": 1811
     },
     {
       "available": true,
       "path": "docs/current_status.md",
-      "sha256": "b623410b0662eaced66435d23cfa9d95e66d5529151ce000195570d05c15616a",
-      "size_bytes": 14862
+      "sha256": "519afaeda9810976207dc6cfd92953c48903586351ef3166894d53227f90b94f",
+      "size_bytes": 15691
     },
     {
       "available": true,
@@ -63,8 +63,8 @@
     {
       "available": true,
       "path": "docs/index.md",
-      "sha256": "c0274bf8eaca092235ce8768a722a90524628fae01c21524d8d8c22141f5156c",
-      "size_bytes": 6172
+      "sha256": "78abc7bbdfbd6de947b688d2225baf8e85d8a4d0fdd412cd8b4ccebb051d6350",
+      "size_bytes": 6386
     },
     {
       "available": true,
@@ -134,6 +134,12 @@
     },
     {
       "available": true,
+      "path": "docs/privacy_training_audit.md",
+      "sha256": "dc0db71e954a4c6d248a344dd2d2adae0a89c440d62949f7a1886ba5f48b0abb",
+      "size_bytes": 1584
+    },
+    {
+      "available": true,
       "path": "docs/refusal_annotation_protocol.md",
       "sha256": "b509d7437fe0652172cf4765c15411e31ed7cb5cca388be119c930b7edd08e49",
       "size_bytes": 5666
@@ -177,20 +183,20 @@
     {
       "available": true,
       "path": "docs/submission_readiness_audit.md",
-      "sha256": "12206d4f96adeb17a2996238e7113eb0db16b049e239c913ef4307ce883628ed",
-      "size_bytes": 2621
+      "sha256": "69a7cddf83627ff863d6353b689c3fa43a04c571c7a76515c42272d49f2b3ecf",
+      "size_bytes": 2785
     },
     {
       "available": true,
       "path": "reports/claims/claim_ledger.json",
-      "sha256": "43c652642a68f1933442fdc58555467ac38c2448915b3b72119961d268af71b9",
-      "size_bytes": 20507
+      "sha256": "bf9926a708e7a65add1130defb20da1b8093f664be3e714b64a1e294e23058c3",
+      "size_bytes": 21666
     },
     {
       "available": true,
       "path": "reports/claims/claim_ledger.md",
-      "sha256": "ec74d90147b367ed8fa914f68f33bf2df02cc72f4827335a36fa501f567c4d9a",
-      "size_bytes": 5481
+      "sha256": "dafd334037a08f4756a565e5c5876437c9aa6d14905b9ee187d81ae5acf7859d",
+      "size_bytes": 5802
     },
     {
       "available": true,
@@ -429,8 +435,8 @@
     {
       "available": true,
       "path": "reports/paper-draft/reproducibility_appendix.md",
-      "sha256": "0c359ae1142ae921b1bb3ce94524a61328fff8f69fd5a54e2a716f1ea753bf4e",
-      "size_bytes": 17406
+      "sha256": "031c25e741f6017d2a0d063a0df298046d9f0881783c75d26ebb5698950502c8",
+      "size_bytes": 18119
     },
     {
       "available": true,
@@ -461,6 +467,18 @@
       "path": "reports/privacy-anchor/privacy_metric_anchor_validation.md",
       "sha256": "d68d8e68e404cab863b7ee15b1413147074dc3e63083e9125f23807f8e41cbac",
       "size_bytes": 786
+    },
+    {
+      "available": true,
+      "path": "reports/privacy-training-audit/privacy_training_audit.json",
+      "sha256": "56b12fe4e721b347577295c23f5a7712ae545e45cca5397bd3e70c069373519d",
+      "size_bytes": 5961
+    },
+    {
+      "available": true,
+      "path": "reports/privacy-training-audit/privacy_training_audit.md",
+      "sha256": "203ab7c97082adff53d28b7638fa1eab4fd8d649c2ae18f1fa02b4899b3053dc",
+      "size_bytes": 1052
     },
     {
       "available": true,
@@ -583,11 +601,11 @@
       "size_bytes": 1489
     }
   ],
-  "generated_at": "2026-06-23T21:02:39Z",
+  "generated_at": "2026-06-23T21:10:21Z",
   "git": {
     "available": true,
     "branch": "codex/fairbench-v1-paper-ready",
-    "commit": "fbd388d702f07d46e41d1127b30c87fe3195dfb0",
+    "commit": "f189159b3dfa6000bb75eac3f5f686136275c892",
     "dirty": true,
     "status_short": [
       "M README.md",
@@ -605,17 +623,17 @@
       " M tests/test_claim_ledger.py",
       " M tests/test_paper_artifact_manifest.py",
       " M tests/test_release_audit.py",
-      "?? docs/paper_consistency.md",
-      "?? reports/consistency/",
-      "?? src/fairbench/paper_consistency.py",
-      "?? tests/test_paper_consistency.py"
+      "?? docs/privacy_training_audit.md",
+      "?? reports/privacy-training-audit/",
+      "?? src/fairbench/modules/privacy/training_audit.py",
+      "?? tests/test_privacy_training_audit.py"
     ]
   },
   "repo_root": "D:\\github\\researches\\FairBench",
   "schema_version": "fairbench.paper_artifact_manifest.v1",
   "summary": {
-    "artifact_count": 97,
-    "available_count": 97,
+    "artifact_count": 100,
+    "available_count": 100,
     "excludes": [
       "reports/audits/* to avoid circular audit-manifest hashes",
       "reports/artifacts/paper_artifact_manifest.*",
@@ -623,6 +641,6 @@
     ],
     "missing_count": 0,
     "missing_paths": [],
-    "total_size_bytes": 428538
+    "total_size_bytes": 441468
   }
 }

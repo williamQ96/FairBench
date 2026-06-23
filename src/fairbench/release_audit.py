@@ -17,6 +17,9 @@ from fairbench.artifacts import read_json_object, write_json
 from fairbench.experiment_config_manifest import (
     verify_experiment_config_manifest,
 )
+from fairbench.modules.privacy.training_audit import (
+    verify_privacy_training_audit_report,
+)
 from fairbench.modules.registry import load_module_registry
 from fairbench.paper_artifact_manifest import verify_paper_artifact_manifest
 from fairbench.paper_consistency import verify_paper_consistency_report
@@ -45,6 +48,7 @@ REQUIRED_DOCUMENTS = (
     "docs/metrics/matched_brier_score_gap.md",
     "docs/claim_evidence_ledger.md",
     "docs/privacy_metric_anchor_validation.md",
+    "docs/privacy_training_audit.md",
     "docs/refusal_annotation_protocol_validation.md",
     "docs/study_preregistration.md",
     "docs/paper_consistency.md",
@@ -54,6 +58,8 @@ REQUIRED_DOCUMENTS = (
     "reports/claims/claim_ledger.md",
     "reports/privacy-anchor/privacy_metric_anchor_validation.json",
     "reports/privacy-anchor/privacy_metric_anchor_validation.md",
+    "reports/privacy-training-audit/privacy_training_audit.json",
+    "reports/privacy-training-audit/privacy_training_audit.md",
     "reports/refusal-annotation/refusal_annotation_protocol_validation.json",
     "reports/refusal-annotation/refusal_annotation_protocol_validation.md",
     "reports/preregistration/fairbench_v1_preregistration.json",
@@ -103,6 +109,7 @@ def evaluate_submission_readiness(
     panel: Mapping[str, Any],
     artifact_presence: Mapping[str, bool],
     manifest_verifications: Sequence[Mapping[str, Any]],
+    privacy_training_audit_verification: Mapping[str, Any],
     refusal_annotation_validation: Mapping[str, Any],
     preregistration_plan_verification: Mapping[str, Any],
     paper_consistency_verification: Mapping[str, Any],
@@ -248,6 +255,21 @@ def evaluate_submission_readiness(
             critical=True,
             summary="The current Privacy result requires all three declared seed runs.",
             evidence=[card.get("run_id") for card in privacy_runs],
+        ),
+        _check(
+            "privacy_training_isolation",
+            privacy_training_audit_verification.get("valid") is True
+            and privacy_training_audit_verification.get("run_count") == 3
+            and privacy_training_audit_verification.get(
+                "leaked_non_member_count"
+            )
+            == 0,
+            critical=True,
+            summary=(
+                "Paper-facing Privacy training metadata must exclude matched "
+                "non-member controls."
+            ),
+            evidence=dict(privacy_training_audit_verification),
         ),
         _check(
             "refusal_pending_annotation_boundary",
@@ -609,6 +631,11 @@ def build_submission_readiness(
         / "refusal-annotation"
         / "refusal_annotation_protocol_validation.json",
     )
+    privacy_training_audit_path = (
+        reports_root
+        / "privacy-training-audit"
+        / "privacy_training_audit.json"
+    )
     preregistration_path = (
         reports_root
         / "preregistration"
@@ -717,6 +744,21 @@ def build_submission_readiness(
             "errors": ["paper artifact manifest missing"],
         }
     )
+    privacy_training_audit_verification = (
+        verify_privacy_training_audit_report(
+            privacy_training_audit_path,
+            repo_root=root,
+            reports_dir=reports_dir,
+        )
+        if privacy_training_audit_path.is_file()
+        else {
+            "valid": False,
+            "report_path": str(privacy_training_audit_path),
+            "run_count": 0,
+            "leaked_non_member_count": None,
+            "errors": ["privacy training audit missing"],
+        }
+    )
     preregistration_plan_verification = (
         verify_preregistration_plan(preregistration_path)
         if preregistration_path.is_file()
@@ -759,6 +801,9 @@ def build_submission_readiness(
         panel=panel,
         artifact_presence=artifact_presence,
         manifest_verifications=manifest_verifications,
+        privacy_training_audit_verification=(
+            privacy_training_audit_verification
+        ),
         refusal_annotation_validation=refusal_annotation_validation,
         preregistration_plan_verification=(
             preregistration_plan_verification

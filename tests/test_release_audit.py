@@ -126,6 +126,12 @@ def _fixture():
             }
             for index in range(9)
         ],
+        "privacy_training_audit_verification": {
+            "valid": True,
+            "run_count": 3,
+            "leaked_non_member_count": 0,
+            "errors": [],
+        },
         "refusal_annotation_validation": {
             "validation_passed": True,
             "model_evaluation": False,
@@ -200,6 +206,9 @@ class SubmissionReadinessTests(unittest.TestCase):
         fixture["git_provenance"]["dirty"] = True
         fixture["panel"]["global_score"] = 0.5
         fixture["result_cards"][1]["primary_metric_value"] = 0.3
+        fixture["privacy_training_audit_verification"][
+            "leaked_non_member_count"
+        ] = 1
         fixture["refusal_annotation_validation"]["validation_passed"] = False
         fixture["preregistration_plan_verification"]["valid"] = False
         fixture["paper_consistency_verification"]["valid"] = False
@@ -215,6 +224,7 @@ class SubmissionReadinessTests(unittest.TestCase):
         self.assertIn("audit_git_state", failed)
         self.assertIn("global_score_undefined", failed)
         self.assertIn("experimental_result_boundaries", failed)
+        self.assertIn("privacy_training_isolation", failed)
         self.assertIn("refusal_annotation_protocol_validation", failed)
         self.assertIn("milestone5_preregistration_plan", failed)
         self.assertIn("paper_consistency", failed)

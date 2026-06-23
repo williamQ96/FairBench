@@ -1,5 +1,24 @@
 # Progress
 
+## 2026-06-23 Privacy Training Isolation Audit
+
+### Implemented
+
+- Added `python -m fairbench.modules.privacy.training_audit`, which audits the
+  paper-facing Privacy seed-run manifests, sample artifacts, matched pairs,
+  and training metadata.
+- The audit verifies that training sample IDs are member-only, matched
+  non-member controls are excluded, matched-pair records reference the correct
+  partitions, manifests verify, and recorded Git state is clean.
+- Connected the training-isolation report to the claim ledger, paper artifact
+  manifest, and submission-readiness audit.
+
+### Boundary
+
+- This is recorded metadata evidence. It does not inspect checkpoint weights,
+  prove absence of memorization, or support real training-set membership
+  claims.
+
 ## 2026-06-23 Paper Consistency Check
 
 ### Implemented
