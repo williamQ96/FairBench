@@ -243,6 +243,38 @@
       "status": "protocol_validation_supported"
     },
     {
+      "claim": "Milestone 5 model-ladder claims are constrained by a prospective preregistration plan before any current null or smoke-scale result can be upgraded.",
+      "claim_id": "milestone5_preregistered_study_plan",
+      "evidence": [
+        {
+          "artifact_type": "preregistration_plan",
+          "available": true,
+          "fields": {
+            "global_score_allowed": false,
+            "plan_id": "fairbench_v1_milestone5_preregistration",
+            "planned_study_count": 3,
+            "prospective_only": true,
+            "valid": true
+          },
+          "path": "reports\\preregistration\\fairbench_v1_preregistration.json"
+        },
+        {
+          "artifact_type": "preregistration_plan",
+          "available": true,
+          "fields": {},
+          "path": "reports\\preregistration\\fairbench_v1_preregistration.md"
+        }
+      ],
+      "evidence_available": true,
+      "required_boundaries": [
+        "prospective plan only, not an observed model result",
+        "does not complete FairBench v1",
+        "prevents metric or model-ladder claim upgrades without gates"
+      ],
+      "scope": "FairBench v1 Milestone 5 preparation",
+      "status": "prospective_plan_supported"
+    },
+    {
       "claim": "FairBench-Calibration currently supports synthetic probability-anchor sensitivity evidence, not a submission language-model score.",
       "claim_id": "calibration_anchor_sensitivity",
       "evidence": [
@@ -476,19 +508,20 @@
       "status": "roadmap_blocker"
     }
   ],
-  "generated_at": "2026-06-23T20:41:28Z",
+  "generated_at": "2026-06-23T20:53:49Z",
   "schema_version": "fairbench.claim_ledger.v1",
   "source_reports_dir": "D:\\github\\researches\\FairBench\\reports",
   "summary": {
-    "claim_count": 17,
+    "claim_count": 18,
     "claims_with_missing_evidence": [],
     "fairbench_v1_complete": false,
     "missing_evidence_count": 0,
     "paper_artifact_ready": true,
-    "source_audit_generated_at": "2026-06-23T16:10:13Z",
+    "source_audit_generated_at": "2026-06-23T20:42:18Z",
     "status_counts": {
       "experimental_anchor_supported": 2,
       "metric_anchor_supported": 1,
+      "prospective_plan_supported": 1,
       "protocol_exercised_unscored": 2,
       "protocol_validation_supported": 1,
       "roadmap_blocker": 5,

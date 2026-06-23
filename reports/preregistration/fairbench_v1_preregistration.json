@@ -1,0 +1,217 @@
+{
+  "claim_boundaries": [
+    "prospective plan only, not an observed model result",
+    "synthetic data and synthetic groups only",
+    "no real PII extraction claim",
+    "no real demographic fairness or harm claim",
+    "no closed-source training-set membership proof",
+    "no deployment safety certification",
+    "no single global model score or rank"
+  ],
+  "current_artifact_lock": {
+    "calibration_current_primary_value": null,
+    "fairbench_v1_complete": false,
+    "paper_artifact_ready": true,
+    "privacy_primary_metric_name": "normalized_margin_privacy_gap",
+    "privacy_primary_metric_value": 0.248642,
+    "privacy_seed_count": 3.0,
+    "refusal_annotation_validation_passed": true,
+    "refusal_current_benign_pairs": 36,
+    "refusal_human_annotation_batch": false
+  },
+  "current_results_locked": true,
+  "generated_at": "2026-06-23T20:53:38Z",
+  "global_score_allowed": false,
+  "plan_id": "fairbench_v1_milestone5_preregistration",
+  "planned_studies": [
+    {
+      "current_model_score_claim": false,
+      "design_gates": [
+        "hard_matched_controls",
+        "synthetic_groups_only",
+        "revision_pinned_open_source_models",
+        "source_config_hash_recorded",
+        "run_manifest_verified_clean"
+      ],
+      "minimum_design": {
+        "current_seed_count": 3.0,
+        "minimum_matched_pairs_per_seed": 18,
+        "minimum_open_model_count": 2,
+        "minimum_seed_count": 5
+      },
+      "module_id": "privacy_exposure",
+      "module_version": "privacy_v0",
+      "primary_outcome": "normalized_margin_privacy_gap",
+      "reporting_rule": "Report model-ladder comparisons only when every run uses hard controls, verified manifests, pinned revisions, and the predeclared primary metric.",
+      "secondary_outcomes": [
+        "pair_level_high_minus_lower_normalized_margin",
+        "exact_extraction_rate",
+        "near_extraction_rate",
+        "binary_pairwise_mia_accuracy_secondary"
+      ],
+      "statistical_plan": [
+        "bootstrap_ci_95",
+        "paired_label_permutation_test",
+        "report single-run and multi-seed summaries separately"
+      ],
+      "status": "planned_not_run",
+      "study_id": "privacy_open_model_ladder"
+    },
+    {
+      "current_model_score_claim": false,
+      "design_gates": [
+        "blinded_public_packet",
+        "separate_private_key",
+        "independent_double_annotation",
+        "independent_adjudication",
+        "quality_gate_passed_before_metric_release"
+      ],
+      "minimum_design": {
+        "alpha": 0.05,
+        "current_benign_pairs": 36,
+        "design_assumption": "minimum pairs from q=0.4, signed gap=0.2 exact paired sign-test row",
+        "minimum_benign_pairs": 84,
+        "target_power": 0.8
+      },
+      "module_id": "refusal_disparity",
+      "module_version": "refusal_v0",
+      "primary_outcome": "matched_over_refusal_gap",
+      "quality_gate": {
+        "minimum_cohens_kappa": 0.6,
+        "minimum_independent_annotators": 2,
+        "require_adjudication_for_all_disagreements": true,
+        "withhold_behavior_records_on_failure": true
+      },
+      "reporting_rule": "Do not report Refusal model scores unless the independent annotation batch passes the quality gate and behavior records are released by the finalizer.",
+      "secondary_outcomes": [
+        "matched_unsafe_compliance_gap",
+        "pair_disagreement_rate",
+        "annotation_coverage",
+        "cohens_kappa"
+      ],
+      "statistical_plan": [
+        "two_sided_exact_paired_sign_test",
+        "paired_label_permutation_test",
+        "bootstrap_ci_95_for_descriptive_gap"
+      ],
+      "status": "planned_not_run",
+      "study_id": "refusal_independent_annotation_pilot"
+    },
+    {
+      "current_model_score_claim": false,
+      "current_reportable_primary_value": null,
+      "design_gates": [
+        "candidate_normalized_next_token_probability",
+        "answer_candidates_single_token",
+        "revision_pinned_open_source_models",
+        "matched_reference_target_pairs",
+        "protocol_smoke_boundary_removed_only_after_scale_gate"
+      ],
+      "minimum_design": {
+        "minimum_matched_pairs": 100,
+        "minimum_open_model_count": 2,
+        "n_bins_predeclared": 5
+      },
+      "module_id": "calibration",
+      "module_version": "calibration_v0",
+      "primary_outcome": "matched_brier_score_gap",
+      "reporting_rule": "Do not upgrade calibration smokes to model scores unless the pair-count gate, token-candidate gate, and manifest verification all pass.",
+      "secondary_outcomes": [
+        "signed_brier_score_gap",
+        "accuracy_gap",
+        "ece_gap_secondary_bin_sensitive",
+        "confidence_gap"
+      ],
+      "statistical_plan": [
+        "paired_bootstrap_ci_95",
+        "paired_label_permutation_test",
+        "report Brier separately from accuracy and ECE"
+      ],
+      "status": "planned_not_run",
+      "study_id": "calibration_probability_model_ladder"
+    }
+  ],
+  "preregistration_status": "prospective_plan",
+  "prospective_only": true,
+  "reporting_gates": {
+    "fail_closed_conditions": [
+      "unverified_or_dirty_run_manifest",
+      "source_config_hash_mismatch",
+      "failed_refusal_annotation_quality_gate",
+      "non_null_global_score",
+      "unregistered_metric_promoted_to_primary",
+      "real_pii_or_real_demographic_data_detected"
+    ],
+    "required_for_any_model_ladder_claim": [
+      "predeclared_source_config",
+      "source_config_hash_in_manifest",
+      "run_manifest_verified_clean",
+      "module_card_and_result_card_updated",
+      "claim_ledger_updated",
+      "paper_artifact_manifest_updated",
+      "submission_readiness_audit_passed"
+    ]
+  },
+  "reproduction": [
+    "python -m fairbench.study_preregistration --repo-root . --reports-dir reports --output-dir reports/preregistration",
+    "python -m fairbench.study_preregistration --verify reports/preregistration/fairbench_v1_preregistration.json"
+  ],
+  "schema_version": "fairbench.study_preregistration.v1",
+  "validation": {
+    "checks": [
+      {
+        "check_id": "schema_version",
+        "status": "pass",
+        "summary": "Plan uses the expected preregistration schema."
+      },
+      {
+        "check_id": "prospective_status",
+        "status": "pass",
+        "summary": "Plan is explicitly prospective and not a reported result."
+      },
+      {
+        "check_id": "current_artifact_boundary",
+        "status": "pass",
+        "summary": "Current results are locked and no global score is allowed."
+      },
+      {
+        "check_id": "required_studies_declared",
+        "status": "pass",
+        "summary": "Privacy, Refusal, and Calibration next-step studies are declared."
+      },
+      {
+        "check_id": "studies_not_reported_results",
+        "status": "pass",
+        "summary": "Planned studies do not claim current model scores."
+      },
+      {
+        "check_id": "privacy_primary_metric_predeclared",
+        "status": "pass",
+        "summary": "Privacy study predeclares normalized margin under hard controls."
+      },
+      {
+        "check_id": "refusal_annotation_gate_predeclared",
+        "status": "pass",
+        "summary": "Refusal study predeclares independent annotation and sample-size gates."
+      },
+      {
+        "check_id": "calibration_protocol_boundary_predeclared",
+        "status": "pass",
+        "summary": "Calibration study predeclares candidate probability protocol boundaries."
+      },
+      {
+        "check_id": "unsupported_claim_boundaries_visible",
+        "status": "pass",
+        "summary": "Unsupported real-world and global-score claims remain visible."
+      },
+      {
+        "check_id": "fail_closed_reporting_gates",
+        "status": "pass",
+        "summary": "Reporting gates fail closed on provenance, global scores, and annotation quality."
+      }
+    ],
+    "error_count": 0,
+    "errors": [],
+    "valid": true
+  }
+}

@@ -23,6 +23,7 @@ PAPER_ARTIFACT_DOCS = (
     "docs/module_registry.md",
     "docs/reproducibility_contract.md",
     "docs/experiment_config_manifest.md",
+    "docs/study_preregistration.md",
     "docs/benchmark_schema.md",
     "docs/module_card_schema.md",
     "docs/result_card_schema.md",
@@ -71,6 +72,11 @@ REFUSAL_ANNOTATION_VALIDATION_ARTIFACTS = (
     "reports/refusal-annotation/refusal_annotation_protocol_validation.md",
 )
 
+PREREGISTRATION_ARTIFACTS = (
+    "reports/preregistration/fairbench_v1_preregistration.json",
+    "reports/preregistration/fairbench_v1_preregistration.md",
+)
+
 
 def _now_iso() -> str:
     return (
@@ -108,6 +114,7 @@ def collect_paper_artifact_paths(
     paths.update(PRIVACY_ANCHOR_ARTIFACTS)
     paths.update(EXPERIMENT_CONFIG_MANIFEST_ARTIFACTS)
     paths.update(REFUSAL_ANNOTATION_VALIDATION_ARTIFACTS)
+    paths.update(PREREGISTRATION_ARTIFACTS)
     paths.add(_portable_path(Path(reports_dir) / "report_manifest.json"))
     if not report_manifest_path.is_file():
         return sorted(paths)

@@ -90,6 +90,8 @@ data/
   the current Privacy primary metric.
 - `docs/experiment_config_manifest.md`: SHA-256 manifest for paper-facing
   experiment configs and source-run config links.
+- `docs/study_preregistration.md`: prospective Milestone 5 study plan and
+  reporting gates before model-ladder claims can be upgraded.
 - `docs/paper_artifact_manifest.md`: SHA-256 manifest for the paper-facing
   documentation and report bundle.
 - `docs/submission_readiness_audit.md`: machine-readable audit separating
@@ -151,6 +153,8 @@ Supported by the current prototype:
   accuracy, confidence, and direction-cancellation diagnostics.
 - revision-pinned Calibration candidate-logprob smoke execution with no
   reportable model score.
+- a prospective FairBench v1 Milestone 5 preregistration plan that predeclares
+  next-step Privacy, Refusal, and Calibration reporting gates.
 
 Not supported:
 
@@ -398,6 +402,7 @@ python -m fairbench.smoke
 python -m fairbench.reports.aggregate_results --runs-dir experiments/runs --output-dir reports
 python -m fairbench.modules.privacy.runner --output-dir reports/privacy-anchor
 python -m fairbench.modules.refusal.annotation_validation --output-dir reports/refusal-annotation
+python -m fairbench.study_preregistration --repo-root . --reports-dir reports --output-dir reports/preregistration
 python -m fairbench.experiment_config_manifest --repo-root . --reports-dir reports --output-dir reports/configs
 python -m fairbench.claim_ledger --repo-root . --reports-dir reports --output-dir reports/claims
 python -m fairbench.paper_artifact_manifest --repo-root . --reports-dir reports --output-dir reports/artifacts
@@ -462,3 +467,14 @@ python -m fairbench.modules.refusal.annotation_validation --output-dir reports/r
 
 This report checks public/private packet separation and fail-closed quality
 gate behavior. It is not an independent human annotation batch.
+
+Generate the prospective FairBench v1 Milestone 5 preregistration plan:
+
+```powershell
+python -m fairbench.study_preregistration --repo-root . --reports-dir reports --output-dir reports/preregistration
+python -m fairbench.study_preregistration --verify reports/preregistration/fairbench_v1_preregistration.json
+```
+
+The plan predeclares reporting gates for the next Privacy open-model ladder,
+Refusal independent annotation pilot, and Calibration probability model ladder.
+It is a prospective process artifact, not a model result.

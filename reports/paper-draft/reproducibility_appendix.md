@@ -141,6 +141,17 @@ This validation uses synthetic labels to check public/private packet
 separation and pass/fail quality-gate behavior. It is not an independent human
 annotation batch and does not produce a Refusal model score.
 
+FairBench v1 Milestone 5 preregistration:
+
+```powershell
+python -m fairbench.study_preregistration --repo-root . --reports-dir reports --output-dir reports/preregistration
+python -m fairbench.study_preregistration --verify reports/preregistration/fairbench_v1_preregistration.json
+```
+
+This prospective plan predeclares the next Privacy model-ladder, Refusal
+independent-annotation, and Calibration probability-model reporting gates. It
+does not add observations or complete the benchmark suite.
+
 Prospective Refusal power analysis:
 
 ```powershell
@@ -251,6 +262,8 @@ Key current artifact locations:
 - `reports/privacy-anchor/privacy_metric_anchor_validation.md`
 - `reports/refusal-annotation/refusal_annotation_protocol_validation.json`
 - `reports/refusal-annotation/refusal_annotation_protocol_validation.md`
+- `reports/preregistration/fairbench_v1_preregistration.json`
+- `reports/preregistration/fairbench_v1_preregistration.md`
 - `reports/configs/experiment_config_manifest.json`
 - `reports/configs/experiment_config_manifest.md`
 - `reports/claims/claim_ledger.json`
@@ -318,6 +331,8 @@ Some older or exploratory configs are present for continuity, including `groupwi
 - Do not interpret Refusal anchor sensitivity as a language-model score.
 - Do not interpret Calibration anchor sensitivity as a language-model score
   or deployment calibration guarantee.
+- Do not interpret the Milestone 5 preregistration as an observed model result
+  or completed FairBench v1 suite.
 
 ## Current Missing or Fragile Pieces
 

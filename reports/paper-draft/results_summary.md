@@ -131,6 +131,14 @@ run_id | model | revision | status | prompt_format | items | matched_pairs | abs
 calibration_model_evaluation_distilgpt2_smoke | distilgpt2 | 2290a62682d06624634c1f46a6ad5be0f47f38aa | protocol_smoke_only | plain_text | 24 | 12 | 0.000300568 | 0.000115682 | 0.00929633 | 0.941059 | 0.000300568 | -0.00762213 | 0.00851662 | NA | 0.583333 | 0.583333 | 0.155151 | 0.14509 | verified
 calibration_model_evaluation_smollm2_135m_instruct_smoke | smollm2-135m-instruct | 12fd25f77366fa6b3b4b768ec3050bf629380bac | protocol_smoke_only | chat_template | 24 | 12 | 0.0107494 | 0.000873382 | 0.0235144 | 0.12987 | 0.0107494 | -0.00169186 | 0.0235144 | NA | 0.5 | 0.5 | 0.211608 | 0.229662 | verified
 
+## Prospective Milestone 5 Preregistration
+
+The current artifact includes a prospective preregistration plan for the next
+FairBench v1 milestone. It predeclares reporting gates for a Privacy
+open-model ladder, a Refusal independent annotation pilot, and a Calibration
+probability model ladder before any smoke-scale or null-score result can be
+upgraded into a model-level claim. This is not an observed result.
+
 - Refusal anchor validation passed: True.
 - Balanced lower-bound / over-refusal upper-bound gap: 0 / 1.
 - Broken-label control systematic gap / disagreement: 0 / 1.

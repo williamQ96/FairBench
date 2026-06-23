@@ -68,6 +68,10 @@ class PaperArtifactManifestTests(unittest.TestCase):
 
         self.assertIn("reports/report_manifest.json", paths)
         self.assertIn("reports/claims/claim_ledger.json", paths)
+        self.assertIn(
+            "reports/preregistration/fairbench_v1_preregistration.json",
+            paths,
+        )
         self.assertNotIn("reports/audits/submission_readiness.json", paths)
         self.assertNotIn(
             "reports/artifacts/paper_artifact_manifest.json",

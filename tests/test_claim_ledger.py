@@ -89,6 +89,16 @@ def _write_fixture_reports(root: Path) -> None:
         },
     )
     write_json(
+        reports / "preregistration" / "fairbench_v1_preregistration.json",
+        {
+            "plan_id": "fairbench_v1_milestone5_preregistration",
+            "prospective_only": True,
+            "global_score_allowed": False,
+            "validation": {"valid": True},
+            "planned_studies": [{}, {}, {}],
+        },
+    )
+    write_json(
         reports / "configs" / "experiment_config_manifest.json",
         {
             "summary": {
@@ -130,6 +140,7 @@ def _write_fixture_reports(root: Path) -> None:
         "tables/calibration_model_evaluation_table.md",
         "privacy-anchor/privacy_metric_anchor_validation.md",
         "refusal-annotation/refusal_annotation_protocol_validation.md",
+        "preregistration/fairbench_v1_preregistration.md",
         "configs/experiment_config_manifest.md",
         "paper-draft/ethics_limitations.md",
     ):
@@ -156,6 +167,7 @@ class ClaimLedgerTests(unittest.TestCase):
         self.assertIn("privacy_metric_anchor_validation", claim_ids)
         self.assertIn("paper_experiment_configs_hashed", claim_ids)
         self.assertIn("refusal_annotation_protocol_validation", claim_ids)
+        self.assertIn("milestone5_preregistered_study_plan", claim_ids)
         self.assertIn("unsupported_real_world_claims", claim_ids)
         self.assertIn("blocker_unimplemented_modules", claim_ids)
 

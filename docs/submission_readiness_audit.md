@@ -26,6 +26,8 @@ critical engineering and evidence checks:
 - all nine model-run cards and their source manifests verify;
 - Refusal annotation protocol validation shows synthetic pass/fail
   quality-gate behavior without claiming human labels;
+- the prospective Milestone 5 preregistration plan verifies and keeps model
+  ladder upgrades behind predeclared reporting gates;
 - paper-facing experiment configs and source-run config hashes verify;
 - Refusal responses remain pending annotation;
 - Calibration model runs remain protocol smokes;
@@ -50,6 +52,7 @@ fairness result, or global model ranking.
 - Privacy robustness remains a tiny three-seed local experiment.
 
 The audit is intentionally fail-closed: missing artifacts, failed annotation
-protocol validation, config-manifest or artifact-manifest hash mismatches,
-dirty or unverified runs, non-null experimental model scores, a non-null
-global score, or failing tests set `paper_artifact_ready=false`.
+protocol validation, missing or invalid preregistration, config-manifest or
+artifact-manifest hash mismatches, dirty or unverified runs, non-null
+experimental model scores, a non-null global score, or failing tests set
+`paper_artifact_ready=false`.

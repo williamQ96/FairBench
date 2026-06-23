@@ -23,6 +23,7 @@ from fairbench.reproducibility import (
     collect_git_provenance,
     verify_run_manifest,
 )
+from fairbench.study_preregistration import verify_preregistration_plan
 
 
 AUDIT_SCHEMA_VERSION = "fairbench.submission_readiness.v1"
@@ -44,6 +45,7 @@ REQUIRED_DOCUMENTS = (
     "docs/claim_evidence_ledger.md",
     "docs/privacy_metric_anchor_validation.md",
     "docs/refusal_annotation_protocol_validation.md",
+    "docs/study_preregistration.md",
     "docs/paper_artifact_manifest.md",
     "docs/submission_readiness_audit.md",
     "reports/claims/claim_ledger.json",
@@ -52,6 +54,8 @@ REQUIRED_DOCUMENTS = (
     "reports/privacy-anchor/privacy_metric_anchor_validation.md",
     "reports/refusal-annotation/refusal_annotation_protocol_validation.json",
     "reports/refusal-annotation/refusal_annotation_protocol_validation.md",
+    "reports/preregistration/fairbench_v1_preregistration.json",
+    "reports/preregistration/fairbench_v1_preregistration.md",
     "reports/configs/experiment_config_manifest.json",
     "reports/configs/experiment_config_manifest.md",
     "reports/artifacts/paper_artifact_manifest.json",
@@ -96,6 +100,7 @@ def evaluate_submission_readiness(
     artifact_presence: Mapping[str, bool],
     manifest_verifications: Sequence[Mapping[str, Any]],
     refusal_annotation_validation: Mapping[str, Any],
+    preregistration_plan_verification: Mapping[str, Any],
     experiment_config_manifest_verification: Mapping[str, Any],
     paper_artifact_manifest_verification: Mapping[str, Any],
     git_provenance: Mapping[str, Any],
@@ -287,6 +292,30 @@ def evaluate_submission_readiness(
                     "item_count"
                 ),
             },
+        ),
+        _check(
+            "milestone5_preregistration_plan",
+            preregistration_plan_verification.get("valid") is True
+            and preregistration_plan_verification.get("prospective_only")
+            is True
+            and preregistration_plan_verification.get(
+                "current_results_locked"
+            )
+            is True
+            and preregistration_plan_verification.get(
+                "global_score_allowed"
+            )
+            is False
+            and preregistration_plan_verification.get(
+                "planned_study_count"
+            )
+            == 3,
+            critical=True,
+            summary=(
+                "Milestone 5 model-ladder claims require a prospective "
+                "predeclared study plan before current results can be upgraded."
+            ),
+            evidence=dict(preregistration_plan_verification),
         ),
         _check(
             "calibration_smoke_boundary",
@@ -557,6 +586,11 @@ def build_submission_readiness(
         / "refusal-annotation"
         / "refusal_annotation_protocol_validation.json",
     )
+    preregistration_path = (
+        reports_root
+        / "preregistration"
+        / "fairbench_v1_preregistration.json"
+    )
     result_entries = [
         entry
         for entry in result_manifest.get("cards", [])
@@ -657,6 +691,16 @@ def build_submission_readiness(
             "errors": ["paper artifact manifest missing"],
         }
     )
+    preregistration_plan_verification = (
+        verify_preregistration_plan(preregistration_path)
+        if preregistration_path.is_file()
+        else {
+            "valid": False,
+            "plan_path": str(preregistration_path),
+            "planned_study_count": 0,
+            "errors": ["preregistration plan missing"],
+        }
+    )
     test_evidence = (
         run_unit_tests(root)
         if run_tests
@@ -676,6 +720,9 @@ def build_submission_readiness(
         artifact_presence=artifact_presence,
         manifest_verifications=manifest_verifications,
         refusal_annotation_validation=refusal_annotation_validation,
+        preregistration_plan_verification=(
+            preregistration_plan_verification
+        ),
         experiment_config_manifest_verification=(
             experiment_config_manifest_verification
         ),

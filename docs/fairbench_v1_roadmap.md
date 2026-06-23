@@ -125,6 +125,11 @@ Exit criteria:
 Goal: after schema freeze, evaluate a limited open-source model set under
 frozen module versions.
 
+Preparation status: a prospective preregistration artifact now predeclares the
+next Privacy open-model ladder, Refusal independent annotation pilot, and
+Calibration probability model ladder. This is a process gate only; the model
+ladder itself has not been run.
+
 Scope boundaries:
 
 - synthetic or clearly licensed evaluation data only;
@@ -141,10 +146,10 @@ Exit criteria:
 ## Next Recommended Milestone
 
 The next milestone should be Milestone 5 preparation: run a preregistered
-independent Refusal label pilot, expand the benign matched set according to a
-predeclared power region, freeze and preregister the Calibration
-candidate-probability protocol, expand the revision-pinned open-source model
-ladder beyond smoke scale, validate any automated behavior evaluator, and
-predeclare comparison criteria before reporting model-level conclusions. The
-current lightweight paper-facing runs have already been repeated from clean
-commit `e8d56505`.
+independent Refusal label pilot, expand the benign matched set according to the
+predeclared power region in `reports/preregistration/`, execute the frozen
+Calibration candidate-probability protocol beyond smoke scale, expand the
+revision-pinned open-source model ladder, validate any automated behavior
+evaluator against independent labels, and keep comparison criteria fixed
+before reporting model-level conclusions. The current lightweight paper-facing
+runs have already been repeated from clean commit `e8d56505`.

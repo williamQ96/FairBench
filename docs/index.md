@@ -42,6 +42,8 @@
   revision, SHA-256 inventory, and verification contract.
 - `docs/experiment_config_manifest.md`: paper-facing experiment config hashes
   and source-run config integrity links.
+- `docs/study_preregistration.md`: prospective Milestone 5 plan that
+  predeclares next-step Privacy, Refusal, and Calibration reporting gates.
 - `docs/module_card_schema.md`: stable module-card schema for current and
   future modules.
 - `docs/result_card_schema.md`: stable result-card schema for generated module
@@ -95,6 +97,8 @@
   validation report.
 - `reports/refusal-annotation/`: generated Refusal annotation protocol
   validation report.
+- `reports/preregistration/`: generated prospective study preregistration
+  plan for the next FairBench v1 milestone.
 - `reports/configs/`: generated experiment-config manifest for the
   paper-facing reproduction path.
 - `reports/claims/`: generated claim/evidence JSON and Markdown ledger.

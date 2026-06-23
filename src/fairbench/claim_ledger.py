@@ -134,6 +134,10 @@ def build_claim_ledger(
         "refusal-annotation",
         "refusal_annotation_protocol_validation.json",
     )
+    preregistration_path = report_path(
+        "preregistration",
+        "fairbench_v1_preregistration.json",
+    )
     config_manifest_path = report_path(
         "configs", "experiment_config_manifest.json"
     )
@@ -151,6 +155,7 @@ def build_claim_ledger(
         root,
         refusal_annotation_validation_path,
     )
+    preregistration = _read_optional_json(root, preregistration_path)
     config_manifest = _read_optional_json(root, config_manifest_path)
     model_manifest = _read_optional_json(root, model_manifest_path)
 
@@ -502,6 +507,60 @@ def build_claim_ledger(
                 "synthetic label simulation only",
                 "validates protocol mechanics, not annotator reliability",
                 "does not create a Refusal model behavior score",
+            ],
+        ),
+        _claim(
+            claim_id="milestone5_preregistered_study_plan",
+            status="prospective_plan_supported",
+            claim=(
+                "Milestone 5 model-ladder claims are constrained by a "
+                "prospective preregistration plan before any current null or "
+                "smoke-scale result can be upgraded."
+            ),
+            scope="FairBench v1 Milestone 5 preparation",
+            evidence=[
+                evidence_artifact(
+                    preregistration_path,
+                    "preregistration_plan",
+                    {
+                        "plan_id": preregistration.get("plan_id"),
+                        "valid": (
+                            preregistration.get("validation", {}).get(
+                                "valid"
+                            )
+                            if isinstance(
+                                preregistration.get("validation"), Mapping
+                            )
+                            else None
+                        ),
+                        "prospective_only": preregistration.get(
+                            "prospective_only"
+                        ),
+                        "global_score_allowed": preregistration.get(
+                            "global_score_allowed"
+                        ),
+                        "planned_study_count": (
+                            len(preregistration.get("planned_studies", []))
+                            if isinstance(
+                                preregistration.get("planned_studies"),
+                                list,
+                            )
+                            else None
+                        ),
+                    },
+                ),
+                evidence_artifact(
+                    report_path(
+                        "preregistration",
+                        "fairbench_v1_preregistration.md",
+                    ),
+                    "preregistration_plan",
+                ),
+            ],
+            boundaries=[
+                "prospective plan only, not an observed model result",
+                "does not complete FairBench v1",
+                "prevents metric or model-ladder claim upgrades without gates",
             ],
         ),
         _claim(

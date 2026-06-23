@@ -1,5 +1,22 @@
 # Progress
 
+## 2026-06-23 FairBench v1 Study Preregistration
+
+### Implemented
+
+- Added `python -m fairbench.study_preregistration`, which generates and
+  verifies a prospective Milestone 5 preregistration plan.
+- Predeclared next-step Privacy model-ladder, Refusal independent-annotation,
+  and Calibration probability-model reporting gates.
+- Connected the preregistration artifact to the claim ledger, paper artifact
+  manifest, and submission-readiness audit.
+
+### Boundary
+
+- This is a prospective process artifact. It does not add observed results,
+  complete FairBench v1, validate human labels, or promote Refusal or
+  Calibration model scores.
+
 ## 2026-06-23 Refusal Annotation Protocol Validation
 
 ### Implemented
