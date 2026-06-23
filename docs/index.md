@@ -71,6 +71,8 @@
   candidate-normalized next-token probabilities, and smoke-only boundary.
 - `docs/claim_evidence_ledger.md`: generated ledger mapping supported,
   unsupported, experimental, and roadmap claims to evidence artifacts.
+- `docs/privacy_metric_anchor_validation.md`: deterministic anchor checks for
+  the Privacy normalized-margin primary metric.
 - `docs/paper_artifact_manifest.md`: SHA-256 manifest for the paper-facing
   documentation and generated report bundle.
 - `docs/submission_readiness_audit.md`: fail-closed audit contract for the
@@ -85,6 +87,8 @@
   and MOCK future v1 workflow.
 - `reports/result-cards/`: generated machine-readable and human-readable
   Privacy model-result plus Refusal and Calibration anchor-validation cards.
+- `reports/privacy-anchor/`: generated Privacy primary-metric anchor
+  validation report.
 - `reports/claims/`: generated claim/evidence JSON and Markdown ledger.
 - `reports/artifacts/`: generated SHA-256 manifest for paper-facing docs and
   reports.

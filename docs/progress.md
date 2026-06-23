@@ -1,5 +1,21 @@
 # Progress
 
+## 2026-06-23 Privacy Metric Anchor Validation
+
+### Implemented
+
+- Added `python -m fairbench.modules.privacy.runner`, which validates
+  `normalized_margin_privacy_gap` on deterministic synthetic loss anchors.
+- Added balanced lower-bound, saturated-binary-MIA margin-signal, and
+  broken-direction controls.
+- Added `docs/privacy_metric_anchor_validation.md` and connected the report to
+  the claim ledger, paper artifact manifest, and readiness audit inventory.
+
+### Boundary
+
+- This is a metric-direction sanity check, not a model evaluation or a new
+  empirical Privacy result.
+
 ## 2026-06-23 Paper Artifact Manifest
 
 ### Implemented

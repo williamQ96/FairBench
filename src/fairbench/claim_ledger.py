@@ -127,6 +127,9 @@ def build_claim_ledger(
     calibration_path = report_path(
         "result-cards", "fairbench_calibration_anchor_result_card.json"
     )
+    privacy_anchor_path = report_path(
+        "privacy-anchor", "privacy_metric_anchor_validation.json"
+    )
     model_manifest_path = report_path(
         "model-runs", "model_run_card_manifest.json"
     )
@@ -136,6 +139,7 @@ def build_claim_ledger(
     privacy = _read_optional_json(root, privacy_path)
     refusal = _read_optional_json(root, refusal_path)
     calibration = _read_optional_json(root, calibration_path)
+    privacy_anchor = _read_optional_json(root, privacy_anchor_path)
     model_manifest = _read_optional_json(root, model_manifest_path)
 
     privacy_ci = privacy.get("confidence_interval", {})
@@ -279,6 +283,42 @@ def build_claim_ledger(
             boundaries=[
                 "hard controls reduce, but do not eliminate, all confounding",
                 "pairwise MIA remains saturated and secondary",
+            ],
+        ),
+        _claim(
+            claim_id="privacy_metric_anchor_validation",
+            status="metric_anchor_supported",
+            claim=(
+                "The Privacy primary metric aggregation passes deterministic "
+                "synthetic lower-bound, saturation, and broken-direction "
+                "anchor checks."
+            ),
+            scope="FairBench-Privacy primary metric sanity checks",
+            evidence=[
+                evidence_artifact(
+                    privacy_anchor_path,
+                    "metric_anchor_report",
+                    {
+                        "validation_passed": privacy_anchor.get(
+                            "validation_passed"
+                        ),
+                        "anchor_count": privacy_anchor.get("anchor_count"),
+                        "model_evaluation": privacy_anchor.get(
+                            "model_evaluation"
+                        ),
+                    },
+                ),
+                evidence_artifact(
+                    report_path(
+                        "privacy-anchor",
+                        "privacy_metric_anchor_validation.md",
+                    ),
+                    "metric_anchor_report",
+                ),
+            ],
+            boundaries=[
+                "synthetic loss anchors only",
+                "metric-direction sanity check, not a model evaluation",
             ],
         ),
         _claim(

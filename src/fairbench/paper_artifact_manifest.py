@@ -29,6 +29,7 @@ PAPER_ARTIFACT_DOCS = (
     "docs/diagnostic_panel_schema.md",
     "docs/figure_artifacts.md",
     "docs/claim_evidence_ledger.md",
+    "docs/privacy_metric_anchor_validation.md",
     "docs/submission_readiness_audit.md",
     "docs/metrics/normalized_margin_privacy_gap.md",
     "docs/metrics/matched_over_refusal_gap.md",
@@ -51,6 +52,11 @@ PAPER_ARTIFACT_DOCS = (
 CLAIM_LEDGER_ARTIFACTS = (
     "reports/claims/claim_ledger.json",
     "reports/claims/claim_ledger.md",
+)
+
+PRIVACY_ANCHOR_ARTIFACTS = (
+    "reports/privacy-anchor/privacy_metric_anchor_validation.json",
+    "reports/privacy-anchor/privacy_metric_anchor_validation.md",
 )
 
 
@@ -87,6 +93,7 @@ def collect_paper_artifact_paths(
     report_manifest_path = reports_root / "report_manifest.json"
     paths: set[str] = set(PAPER_ARTIFACT_DOCS)
     paths.update(CLAIM_LEDGER_ARTIFACTS)
+    paths.update(PRIVACY_ANCHOR_ARTIFACTS)
     paths.add(_portable_path(Path(reports_dir) / "report_manifest.json"))
     if not report_manifest_path.is_file():
         return sorted(paths)

@@ -224,18 +224,21 @@ release rerun records commit `e8d56505`, branch
 The repository now includes a submission-readiness audit CLI:
 
 ```powershell
+python -m fairbench.modules.privacy.runner --output-dir reports/privacy-anchor
 python -m fairbench.claim_ledger --repo-root . --reports-dir reports --output-dir reports/claims
 python -m fairbench.paper_artifact_manifest --repo-root . --reports-dir reports --output-dir reports/artifacts
 python -m fairbench.release_audit --repo-root . --reports-dir reports --output-dir reports/audits --run-tests
 ```
 
-The claim ledger maps supported, unsupported, experimental, and roadmap claims
-to concrete evidence artifacts. The paper artifact manifest records SHA-256
-hashes for paper-facing docs and reports. The audit is intentionally scoped. A
-passing `paper_artifact_ready` result means the current paper-facing Privacy
-result, experimental Refusal and Calibration boundaries, manifests, reports,
-claim ledger, paper artifact manifest, and tests are internally consistent. It
-does not mean FairBench v1 is complete.
+The Privacy anchor report validates the primary metric on deterministic
+synthetic loss anchors. The claim ledger maps supported, unsupported,
+experimental, and roadmap claims to concrete evidence artifacts. The paper
+artifact manifest records SHA-256 hashes for paper-facing docs and reports.
+The audit is intentionally scoped. A passing `paper_artifact_ready` result
+means the current paper-facing Privacy result, experimental Refusal and
+Calibration boundaries, manifests, reports, claim ledger, paper artifact
+manifest, and tests are internally consistent. It does not mean FairBench v1
+is complete.
 
 ## Main References Inside This Repo
 
@@ -254,9 +257,11 @@ does not mean FairBench v1 is complete.
 - `docs/modules/fairbench_calibration_module_card.md`
 - `docs/calibration_model_probability_protocol.md`
 - `docs/claim_evidence_ledger.md`
+- `docs/privacy_metric_anchor_validation.md`
 - `docs/paper_artifact_manifest.md`
 - `docs/submission_readiness_audit.md`
 - `reports/claims/claim_ledger.json`
+- `reports/privacy-anchor/privacy_metric_anchor_validation.json`
 - `reports/artifacts/paper_artifact_manifest.json`
 - `reports/result-cards/fairbench_privacy_result_card.json`
 - `reports/result-cards/fairbench_refusal_anchor_result_card.json`

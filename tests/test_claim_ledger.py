@@ -70,6 +70,14 @@ def _write_fixture_reports(root: Path) -> None:
         },
     )
     write_json(
+        reports / "privacy-anchor" / "privacy_metric_anchor_validation.json",
+        {
+            "validation_passed": True,
+            "anchor_count": 3,
+            "model_evaluation": False,
+        },
+    )
+    write_json(
         reports / "model-runs" / "model_run_card_manifest.json",
         {
             "cards": [
@@ -99,6 +107,7 @@ def _write_fixture_reports(root: Path) -> None:
         "tables/refusal_model_generation_table.md",
         "tables/probability_calibration_anchor_validation_table.md",
         "tables/calibration_model_evaluation_table.md",
+        "privacy-anchor/privacy_metric_anchor_validation.md",
         "paper-draft/ethics_limitations.md",
     ):
         path = reports / relative
@@ -121,6 +130,7 @@ class ClaimLedgerTests(unittest.TestCase):
         self.assertFalse(ledger["summary"]["fairbench_v1_complete"])
         claim_ids = {claim["claim_id"] for claim in ledger["claims"]}
         self.assertIn("privacy_normalized_margin_gap_current", claim_ids)
+        self.assertIn("privacy_metric_anchor_validation", claim_ids)
         self.assertIn("unsupported_real_world_claims", claim_ids)
         self.assertIn("blocker_unimplemented_modules", claim_ids)
 

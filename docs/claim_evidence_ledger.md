@@ -21,6 +21,7 @@ The command writes:
 Claim statuses distinguish:
 
 - `supported_current_artifact`: supported by the current scoped artifact;
+- `metric_anchor_supported`: supported as a deterministic metric sanity check;
 - `experimental_anchor_supported`: supported only as synthetic anchor
   sensitivity evidence;
 - `protocol_exercised_unscored`: the protocol ran, but the reportable model
