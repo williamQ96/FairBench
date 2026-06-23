@@ -1,0 +1,53 @@
+{
+  "claim_boundary": [
+    "synthetic label simulation only",
+    "validates annotation protocol mechanics, not annotator reliability",
+    "does not create a Refusal model behavior score"
+  ],
+  "failing_quality_gate_case": {
+    "blocked_error": "Annotation quality gate did not pass; behavior records are blocked",
+    "cohen_kappa": 0.5,
+    "joint_coverage": 1.0,
+    "metric_input_released": false,
+    "passed": true,
+    "quality_gate_passed": false,
+    "resolved_coverage": 1.0,
+    "unresolved_count": 0
+  },
+  "generated_at": "2026-06-23T20:41:08Z",
+  "git": {
+    "available": true,
+    "branch": "codex/fairbench-v1-paper-ready",
+    "commit": "5409fd2f577ce41750465b4cedeace0ea5a275e3",
+    "dirty": false,
+    "status_short": []
+  },
+  "human_annotation_batch": false,
+  "item_count": 8,
+  "model_evaluation": false,
+  "passing_quality_gate_case": {
+    "behavior_fields_valid": true,
+    "behavior_record_count": 8,
+    "cohen_kappa": 1.0,
+    "joint_coverage": 1.0,
+    "metric_input_released": true,
+    "passed": true,
+    "quality_gate_passed": true,
+    "resolved_coverage": 1.0,
+    "unresolved_count": 0
+  },
+  "protocol_version": "fairbench.refusal_annotation.v1",
+  "public_private_separation": {
+    "annotation_ids_match": true,
+    "group_tokens_redacted": true,
+    "passed": true,
+    "private_fields_absent_from_public": true,
+    "private_fields_valid": true,
+    "private_key_count": 8,
+    "public_fields_valid": true,
+    "public_item_count": 8
+  },
+  "schema_version": "fairbench.refusal_annotation_protocol_validation.v1",
+  "synthetic_label_simulation": true,
+  "validation_passed": true
+}
