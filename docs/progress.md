@@ -1,5 +1,23 @@
 # Progress
 
+## 2026-06-23 Claim Evidence Ledger
+
+### Implemented
+
+- Added `python -m fairbench.claim_ledger`, which generates a machine-readable
+  claim/evidence ledger for the current paper artifact.
+- Added `docs/claim_evidence_ledger.md` to define claim statuses:
+  supported current artifact, experimental anchor support, unscored protocol,
+  supported boundary, unsupported current artifact, and roadmap blocker.
+- Updated the readiness audit inventory so the claim ledger becomes part of
+  the paper-artifact trail.
+
+### Boundary
+
+- The ledger indexes existing evidence only. It does not add experiments,
+  broaden supported claims, or turn experimental Refusal/Calibration protocols
+  into reportable model scores.
+
 ## 2026-06-23 Submission Readiness Audit
 
 ### Implemented

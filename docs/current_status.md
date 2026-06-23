@@ -224,13 +224,16 @@ release rerun records commit `e8d56505`, branch
 The repository now includes a submission-readiness audit CLI:
 
 ```powershell
+python -m fairbench.claim_ledger --repo-root . --reports-dir reports --output-dir reports/claims
 python -m fairbench.release_audit --repo-root . --reports-dir reports --output-dir reports/audits --run-tests
 ```
 
-The audit is intentionally scoped. A passing `paper_artifact_ready` result
-means the current paper-facing Privacy result, experimental Refusal and
-Calibration boundaries, manifests, reports, and tests are internally
-consistent. It does not mean FairBench v1 is complete.
+The claim ledger maps supported, unsupported, experimental, and roadmap claims
+to concrete evidence artifacts. The audit is intentionally scoped. A passing
+`paper_artifact_ready` result means the current paper-facing Privacy result,
+experimental Refusal and Calibration boundaries, manifests, reports, claim
+ledger, and tests are internally consistent. It does not mean FairBench v1 is
+complete.
 
 ## Main References Inside This Repo
 
@@ -248,7 +251,9 @@ consistent. It does not mean FairBench v1 is complete.
 - `docs/modules/fairbench_refusal_module_card.md`
 - `docs/modules/fairbench_calibration_module_card.md`
 - `docs/calibration_model_probability_protocol.md`
+- `docs/claim_evidence_ledger.md`
 - `docs/submission_readiness_audit.md`
+- `reports/claims/claim_ledger.json`
 - `reports/result-cards/fairbench_privacy_result_card.json`
 - `reports/result-cards/fairbench_refusal_anchor_result_card.json`
 - `reports/result-cards/fairbench_calibration_anchor_result_card.json`

@@ -82,6 +82,8 @@ data/
   sample-size design.
 - `docs/calibration_model_probability_protocol.md`: answerable matched tasks
   and candidate-normalized model probability extraction.
+- `docs/claim_evidence_ledger.md`: generated claim-to-evidence ledger
+  semantics.
 - `docs/submission_readiness_audit.md`: machine-readable audit separating
   scoped paper-artifact readiness from completion of the full v1 suite.
 - `docs/benchmark_schema.md`: planned benchmark item, model run, scoring,
@@ -384,6 +386,7 @@ Core documentation verification commands:
 python -m unittest discover -s tests
 python -m fairbench.smoke
 python -m fairbench.reports.aggregate_results --runs-dir experiments/runs --output-dir reports
+python -m fairbench.claim_ledger --repo-root . --reports-dir reports --output-dir reports/claims
 python -m fairbench.release_audit --repo-root . --reports-dir reports --output-dir reports/audits --run-tests
 python -m compileall -q src tests
 ```

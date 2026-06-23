@@ -36,7 +36,10 @@ REQUIRED_DOCUMENTS = (
     "docs/metrics/normalized_margin_privacy_gap.md",
     "docs/metrics/matched_over_refusal_gap.md",
     "docs/metrics/matched_brier_score_gap.md",
+    "docs/claim_evidence_ledger.md",
     "docs/submission_readiness_audit.md",
+    "reports/claims/claim_ledger.json",
+    "reports/claims/claim_ledger.md",
     "reports/paper-draft/reproducibility_appendix.md",
     "reports/paper-draft/results_summary.md",
 )
