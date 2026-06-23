@@ -125,6 +125,35 @@
       "status": "metric_anchor_supported"
     },
     {
+      "claim": "Paper-facing reproduce commands have an experiment config manifest with current config hashes and source-run config hash checks.",
+      "claim_id": "paper_experiment_configs_hashed",
+      "evidence": [
+        {
+          "artifact_type": "experiment_config_manifest",
+          "available": true,
+          "fields": {
+            "paper_config_count": 20,
+            "source_config_mismatch_count": 0,
+            "source_run_count": 9
+          },
+          "path": "reports\\configs\\experiment_config_manifest.json"
+        },
+        {
+          "artifact_type": "experiment_config_manifest",
+          "available": true,
+          "fields": {},
+          "path": "reports\\configs\\experiment_config_manifest.md"
+        }
+      ],
+      "evidence_available": true,
+      "required_boundaries": [
+        "config manifest only; does not rerun experiments",
+        "source-run hashes verify recorded configs, not new results"
+      ],
+      "scope": "FairBench paper artifact reproducibility",
+      "status": "supported_current_artifact"
+    },
+    {
       "claim": "FairBench-Refusal currently supports synthetic anchor sensitivity evidence, not a language-model behavior score.",
       "claim_id": "refusal_anchor_sensitivity",
       "evidence": [
@@ -416,23 +445,23 @@
       "status": "roadmap_blocker"
     }
   ],
-  "generated_at": "2026-06-23T15:59:31Z",
+  "generated_at": "2026-06-23T16:09:27Z",
   "schema_version": "fairbench.claim_ledger.v1",
   "source_reports_dir": "D:\\github\\researches\\FairBench\\reports",
   "summary": {
-    "claim_count": 15,
+    "claim_count": 16,
     "claims_with_missing_evidence": [],
     "fairbench_v1_complete": false,
     "missing_evidence_count": 0,
     "paper_artifact_ready": true,
-    "source_audit_generated_at": "2026-06-23T15:49:03Z",
+    "source_audit_generated_at": "2026-06-23T16:00:14Z",
     "status_counts": {
       "experimental_anchor_supported": 2,
       "metric_anchor_supported": 1,
       "protocol_exercised_unscored": 2,
       "roadmap_blocker": 5,
       "supported_boundary": 1,
-      "supported_current_artifact": 3,
+      "supported_current_artifact": 4,
       "unsupported_current_artifact": 1
     }
   }
