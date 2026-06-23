@@ -92,6 +92,8 @@ data/
   experiment configs and source-run config links.
 - `docs/study_preregistration.md`: prospective Milestone 5 study plan and
   reporting gates before model-ladder claims can be upgraded.
+- `docs/paper_consistency.md`: automated paper-text consistency checks against
+  generated result and boundary artifacts.
 - `docs/paper_artifact_manifest.md`: SHA-256 manifest for the paper-facing
   documentation and report bundle.
 - `docs/submission_readiness_audit.md`: machine-readable audit separating
@@ -155,6 +157,8 @@ Supported by the current prototype:
   reportable model score.
 - a prospective FairBench v1 Milestone 5 preregistration plan that predeclares
   next-step Privacy, Refusal, and Calibration reporting gates.
+- automated consistency checks that keep paper-facing numbers and claim
+  boundaries aligned with generated artifacts.
 
 Not supported:
 
@@ -403,6 +407,7 @@ python -m fairbench.reports.aggregate_results --runs-dir experiments/runs --outp
 python -m fairbench.modules.privacy.runner --output-dir reports/privacy-anchor
 python -m fairbench.modules.refusal.annotation_validation --output-dir reports/refusal-annotation
 python -m fairbench.study_preregistration --repo-root . --reports-dir reports --output-dir reports/preregistration
+python -m fairbench.paper_consistency --repo-root . --reports-dir reports --output-dir reports/consistency
 python -m fairbench.experiment_config_manifest --repo-root . --reports-dir reports --output-dir reports/configs
 python -m fairbench.claim_ledger --repo-root . --reports-dir reports --output-dir reports/claims
 python -m fairbench.paper_artifact_manifest --repo-root . --reports-dir reports --output-dir reports/artifacts
@@ -478,3 +483,13 @@ python -m fairbench.study_preregistration --verify reports/preregistration/fairb
 The plan predeclares reporting gates for the next Privacy open-model ladder,
 Refusal independent annotation pilot, and Calibration probability model ladder.
 It is a prospective process artifact, not a model result.
+
+Check paper-facing text against generated artifacts:
+
+```powershell
+python -m fairbench.paper_consistency --repo-root . --reports-dir reports --output-dir reports/consistency
+python -m fairbench.paper_consistency --verify reports/consistency/paper_consistency.json
+```
+
+This catches stale metric values or missing boundary language before the
+artifact is treated as paper-ready.

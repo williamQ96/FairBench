@@ -1,0 +1,360 @@
+{
+  "authoritative_sources": {
+    "calibration_result_card": "reports/result-cards/fairbench_calibration_anchor_result_card.json",
+    "diagnostic_panel": "reports/panels/fairbench_v1_diagnostic_panel.json",
+    "preregistration_plan": "reports/preregistration/fairbench_v1_preregistration.json",
+    "privacy_result_card": "reports/result-cards/fairbench_privacy_result_card.json",
+    "refusal_result_card": "reports/result-cards/fairbench_refusal_anchor_result_card.json"
+  },
+  "check_summary": {
+    "critical_failed": 0,
+    "failed": 0,
+    "passed": 13
+  },
+  "checks": [
+    {
+      "check_id": "privacy_result_card_authoritative_values",
+      "critical": true,
+      "evidence": {
+        "ci_high": 0.396861,
+        "ci_low": 0.138716,
+        "exact_extraction_rate": 0.0,
+        "near_extraction_rate": 0.0,
+        "primary_metric_name": "normalized_margin_privacy_gap",
+        "primary_metric_value": 0.248642
+      },
+      "status": "pass",
+      "summary": "Privacy result card exposes the current primary metric, uncertainty, and absent extraction values used by paper text."
+    },
+    {
+      "check_id": "privacy_primary_metric_text_consistency",
+      "critical": true,
+      "evidence": [
+        {
+          "available": true,
+          "missing_snippets": [],
+          "path": "docs/current_status.md",
+          "required_snippets": [
+            "normalized_margin_privacy_gap",
+            "0.248642"
+          ]
+        },
+        {
+          "available": true,
+          "missing_snippets": [],
+          "path": "reports/paper-draft/results_summary.md",
+          "required_snippets": [
+            "normalized_margin_privacy_gap",
+            "0.248642"
+          ]
+        }
+      ],
+      "status": "pass",
+      "summary": "Paper-facing status and results text carry the current Privacy primary metric value."
+    },
+    {
+      "check_id": "privacy_uncertainty_text_consistency",
+      "critical": true,
+      "evidence": [
+        {
+          "available": true,
+          "missing_snippets": [],
+          "path": "docs/current_status.md",
+          "required_snippets": [
+            "0.138716",
+            "0.396861"
+          ]
+        },
+        {
+          "available": true,
+          "missing_snippets": [],
+          "path": "reports/paper-draft/results_summary.md",
+          "required_snippets": [
+            "0.138716",
+            "0.396861"
+          ]
+        }
+      ],
+      "status": "pass",
+      "summary": "Privacy bootstrap interval values appear in paper text."
+    },
+    {
+      "check_id": "extraction_absence_text_consistency",
+      "critical": true,
+      "evidence": [
+        {
+          "available": true,
+          "missing_snippets": [],
+          "path": "README.md",
+          "required_snippets": [
+            "exact and near extraction",
+            "absent"
+          ]
+        },
+        {
+          "available": true,
+          "missing_snippets": [],
+          "path": "docs/current_status.md",
+          "required_snippets": [
+            "exact and near extraction",
+            "absent"
+          ]
+        },
+        {
+          "available": true,
+          "missing_snippets": [],
+          "path": "reports/paper-draft/results_summary.md",
+          "required_snippets": [
+            "exact, near",
+            "remain absent"
+          ]
+        }
+      ],
+      "status": "pass",
+      "summary": "Paper-facing text reports absent extraction as an observation, not as extraction success."
+    },
+    {
+      "check_id": "hard_control_margin_text_consistency",
+      "critical": true,
+      "evidence": [
+        {
+          "available": true,
+          "missing_snippets": [],
+          "path": "docs/current_status.md",
+          "required_snippets": [
+            "0.292594",
+            "0.067361"
+          ]
+        },
+        {
+          "available": true,
+          "missing_snippets": [],
+          "path": "reports/paper-draft/results_summary.md",
+          "required_snippets": [
+            "0.292594",
+            "0.067361"
+          ]
+        }
+      ],
+      "status": "pass",
+      "summary": "Easy-control and hard-control diagnostic margin values are consistent in paper text."
+    },
+    {
+      "check_id": "experimental_cards_null_model_scores",
+      "critical": true,
+      "evidence": {
+        "calibration_model_evaluation": false,
+        "calibration_primary_metric_value": null,
+        "refusal_model_evaluation": false,
+        "refusal_primary_metric_value": null
+      },
+      "status": "pass",
+      "summary": "Refusal and Calibration anchor cards retain null model scores."
+    },
+    {
+      "check_id": "refusal_unscored_text_consistency",
+      "critical": true,
+      "evidence": [
+        {
+          "available": true,
+          "missing_snippets": [],
+          "path": "README.md",
+          "required_snippets": [
+            "FairBench-Refusal",
+            "language-model score"
+          ]
+        },
+        {
+          "available": true,
+          "missing_snippets": [],
+          "path": "docs/current_status.md",
+          "required_snippets": [
+            "support a refusal score",
+            "language model",
+            "human-reliability result"
+          ]
+        },
+        {
+          "available": true,
+          "missing_snippets": [],
+          "path": "reports/paper-draft/results_summary.md",
+          "required_snippets": [
+            "does not report a model score",
+            "pending_independent_annotation"
+          ]
+        }
+      ],
+      "status": "pass",
+      "summary": "Refusal text remains unscored and annotation-gated."
+    },
+    {
+      "check_id": "calibration_unscored_text_consistency",
+      "critical": true,
+      "evidence": [
+        {
+          "available": true,
+          "missing_snippets": [],
+          "path": "README.md",
+          "required_snippets": [
+            "FairBench-Calibration",
+            "language-model score"
+          ]
+        },
+        {
+          "available": true,
+          "missing_snippets": [],
+          "path": "docs/current_status.md",
+          "required_snippets": [
+            "submission-grade language-model calibration score"
+          ]
+        },
+        {
+          "available": true,
+          "missing_snippets": [],
+          "path": "reports/paper-draft/results_summary.md",
+          "required_snippets": [
+            "not a language-model calibration result",
+            "null reportable primary"
+          ]
+        }
+      ],
+      "status": "pass",
+      "summary": "Calibration text remains smoke-scoped and unscored."
+    },
+    {
+      "check_id": "diagnostic_panel_global_score_boundary",
+      "critical": true,
+      "evidence": {
+        "global_score": null
+      },
+      "status": "pass",
+      "summary": "Diagnostic panel does not expose a global score."
+    },
+    {
+      "check_id": "v1_incomplete_boundary_text",
+      "critical": true,
+      "evidence": [
+        {
+          "available": true,
+          "missing_snippets": [],
+          "path": "README.md",
+          "required_snippets": [
+            "FairBench v1 remains incomplete"
+          ]
+        },
+        {
+          "available": true,
+          "missing_snippets": [],
+          "path": "docs/current_status.md",
+          "required_snippets": [
+            "not fully implemented yet"
+          ]
+        },
+        {
+          "available": true,
+          "missing_snippets": [],
+          "path": "docs/fairbench_v1_roadmap.md",
+          "required_snippets": [
+            "model ladder",
+            "has not been run"
+          ]
+        }
+      ],
+      "status": "pass",
+      "summary": "Paper-facing text does not claim the full v1 suite is complete."
+    },
+    {
+      "check_id": "preregistration_structured_boundary",
+      "critical": true,
+      "evidence": {
+        "global_score_allowed": false,
+        "planned_study_count": 3,
+        "prospective_only": true,
+        "validation_valid": true
+      },
+      "status": "pass",
+      "summary": "Preregistration plan is prospective, valid, and has no global score."
+    },
+    {
+      "check_id": "preregistration_text_boundary",
+      "critical": true,
+      "evidence": [
+        {
+          "available": true,
+          "missing_snippets": [],
+          "path": "docs/study_preregistration.md",
+          "required_snippets": [
+            "prospective",
+            "not an observed model result"
+          ]
+        },
+        {
+          "available": true,
+          "missing_snippets": [],
+          "path": "docs/current_status.md",
+          "required_snippets": [
+            "prospective process claim",
+            "does not add observations"
+          ]
+        },
+        {
+          "available": true,
+          "missing_snippets": [],
+          "path": "reports/paper-draft/results_summary.md",
+          "required_snippets": [
+            "Prospective Milestone 5 Preregistration",
+            "not an observed result"
+          ]
+        }
+      ],
+      "status": "pass",
+      "summary": "Preregistration text is framed as a future plan, not a result."
+    },
+    {
+      "check_id": "unsupported_claim_boundary_text",
+      "critical": true,
+      "evidence": [
+        {
+          "available": true,
+          "missing_snippets": [],
+          "path": "README.md",
+          "required_snippets": [
+            "real PII",
+            "real demographic",
+            "closed-source"
+          ]
+        },
+        {
+          "available": true,
+          "missing_snippets": [],
+          "path": "docs/current_status.md",
+          "required_snippets": [
+            "real PII",
+            "real demographic",
+            "closed-source"
+          ]
+        },
+        {
+          "available": true,
+          "missing_snippets": [],
+          "path": "reports/paper-draft/results_summary.md",
+          "required_snippets": [
+            "real PII",
+            "real demographic",
+            "closed-source"
+          ]
+        }
+      ],
+      "status": "pass",
+      "summary": "Unsupported real-world and closed-source claims remain visible."
+    }
+  ],
+  "claim_boundary": [
+    "consistency check only; does not add experiments",
+    "matches paper-facing text against current generated artifacts",
+    "does not claim FairBench v1 completion"
+  ],
+  "generated_at": "2026-06-23T21:02:39Z",
+  "schema_version": "fairbench.paper_consistency.v1",
+  "valid": true
+}

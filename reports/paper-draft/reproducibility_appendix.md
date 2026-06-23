@@ -152,6 +152,16 @@ This prospective plan predeclares the next Privacy model-ladder, Refusal
 independent-annotation, and Calibration probability-model reporting gates. It
 does not add observations or complete the benchmark suite.
 
+Paper consistency check:
+
+```powershell
+python -m fairbench.paper_consistency --repo-root . --reports-dir reports --output-dir reports/consistency
+python -m fairbench.paper_consistency --verify reports/consistency/paper_consistency.json
+```
+
+This check compares selected paper-facing numbers and boundary statements
+against generated artifacts. It does not add experiments.
+
 Prospective Refusal power analysis:
 
 ```powershell
@@ -264,6 +274,8 @@ Key current artifact locations:
 - `reports/refusal-annotation/refusal_annotation_protocol_validation.md`
 - `reports/preregistration/fairbench_v1_preregistration.json`
 - `reports/preregistration/fairbench_v1_preregistration.md`
+- `reports/consistency/paper_consistency.json`
+- `reports/consistency/paper_consistency.md`
 - `reports/configs/experiment_config_manifest.json`
 - `reports/configs/experiment_config_manifest.md`
 - `reports/claims/claim_ledger.json`
@@ -333,6 +345,8 @@ Some older or exploratory configs are present for continuity, including `groupwi
   or deployment calibration guarantee.
 - Do not interpret the Milestone 5 preregistration as an observed model result
   or completed FairBench v1 suite.
+- Do not interpret the paper consistency report as new empirical evidence; it
+  only checks selected text/artifact alignment.
 
 ## Current Missing or Fragile Pieces
 

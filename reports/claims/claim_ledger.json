@@ -275,6 +275,39 @@
       "status": "prospective_plan_supported"
     },
     {
+      "claim": "Paper-facing numeric claims and boundary language are checked against the current generated result cards, diagnostic panel, and preregistration artifact.",
+      "claim_id": "paper_claim_text_consistency",
+      "evidence": [
+        {
+          "artifact_type": "paper_consistency_report",
+          "available": true,
+          "fields": {
+            "check_summary": {
+              "critical_failed": 0,
+              "failed": 0,
+              "passed": 13
+            },
+            "valid": true
+          },
+          "path": "reports\\consistency\\paper_consistency.json"
+        },
+        {
+          "artifact_type": "paper_consistency_report",
+          "available": true,
+          "fields": {},
+          "path": "reports\\consistency\\paper_consistency.md"
+        }
+      ],
+      "evidence_available": true,
+      "required_boundaries": [
+        "consistency check only, not a new experiment",
+        "does not broaden supported claims",
+        "does not complete FairBench v1"
+      ],
+      "scope": "FairBench paper artifact consistency",
+      "status": "consistency_check_supported"
+    },
+    {
       "claim": "FairBench-Calibration currently supports synthetic probability-anchor sensitivity evidence, not a submission language-model score.",
       "claim_id": "calibration_anchor_sensitivity",
       "evidence": [
@@ -508,17 +541,18 @@
       "status": "roadmap_blocker"
     }
   ],
-  "generated_at": "2026-06-23T20:53:49Z",
+  "generated_at": "2026-06-23T21:02:39Z",
   "schema_version": "fairbench.claim_ledger.v1",
   "source_reports_dir": "D:\\github\\researches\\FairBench\\reports",
   "summary": {
-    "claim_count": 18,
+    "claim_count": 19,
     "claims_with_missing_evidence": [],
     "fairbench_v1_complete": false,
     "missing_evidence_count": 0,
     "paper_artifact_ready": true,
-    "source_audit_generated_at": "2026-06-23T20:42:18Z",
+    "source_audit_generated_at": "2026-06-23T20:54:32Z",
     "status_counts": {
+      "consistency_check_supported": 1,
       "experimental_anchor_supported": 2,
       "metric_anchor_supported": 1,
       "prospective_plan_supported": 1,

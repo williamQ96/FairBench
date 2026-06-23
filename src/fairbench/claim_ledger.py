@@ -138,6 +138,10 @@ def build_claim_ledger(
         "preregistration",
         "fairbench_v1_preregistration.json",
     )
+    paper_consistency_path = report_path(
+        "consistency",
+        "paper_consistency.json",
+    )
     config_manifest_path = report_path(
         "configs", "experiment_config_manifest.json"
     )
@@ -156,6 +160,7 @@ def build_claim_ledger(
         refusal_annotation_validation_path,
     )
     preregistration = _read_optional_json(root, preregistration_path)
+    paper_consistency = _read_optional_json(root, paper_consistency_path)
     config_manifest = _read_optional_json(root, config_manifest_path)
     model_manifest = _read_optional_json(root, model_manifest_path)
 
@@ -561,6 +566,37 @@ def build_claim_ledger(
                 "prospective plan only, not an observed model result",
                 "does not complete FairBench v1",
                 "prevents metric or model-ladder claim upgrades without gates",
+            ],
+        ),
+        _claim(
+            claim_id="paper_claim_text_consistency",
+            status="consistency_check_supported",
+            claim=(
+                "Paper-facing numeric claims and boundary language are checked "
+                "against the current generated result cards, diagnostic panel, "
+                "and preregistration artifact."
+            ),
+            scope="FairBench paper artifact consistency",
+            evidence=[
+                evidence_artifact(
+                    paper_consistency_path,
+                    "paper_consistency_report",
+                    {
+                        "valid": paper_consistency.get("valid"),
+                        "check_summary": paper_consistency.get(
+                            "check_summary"
+                        ),
+                    },
+                ),
+                evidence_artifact(
+                    report_path("consistency", "paper_consistency.md"),
+                    "paper_consistency_report",
+                ),
+            ],
+            boundaries=[
+                "consistency check only, not a new experiment",
+                "does not broaden supported claims",
+                "does not complete FairBench v1",
             ],
         ),
         _claim(

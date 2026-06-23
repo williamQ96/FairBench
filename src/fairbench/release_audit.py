@@ -19,6 +19,7 @@ from fairbench.experiment_config_manifest import (
 )
 from fairbench.modules.registry import load_module_registry
 from fairbench.paper_artifact_manifest import verify_paper_artifact_manifest
+from fairbench.paper_consistency import verify_paper_consistency_report
 from fairbench.reproducibility import (
     collect_git_provenance,
     verify_run_manifest,
@@ -46,6 +47,7 @@ REQUIRED_DOCUMENTS = (
     "docs/privacy_metric_anchor_validation.md",
     "docs/refusal_annotation_protocol_validation.md",
     "docs/study_preregistration.md",
+    "docs/paper_consistency.md",
     "docs/paper_artifact_manifest.md",
     "docs/submission_readiness_audit.md",
     "reports/claims/claim_ledger.json",
@@ -56,6 +58,8 @@ REQUIRED_DOCUMENTS = (
     "reports/refusal-annotation/refusal_annotation_protocol_validation.md",
     "reports/preregistration/fairbench_v1_preregistration.json",
     "reports/preregistration/fairbench_v1_preregistration.md",
+    "reports/consistency/paper_consistency.json",
+    "reports/consistency/paper_consistency.md",
     "reports/configs/experiment_config_manifest.json",
     "reports/configs/experiment_config_manifest.md",
     "reports/artifacts/paper_artifact_manifest.json",
@@ -101,6 +105,7 @@ def evaluate_submission_readiness(
     manifest_verifications: Sequence[Mapping[str, Any]],
     refusal_annotation_validation: Mapping[str, Any],
     preregistration_plan_verification: Mapping[str, Any],
+    paper_consistency_verification: Mapping[str, Any],
     experiment_config_manifest_verification: Mapping[str, Any],
     paper_artifact_manifest_verification: Mapping[str, Any],
     git_provenance: Mapping[str, Any],
@@ -316,6 +321,24 @@ def evaluate_submission_readiness(
                 "predeclared study plan before current results can be upgraded."
             ),
             evidence=dict(preregistration_plan_verification),
+        ),
+        _check(
+            "paper_consistency",
+            paper_consistency_verification.get("valid") is True
+            and isinstance(
+                paper_consistency_verification.get("fresh_check_summary"),
+                Mapping,
+            )
+            and paper_consistency_verification.get(
+                "fresh_check_summary", {}
+            ).get("critical_failed")
+            == 0,
+            critical=True,
+            summary=(
+                "Paper-facing numeric claims and boundary language must match "
+                "the current generated artifacts."
+            ),
+            evidence=dict(paper_consistency_verification),
         ),
         _check(
             "calibration_smoke_boundary",
@@ -591,6 +614,9 @@ def build_submission_readiness(
         / "preregistration"
         / "fairbench_v1_preregistration.json"
     )
+    paper_consistency_path = (
+        reports_root / "consistency" / "paper_consistency.json"
+    )
     result_entries = [
         entry
         for entry in result_manifest.get("cards", [])
@@ -701,6 +727,20 @@ def build_submission_readiness(
             "errors": ["preregistration plan missing"],
         }
     )
+    paper_consistency_verification = (
+        verify_paper_consistency_report(
+            paper_consistency_path,
+            repo_root=root,
+            reports_dir=reports_dir,
+        )
+        if paper_consistency_path.is_file()
+        else {
+            "valid": False,
+            "report_path": str(paper_consistency_path),
+            "checked_count": 0,
+            "errors": ["paper consistency report missing"],
+        }
+    )
     test_evidence = (
         run_unit_tests(root)
         if run_tests
@@ -723,6 +763,7 @@ def build_submission_readiness(
         preregistration_plan_verification=(
             preregistration_plan_verification
         ),
+        paper_consistency_verification=paper_consistency_verification,
         experiment_config_manifest_verification=(
             experiment_config_manifest_verification
         ),

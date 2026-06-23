@@ -28,6 +28,8 @@ critical engineering and evidence checks:
   quality-gate behavior without claiming human labels;
 - the prospective Milestone 5 preregistration plan verifies and keeps model
   ladder upgrades behind predeclared reporting gates;
+- the paper consistency report verifies selected metric values and boundary
+  statements against current generated artifacts;
 - paper-facing experiment configs and source-run config hashes verify;
 - Refusal responses remain pending annotation;
 - Calibration model runs remain protocol smokes;
@@ -53,6 +55,6 @@ fairness result, or global model ranking.
 
 The audit is intentionally fail-closed: missing artifacts, failed annotation
 protocol validation, missing or invalid preregistration, config-manifest or
-artifact-manifest hash mismatches, dirty or unverified runs, non-null
-experimental model scores, a non-null global score, or failing tests set
-`paper_artifact_ready=false`.
+artifact-manifest hash mismatches, stale paper-text consistency checks, dirty
+or unverified runs, non-null experimental model scores, a non-null global
+score, or failing tests set `paper_artifact_ready=false`.

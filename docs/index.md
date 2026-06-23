@@ -44,6 +44,8 @@
   and source-run config integrity links.
 - `docs/study_preregistration.md`: prospective Milestone 5 plan that
   predeclares next-step Privacy, Refusal, and Calibration reporting gates.
+- `docs/paper_consistency.md`: automated check that paper-facing numbers and
+  boundary language match generated artifacts.
 - `docs/module_card_schema.md`: stable module-card schema for current and
   future modules.
 - `docs/result_card_schema.md`: stable result-card schema for generated module
@@ -99,6 +101,7 @@
   validation report.
 - `reports/preregistration/`: generated prospective study preregistration
   plan for the next FairBench v1 milestone.
+- `reports/consistency/`: generated paper-text consistency report.
 - `reports/configs/`: generated experiment-config manifest for the
   paper-facing reproduction path.
 - `reports/claims/`: generated claim/evidence JSON and Markdown ledger.

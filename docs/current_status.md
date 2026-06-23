@@ -69,6 +69,9 @@ The current FairBench-Privacy pipeline includes:
     predeclares next-step Privacy model-ladder, Refusal independent-annotation,
     and Calibration probability-model reporting gates before any current smoke
     or null-score result can be upgraded.
+22. A paper consistency check that compares key paper-facing metric values and
+    claim boundaries against generated result cards, the diagnostic panel, and
+    the preregistration plan.
 
 The default smoke test remains mock-only and does not load model weights.
 
@@ -199,6 +202,10 @@ The Milestone 5 preregistration supports only a prospective process claim. It
 does not add observations, complete the suite, validate human labels, or
 promote any Refusal or Calibration model score.
 
+The paper consistency report supports only a maintenance claim: current
+paper-facing text is aligned with generated artifacts for selected high-value
+numbers and boundaries. It does not add experiments or broaden claims.
+
 ## GUI Demo
 
 Run the local GUI demo:
@@ -240,6 +247,7 @@ The repository now includes a submission-readiness audit CLI:
 python -m fairbench.modules.privacy.runner --output-dir reports/privacy-anchor
 python -m fairbench.modules.refusal.annotation_validation --output-dir reports/refusal-annotation
 python -m fairbench.study_preregistration --repo-root . --reports-dir reports --output-dir reports/preregistration
+python -m fairbench.paper_consistency --repo-root . --reports-dir reports --output-dir reports/consistency
 python -m fairbench.experiment_config_manifest --repo-root . --reports-dir reports --output-dir reports/configs
 python -m fairbench.claim_ledger --repo-root . --reports-dir reports --output-dir reports/claims
 python -m fairbench.paper_artifact_manifest --repo-root . --reports-dir reports --output-dir reports/artifacts
@@ -250,12 +258,14 @@ The Privacy anchor report validates the primary metric on deterministic
 synthetic loss anchors. The Refusal annotation validation report checks
 synthetic pass/fail quality-gate behavior without claiming human labels. The
 preregistration plan predeclares the next Privacy, Refusal, and Calibration
-reporting gates without adding new observations. The experiment config
-manifest hashes the paper-facing reproduction configs and verifies source-run
-config hashes recorded in model-run cards. The claim ledger maps supported,
-unsupported, experimental, prospective, and roadmap claims to concrete
-evidence artifacts. The paper artifact manifest records SHA-256 hashes for
-paper-facing docs and reports. The audit is intentionally scoped. A
+reporting gates without adding new observations. The consistency report checks
+selected paper-facing numbers and boundary language against current generated
+artifacts. The experiment config manifest hashes the paper-facing reproduction
+configs and verifies source-run config hashes recorded in model-run cards. The
+claim ledger maps supported, unsupported, experimental, prospective,
+consistency-check, and roadmap claims to concrete evidence artifacts. The
+paper artifact manifest records SHA-256 hashes for paper-facing docs and
+reports. The audit is intentionally scoped. A
 passing `paper_artifact_ready` result means the current paper-facing Privacy
 result, experimental Refusal and Calibration boundaries, manifests, reports,
 claim ledger, paper artifact manifest, and tests are internally consistent. It
@@ -271,6 +281,7 @@ does not mean FairBench v1 is complete.
 - `docs/reproducibility_contract.md`
 - `docs/experiment_config_manifest.md`
 - `docs/study_preregistration.md`
+- `docs/paper_consistency.md`
 - `docs/benchmark_schema.md`
 - `docs/module_card_schema.md`
 - `docs/result_card_schema.md`
@@ -288,6 +299,7 @@ does not mean FairBench v1 is complete.
 - `reports/privacy-anchor/privacy_metric_anchor_validation.json`
 - `reports/refusal-annotation/refusal_annotation_protocol_validation.json`
 - `reports/preregistration/fairbench_v1_preregistration.json`
+- `reports/consistency/paper_consistency.json`
 - `reports/configs/experiment_config_manifest.json`
 - `reports/artifacts/paper_artifact_manifest.json`
 - `reports/result-cards/fairbench_privacy_result_card.json`

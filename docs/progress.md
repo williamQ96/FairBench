@@ -1,5 +1,23 @@
 # Progress
 
+## 2026-06-23 Paper Consistency Check
+
+### Implemented
+
+- Added `python -m fairbench.paper_consistency`, which compares selected
+  paper-facing metric values and boundary language against generated artifacts.
+- Checks Privacy primary metric values, extraction absence, hard-control
+  margins, Refusal/Calibration null-score boundaries, global-score absence,
+  v1 incomplete wording, preregistration boundaries, and unsupported-claim
+  language.
+- Connected the consistency report to the claim ledger, paper artifact
+  manifest, and submission-readiness audit.
+
+### Boundary
+
+- This is a maintenance and audit check only. It does not add experiments,
+  broaden supported claims, validate labels, or complete FairBench v1.
+
 ## 2026-06-23 FairBench v1 Study Preregistration
 
 ### Implemented

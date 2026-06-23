@@ -28,6 +28,8 @@ Claim statuses distinguish:
   validation, not as model or human reliability evidence;
 - `prospective_plan_supported`: supported as a prospective preregistration or
   reporting-gate plan, not as observed experimental evidence;
+- `consistency_check_supported`: supported as an automated consistency check
+  between paper-facing text and generated artifacts;
 - `protocol_exercised_unscored`: the protocol ran, but the reportable model
   score remains null;
 - `supported_boundary`: a boundary claim, such as audit-ready not meaning

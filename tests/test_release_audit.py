@@ -143,6 +143,16 @@ def _fixture():
             "planned_study_count": 3,
             "errors": [],
         },
+        "paper_consistency_verification": {
+            "valid": True,
+            "checked_count": 13,
+            "fresh_check_summary": {
+                "passed": 13,
+                "failed": 0,
+                "critical_failed": 0,
+            },
+            "errors": [],
+        },
         "experiment_config_manifest_verification": {
             "valid": True,
             "checked_paper_config_count": 20,
@@ -192,6 +202,7 @@ class SubmissionReadinessTests(unittest.TestCase):
         fixture["result_cards"][1]["primary_metric_value"] = 0.3
         fixture["refusal_annotation_validation"]["validation_passed"] = False
         fixture["preregistration_plan_verification"]["valid"] = False
+        fixture["paper_consistency_verification"]["valid"] = False
         fixture["experiment_config_manifest_verification"]["valid"] = False
         fixture["paper_artifact_manifest_verification"]["valid"] = False
         audit = evaluate_submission_readiness(**fixture)
@@ -206,6 +217,7 @@ class SubmissionReadinessTests(unittest.TestCase):
         self.assertIn("experimental_result_boundaries", failed)
         self.assertIn("refusal_annotation_protocol_validation", failed)
         self.assertIn("milestone5_preregistration_plan", failed)
+        self.assertIn("paper_consistency", failed)
         self.assertIn("experiment_config_manifest_integrity", failed)
         self.assertIn("paper_artifact_manifest_integrity", failed)
 
