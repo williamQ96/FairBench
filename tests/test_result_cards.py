@@ -131,6 +131,7 @@ class ResultCardTests(unittest.TestCase):
                 generated_at="2026-05-27T00:00:00Z",
             )
         validate_result_card(card)
+        self.assertEqual(card["result_type"], "model_result")
         self.assertEqual(card["primary_metric_name"], "normalized_margin_privacy_gap")
         self.assertNotIn("binary", card["primary_metric_name"])
         self.assertEqual(card["primary_metric_value"], 0.248642)
@@ -203,6 +204,7 @@ class ResultCardTests(unittest.TestCase):
         self.assertTrue(card["missing_source_artifacts"])
         self.assertIn("Unavailable source artifacts", markdown)
         self.assertEqual(manifest_json["cards"][0]["result_card_id"], "fairbench_privacy_result_card_v1")
+        self.assertEqual(manifest_json["cards"][0]["result_type"], "model_result")
         self.assertEqual(manifest_json["cards"][0]["primary_metric_name"], "normalized_margin_privacy_gap")
 
     def test_validation_rejects_binary_primary_metric(self):

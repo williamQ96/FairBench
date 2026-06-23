@@ -11,6 +11,7 @@ with explicit claim boundaries.
 {
   "result_card_id": "fairbench_privacy_result_card_v1",
   "schema_version": "fairbench.result_card.v1",
+  "result_type": "model_result",
   "module_id": "privacy_exposure",
   "run_id": "groupwise_exposure_hard_pairs_multiseed_v1",
   "model_id": "distilgpt2",
@@ -48,6 +49,8 @@ with explicit claim boundaries.
 
 - `result_card_id`: stable ID for this generated result card.
 - `schema_version`: result-card contract version.
+- `result_type`: result class. The current Privacy card is `model_result`;
+  experimental anchor-validation cards use their own anchor-card schema.
 - `module_id`: module card ID this result belongs to.
 - `run_id`: run or aggregate run represented by the card.
 - `model_id`: evaluated model or checkpoint family.

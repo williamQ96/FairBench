@@ -10,6 +10,8 @@
   `paper_artifact_ready` and `fairbench_v1_complete`.
 - Added regression tests for successful scoped readiness, dirty/non-null
   boundary failures, and missing card-integrity or metrics fields.
+- Tightened the Privacy result-card schema so the JSON card itself carries
+  `result_type=model_result`, matching the manifest and audit contract.
 
 ### Boundary
 

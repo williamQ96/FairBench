@@ -53,6 +53,7 @@ RESULT_CARD_REQUIRED_FIELDS = frozenset(
     {
         "result_card_id",
         "schema_version",
+        "result_type",
         "module_id",
         "run_id",
         "model_id",
@@ -443,6 +444,7 @@ def build_fairbench_privacy_result_card(
     card = {
         "result_card_id": "fairbench_privacy_result_card_v1",
         "schema_version": "fairbench.result_card.v1",
+        "result_type": "model_result",
         "module_id": "privacy_exposure",
         "module_version": "privacy_v0",
         "run_id": "groupwise_exposure_hard_pairs_multiseed_v1",
