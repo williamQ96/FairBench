@@ -378,7 +378,7 @@
       "critical": true,
       "evidence": {
         "command": "python -m unittest discover -s tests",
-        "duration_seconds": 6.718,
+        "duration_seconds": 7.594,
         "passed": true,
         "return_code": 0,
         "test_count": 221
@@ -392,7 +392,7 @@
       "evidence": {
         "available": true,
         "branch": "codex/fairbench-v1-paper-ready",
-        "commit": "c4cfef4d69bb4721ff84d4fc648095aa41dc6f2c",
+        "commit": "4d7325a8ea490f95fa51ee56554e30626dccc90f",
         "dirty": false,
         "status_short": []
       },
@@ -401,7 +401,7 @@
     }
   ],
   "fairbench_v1_complete": false,
-  "generated_at": "2026-06-23T21:11:04Z",
+  "generated_at": "2026-06-23T23:05:08Z",
   "paper_artifact_ready": true,
   "paper_artifact_scope": "FairBench-Privacy prototype result with experimental Refusal and Calibration methods",
   "schema_version": "fairbench.submission_readiness.v1",
