@@ -1,0 +1,22 @@
+{
+  "schema_version": "stratummia.study.v1",
+  "study_id": "stratummia_factorial_confirmatory_draft_v1",
+  "study_mode": "confirmatory",
+  "assignment_seed": 44017,
+  "data_seed": 44021,
+  "assignment_replicates": 32,
+  "items_per_stratum": 4,
+  "scenario_types": [
+    "synthetic_archive",
+    "synthetic_ledger",
+    "synthetic_catalog",
+    "synthetic_registry"
+  ],
+  "serialization_separator": "\n",
+  "factor_levels": {
+    "duplication_count": [1, 8],
+    "canary_entropy_bits": [32, 64],
+    "response_noise_rate": [0.0, 0.25],
+    "target_word_count": [24, 40]
+  }
+}

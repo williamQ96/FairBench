@@ -1,12 +1,14 @@
 __pycache__/
 *.py[cod]
 *.egg-info/
+/build/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 .coverage
 htmlcov/
 .venv/
+/.venv-gpu/
 venv/
 env/
 .env*
@@ -15,6 +17,8 @@ env/
 # Generated experiment artifacts and optional HuggingFace smoke outputs.
 experiments/runs/
 reports/gui-demo/
+/legacy/fairbench_v1/experiments/runs/
+/legacy/fairbench_v1/reports/gui-demo/
 
 # Generated checkpoints, model weights, and tokenizer/model artifacts.
 /checkpoints/

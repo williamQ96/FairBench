@@ -1,18 +1,32 @@
 [project]
-name = "fairbench"
-version = "0.1.0"
-description = "Synthetic benchmark tools for group-wise privacy exposure disparity audits."
+name = "stratummia-research"
+version = "0.3.0"
+description = "Causal experimental harness for stratum-conditioned memorization and membership-inference audits."
 requires-python = ">=3.10"
 dependencies = []
 
+[project.optional-dependencies]
+model = [
+  "torch==2.12.0",
+  "transformers==5.9.0",
+  "tokenizers==0.22.2",
+  "safetensors==0.7.0",
+  "huggingface-hub==1.17.0",
+]
+
 [project.scripts]
-fairbench-smoke = "fairbench.smoke:main"
+stratummia-build-study = "stratummia.build_study:main"
+stratummia-run-model = "stratummia.run_model:main"
+stratummia-run-attacks = "stratummia.run_attacks:main"
+stratummia-run-analysis = "stratummia.run_analysis:main"
+stratummia-build-report = "stratummia.reporting:main"
+stratummia-synthesize-pilot = "stratummia.pilot_synthesis:main"
+stratummia-compare-mitigation = "stratummia.mitigation_analysis:main"
+stratummia-empirical-power = "stratummia.empirical_power:main"
+stratummia-build-pilot-report = "stratummia.pilot_reporting:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
-
-[tool.setuptools.package-data]
-fairbench = ["modules/*.json"]

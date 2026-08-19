@@ -1,0 +1,72 @@
+{
+  "alpha": 0.05,
+  "limitations": [
+    "The empirical residual distribution contains only the pilot run pairs.",
+    "Power applies to repeated runs of the same model/data construction, not generalization across model families or scales.",
+    "A target effect must be justified scientifically; the observed pilot effect is not an unbiased planning effect after endpoint selection."
+  ],
+  "method": "centered_empirical_residual_resampling_with_two_sided_student_t_test",
+  "pilot_mean": -0.3704385635767904,
+  "pilot_run_count": 16,
+  "pilot_standard_deviation": 0.03742820689153561,
+  "rows": [
+    {
+      "paired_run_count": 16,
+      "rejection_probability": 0.0566,
+      "student_t_interval_coverage": 0.9434,
+      "target_effect": 0.0
+    },
+    {
+      "paired_run_count": 32,
+      "rejection_probability": 0.0462,
+      "student_t_interval_coverage": 0.9538,
+      "target_effect": 0.0
+    },
+    {
+      "paired_run_count": 16,
+      "rejection_probability": 0.9998,
+      "student_t_interval_coverage": 0.9424,
+      "target_effect": -0.05
+    },
+    {
+      "paired_run_count": 32,
+      "rejection_probability": 1.0,
+      "student_t_interval_coverage": 0.9494,
+      "target_effect": -0.05
+    },
+    {
+      "paired_run_count": 16,
+      "rejection_probability": 1.0,
+      "student_t_interval_coverage": 0.9474,
+      "target_effect": -0.1
+    },
+    {
+      "paired_run_count": 32,
+      "rejection_probability": 1.0,
+      "student_t_interval_coverage": 0.9442,
+      "target_effect": -0.1
+    },
+    {
+      "paired_run_count": 16,
+      "rejection_probability": 1.0,
+      "student_t_interval_coverage": 0.945,
+      "target_effect": -0.3704
+    },
+    {
+      "paired_run_count": 32,
+      "rejection_probability": 1.0,
+      "student_t_interval_coverage": 0.9486,
+      "target_effect": -0.3704
+    }
+  ],
+  "schema_version": "stratummia.empirical_power.v1",
+  "seed": 9301,
+  "simulations_per_cell": 5000,
+  "source": {
+    "attack_name": "loss",
+    "checkpoint_id": "epoch_010",
+    "estimand": "duplication_effect",
+    "path": "D:\\github\\researches\\FairBench\\experiments\\runs\\stratummia_pythia14m_8x_decoy_dedup_probe_v1\\paired_comparison_v2\\mitigation_comparison.json",
+    "sha256": "22fc774883edb480d61d3d4999b62d08e3f0b77d338d81ac72b15c0df5990cb3"
+  }
+}

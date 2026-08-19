@@ -1,0 +1,19 @@
+{
+  "schema_version": "stratummia.model_run.v1",
+  "model_spec_id": "tiny_gpt2_smoke_v1",
+  "study_id": "stratummia_factorial_design_pilot_v1",
+  "role": "smoke",
+  "base_model_id": "sshleifer/tiny-gpt2",
+  "base_model_revision": "f42686d7a97d000446a173ab001673a12e156924",
+  "tokenizer_id": "sshleifer/tiny-gpt2",
+  "tokenizer_revision": "f42686d7a97d000446a173ab001673a12e156924",
+  "device": "cpu",
+  "dtype": "float32",
+  "training_seed": 12011,
+  "epochs": 1,
+  "batch_size": 8,
+  "gradient_accumulation_steps": 1,
+  "learning_rate": 0.0005,
+  "max_sequence_tokens": 192,
+  "checkpoint_each_epoch": true
+}

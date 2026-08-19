@@ -1,0 +1,47 @@
+{
+  "schema_version": "stratummia.report_inputs.v1",
+  "report_id": "stratummia_evidence_v3",
+  "design_bundles": [
+    "experiments/runs/stratummia_factorial_design_pilot_v1_latin_v2",
+    "experiments/runs/stratummia_positive_control_design_v1",
+    "experiments/runs/stratummia_factorial_confirmatory_draft_design_v1"
+  ],
+  "model_runs": [
+    "experiments/runs/stratummia_tiny_gpt2_smoke_v1/a_0000_token_score_v2",
+    "experiments/runs/stratummia_positive_control_high_exposure_v1/a_0000",
+    "experiments/runs/stratummia_positive_control_high_exposure_v1/a_0001",
+    "experiments/runs/stratummia_dedup_mitigation_v1/a_0000",
+    "experiments/runs/stratummia_dedup_mitigation_v1/a_0001"
+  ],
+  "attack_bundles": [
+    "experiments/runs/stratummia_tiny_gpt2_smoke_v1/attacks_a_0000_token_score_v2",
+    "experiments/runs/stratummia_positive_control_high_exposure_v1/attacks_a_0000",
+    "experiments/runs/stratummia_positive_control_high_exposure_v1/attacks_a_0001",
+    "experiments/runs/stratummia_positive_control_high_exposure_v1/null_base_a_0000",
+    "experiments/runs/stratummia_positive_control_high_exposure_v1/null_base_a_0001",
+    "experiments/runs/stratummia_dedup_mitigation_v1/attacks_a_0000",
+    "experiments/runs/stratummia_dedup_mitigation_v1/attacks_a_0001"
+  ],
+  "analysis_bundles": [
+    "experiments/runs/stratummia_positive_control_high_exposure_v1/analysis_retrospective_v1",
+    "experiments/runs/stratummia_dedup_mitigation_v1/analysis_retrospective_v1"
+  ],
+  "excluded_evidence": [
+    {
+      "path": "experiments/runs/stratummia_tiny_gpt2_smoke_v1/a_0000",
+      "reason": "superseded token-score v1 smoke; retained locally but excluded from canonical results"
+    },
+    {
+      "path": "experiments/runs/stratummia_positive_control_v1/a_0000",
+      "reason": "single-assignment 8x sensitivity probe; incomplete for causal aggregation"
+    },
+    {
+      "path": "initial token-score-v2 attempt",
+      "reason": "failed on numerically unstable near-uniform Min-K%++ variance before failure-manifest retention was implemented"
+    },
+    {
+      "path": "legacy FairBench v1 reports and experiment runs",
+      "reason": "fixed-group and pair-level analysis cannot support the replacement causal research claims"
+    }
+  ]
+}

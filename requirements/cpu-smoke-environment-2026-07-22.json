@@ -1,0 +1,17 @@
+{
+  "schema_version": "stratummia.environment.v1",
+  "captured_date": "2026-07-22",
+  "purpose": "retained CPU smoke, positive-control, null-control, and deduplication-mechanism runs",
+  "operating_system": "Windows 11 10.0.26200",
+  "python": "3.12.10",
+  "accelerator": "none",
+  "cuda_available": false,
+  "packages": {
+    "huggingface-hub": "1.17.0",
+    "safetensors": "0.7.0",
+    "tokenizers": "0.22.2",
+    "torch": "2.12.0+cpu",
+    "transformers": "5.9.0"
+  },
+  "scope": "Environment capture supports reproducibility of toy controls only; cross-hardware bitwise identity is not claimed."
+}

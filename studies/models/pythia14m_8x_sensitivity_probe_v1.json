@@ -1,0 +1,20 @@
+{
+  "schema_version": "stratummia.model_run.v1",
+  "model_spec_id": "pythia14m_8x_sensitivity_probe_v1",
+  "study_id": "stratummia_factorial_design_pilot_v1",
+  "role": "pilot",
+  "base_model_id": "EleutherAI/pythia-14m",
+  "base_model_revision": "cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+  "tokenizer_id": "EleutherAI/pythia-14m",
+  "tokenizer_revision": "cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+  "device": "cuda",
+  "dtype": "bfloat16",
+  "training_seed": 52001,
+  "epochs": 20,
+  "batch_size": 16,
+  "gradient_accumulation_steps": 1,
+  "learning_rate": 0.0001,
+  "max_sequence_tokens": 256,
+  "checkpoint_each_epoch": false,
+  "checkpoint_epochs": [1, 2, 5, 10, 20]
+}

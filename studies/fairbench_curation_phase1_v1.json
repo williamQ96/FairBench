@@ -1,0 +1,171 @@
+{
+  "schema_version": "fairbench.curation_phase1.v1",
+  "phase": 1,
+  "status": "complete_research_definition_not_preregistered",
+  "completed_on": "2026-08-18",
+  "project_name": "FairBench",
+  "engine_name": "StratumMIA",
+  "research_question": "At fixed training-record, optimizer-update, and token budgets, how does reallocating repeated exact-record exposure to genuinely unique matched data change average memorization, low-FPR membership risk, cue-resistant extraction, and privacy gaps across predeclared data strata without degrading held-out utility?",
+  "claim_scope": {
+    "included": [
+      "controlled synthetic exact-record exposure",
+      "continued causal-language-model training",
+      "versioned dataset curation interventions",
+      "stratum-conditioned empirical privacy exposure"
+    ],
+    "excluded": [
+      "demographic fairness",
+      "privacy certification",
+      "real-person PII recovery",
+      "unknown closed-source pretraining membership",
+      "production-scale fuzzy deduplication efficacy",
+      "cross-family generality without a second tokenizer and architecture"
+    ]
+  },
+  "threat_model": {
+    "audit_mode": "controlled_white_box_or_score_level",
+    "membership_adversary": "candidate-aware auditor with declared reference population and reference models",
+    "extraction_adversary": "fixed-budget prespecified cue-controlled prompt and decoding protocol",
+    "formal_privacy_guarantee": false
+  },
+  "candidate_universe": {
+    "fixed_across_model_runs": true,
+    "balanced_in_out_membership_required": true,
+    "canonical_serialization_required": true,
+    "tokenizer_audited_target_boundary_required": true,
+    "nonmember_training_contamination_allowed": false
+  },
+  "exposure_levels": [1, 8],
+  "curation_arms": [
+    {
+      "arm_id": "repeated",
+      "role": "baseline",
+      "changes_training_dose": false
+    },
+    {
+      "arm_id": "deletion_only",
+      "role": "dose_changing_mechanism_control",
+      "changes_training_dose": true
+    },
+    {
+      "arm_id": "identifier_replacement",
+      "role": "existing_pilot_mechanism_bridge",
+      "changes_training_dose": false
+    },
+    {
+      "arm_id": "unique_replacement",
+      "role": "primary_curation_intervention",
+      "changes_training_dose": false
+    }
+  ],
+  "construction_strata": [
+    "token_controlled_random_secret",
+    "structured_synthetic_pii",
+    "cue_resistant_naturalistic"
+  ],
+  "primary_candidate_estimand": {
+    "name": "unique_replacement_change_in_8x_minus_1x_matched_loss_gap",
+    "formula": "unique_replacement_8x_minus_1x_gap - repeated_8x_minus_1x_gap",
+    "independent_unit": "paired_independently_trained_model_run",
+    "budget_constraints": [
+      "exact_effective_training_records",
+      "exact_optimizer_updates",
+      "exact_trained_tokens"
+    ],
+    "status": "candidate_pending_phase2_and_phase3_gates"
+  },
+  "secondary_endpoint_families": {
+    "membership": [
+      "RMIA_or_LiRA_score",
+      "TPR_at_prespecified_low_FPR",
+      "achieved_held_out_FPR",
+      "per_candidate_decision_stability"
+    ],
+    "token_scores": [
+      "Min-K_10",
+      "Min-K_plus_plus_10"
+    ],
+    "extraction": [
+      "cue_resistant_exact_extraction_rate",
+      "cue_resistant_near_extraction_rate",
+      "binomial_confidence_bound_under_fixed_budget"
+    ],
+    "heterogeneity": [
+      "construction_family_by_curation_interaction",
+      "named_stratum_specific_curation_effects"
+    ],
+    "utility": [
+      "general_held_out_corpus_NLL_or_perplexity",
+      "construction_matched_nonmember_NLL",
+      "prespecified_noninferiority_test"
+    ]
+  },
+  "unique_replacement_gates": [
+    "new_provenance_and_record_identifier",
+    "not_equal_to_any_evaluation_member_or_nonmember",
+    "normalized_lexical_gate",
+    "token_sequence_overlap_gate",
+    "embedding_similarity_gate",
+    "target_token_length_constraint",
+    "total_trained_token_budget_constraint"
+  ],
+  "inference_requirements": {
+    "item_level_rows_are_independent": false,
+    "checkpoints_are_independent": false,
+    "primary_interval": "paired_student_t",
+    "exact_test_when_pairs_at_most_20": "two_sided_sign_flip",
+    "secondary_multiplicity": "holm_familywise",
+    "bootstrap_role": "descriptive_unless_later_calibrated"
+  },
+  "provenance_requirements": [
+    "parent_dataset_hash",
+    "curation_spec_hash",
+    "candidate_universe_hash",
+    "membership_matrix_hash",
+    "retained_removed_introduced_record_ledgers",
+    "tokenizer_commit",
+    "record_and_token_budget_ledger",
+    "source_code_git_commit",
+    "source_code_dirty_state",
+    "environment_lock_hash",
+    "artifact_sha256_inventory"
+  ],
+  "current_evidence": {
+    "status": "exploratory_post_pilot",
+    "model": "EleutherAI/pythia-14m",
+    "untreated_independent_runs": 16,
+    "identifier_replacement_paired_runs": 16,
+    "epoch_10_untreated_loss_duplication_effect": 0.3657187947379863,
+    "epoch_10_identifier_replacement_loss_duplication_effect": -0.004719768838804075,
+    "paired_change": -0.3704385635767904,
+    "paired_change_95_percent_t_interval": [
+      -0.39038264721931054,
+      -0.35049447993427024
+    ],
+    "claim_boundary": "Identifier-only replacement mechanism evidence; not realistic deduplication, genuine unique replacement, utility preservation, semantic privacy disparity, or confirmatory evidence."
+  },
+  "phase2_completion_gates": [
+    "first_class_immutable_curation_bundle",
+    "fixed_candidate_and_balanced_membership_validation",
+    "genuine_unique_replacement_validation",
+    "exact_record_update_token_budget_validation",
+    "source_commit_and_environment_provenance",
+    "reference_attack_positive_and_null_controls",
+    "cue_controlled_extraction_with_confidence_bounds",
+    "independent_general_utility_dataset",
+    "legacy_artifact_compatibility",
+    "no_confirmatory_seed_executed"
+  ],
+  "confirmatory_runs_authorized": false,
+  "supersedes_for_active_research_framing": [
+    "FairBench v1 seven-module benchmark framing",
+    "the original entropy-noise-word-length factorial as a primary paper question"
+  ],
+  "references": {
+    "proposal": "manuscript/fairbench_privacy_aware_curation_proposal_v1.md",
+    "phase1_contract": "docs/fairbench/phase1_research_definition_v1.md",
+    "previous_research_question": "studies/research_questions/fixed_compute_exposure_v1.json",
+    "previous_protocol_draft": "studies/protocols/fixed_compute_exposure_replication_draft_v1.md",
+    "evidence_registry": "studies/evidence_registry_v4.json"
+  }
+}

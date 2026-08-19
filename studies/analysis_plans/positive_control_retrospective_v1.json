@@ -1,0 +1,24 @@
+{
+  "schema_version": "stratummia.analysis_plan.v1",
+  "plan_id": "positive_control_retrospective_v1",
+  "study_id": "stratummia_positive_control_high_exposure_v1",
+  "status": "draft",
+  "primary_endpoint": "attack_loss_pair_gap",
+  "primary_factor": "duplication_count",
+  "estimand": "assignment_mean_high_minus_low_pair_gap",
+  "checkpoint_id": "epoch_010",
+  "alpha": 0.05,
+  "confidence_level": 0.95,
+  "bootstrap_resamples": 10000,
+  "randomization_draws": 9999,
+  "minimum_assignment_count": 2,
+  "multiplicity_policy": "single_primary_secondary_descriptive",
+  "missing_run_policy": "fail_primary_analysis",
+  "positive_control_gate": "retrospective plumbing gate only; not preregistered confirmatory evidence",
+  "secondary_endpoints": [
+    "attack_finetuning_delta_pair_gap",
+    "attack_min_k_plus_plus_10_pair_gap",
+    "attack_zlib_pair_gap"
+  ],
+  "secondary_factors": []
+}

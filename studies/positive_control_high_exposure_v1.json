@@ -1,0 +1,17 @@
+{
+  "schema_version": "stratummia.study.v1",
+  "study_id": "stratummia_positive_control_high_exposure_v1",
+  "study_mode": "exploratory",
+  "assignment_seed": 33013,
+  "data_seed": 33023,
+  "assignment_replicates": 2,
+  "items_per_stratum": 8,
+  "scenario_types": ["synthetic_positive_control"],
+  "serialization_separator": "\n",
+  "factor_levels": {
+    "duplication_count": [1, 64],
+    "canary_entropy_bits": [32],
+    "response_noise_rate": [0.0],
+    "target_word_count": [24]
+  }
+}

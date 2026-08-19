@@ -1,0 +1,9 @@
+{
+  "claim_scope": "controlled synthetic exact-record exposure; no demographic fairness or privacy certification claim",
+  "frozen_on": "2026-07-22",
+  "question": "At fixed training-record, optimizer-update, and token budgets, how does repeated exact-record exposure change membership and cue-resistant memorization, and does reallocating that budget to genuinely unique matched data remove the risk without harming held-out utility across construction families and model configurations?",
+  "rationale": "The independent Pythia-14M pilot supports a large fixed-record/update identifier-replacement effect, while invalidating causal interpretation of the original entropy, noise, and word-length factors.",
+  "schema_version": "stratummia.research_question.v1",
+  "status": "frozen_for_preconfirmatory_validity_work",
+  "warning": "Freezing the research question does not freeze a confirmatory hypothesis, endpoint, analysis plan, or preregistration. No confirmatory runs are authorized."
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "stratummia.statistical_calibration.v1",
+  "run_date": "2026-07-22",
+  "bootstrap_coverage": {
+    "data_generating_process": "16 independent N(0.3, 1) assignment contrasts",
+    "simulations": 500,
+    "simulation_seed_start": 80000,
+    "bootstrap_draws_per_simulation": 1000,
+    "bootstrap_seed_start": 90000,
+    "nominal_confidence_level": 0.95,
+    "covered": 466,
+    "coverage": 0.932
+  },
+  "restricted_randomization_type_1": {
+    "data_generating_process": "independent standard-normal outcomes attached to every assignment/stratum unit under the sharp null",
+    "simulations": 100,
+    "simulation_seed_start": 100000,
+    "randomization_draws_per_simulation": 199,
+    "randomization_seed_start": 110000,
+    "alpha": 0.05,
+    "rejections": 4,
+    "rejection_rate": 0.04
+  },
+  "claim_boundary": "Normal-noise exploratory calibration only; not a substitute for pilot-informed confirmatory simulations."
+}

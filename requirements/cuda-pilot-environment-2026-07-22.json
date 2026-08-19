@@ -1,0 +1,12 @@
+{
+  "cuda": "13.0",
+  "device_primary": "NVIDIA GeForce RTX 5090 (34190458880 bytes)",
+  "device_secondary": "NVIDIA GeForce RTX 4070 Ti (12 GiB class)",
+  "model": "EleutherAI/pythia-14m",
+  "model_revision": "cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.10",
+  "run_date": "2026-07-22",
+  "torch": "2.12.1+cu130",
+  "transformers": "5.9.0"
+}

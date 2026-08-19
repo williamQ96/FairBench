@@ -1,0 +1,51 @@
+{
+  "analysis_status": "exploratory_post_pilot",
+  "claim_boundary": "The registry records a single-model-family synthetic pilot. It is not confirmatory evidence, a privacy certificate, or a realistic deduplication evaluation.",
+  "evidence": [
+    {
+      "artifact": "experiments/runs/stratummia_pythia14m_8x_probe_v1/pilot_synthesis_v1/pilot_synthesis.json",
+      "bytes": 31759,
+      "role": "untreated_8x_pilot_synthesis",
+      "sha256": "2e787f339504bff7732c9b8cdf57d22e4b245c44aefaaeff26ce6354b4accadc"
+    },
+    {
+      "artifact": "experiments/runs/stratummia_pythia14m_8x_decoy_dedup_probe_v1/pilot_synthesis_v1/pilot_synthesis.json",
+      "bytes": 26532,
+      "role": "identifier_replacement_pilot_synthesis",
+      "sha256": "b3198ef9168ff23fc3ec240ac2592dbea81aea8bc136acae3ac95477b37f748e"
+    },
+    {
+      "artifact": "experiments/runs/stratummia_pythia14m_8x_decoy_dedup_probe_v1/paired_comparison_v2/mitigation_comparison.json",
+      "bytes": 181218,
+      "role": "paired_run_level_comparison",
+      "sha256": "22fc774883edb480d61d3d4999b62d08e3f0b77d338d81ac72b15c0df5990cb3"
+    },
+    {
+      "artifact": "experiments/runs/stratummia_pythia14m_8x_decoy_dedup_probe_v1/token_dose_audit_v1.json",
+      "bytes": 6485,
+      "role": "retrospective_serialized_token_dose_audit",
+      "sha256": "d2ed7867dd285209c5120dcf75d2cb4d42492416f2fde25ffd99760c2f5757f6"
+    }
+  ],
+  "independent_model_runs": {
+    "identifier_replacement": 16,
+    "total": 32,
+    "untreated": 16
+  },
+  "model": {
+    "id": "EleutherAI/pythia-14m",
+    "revision": "cf967c0a9a04383db6f7b1108d86b2962634b4ac"
+  },
+  "primary_exploratory_result": {
+    "attack": "loss",
+    "checkpoint": "epoch_010",
+    "estimand": "replacement_minus_untreated_change_in_8x_minus_1x_pair_gap",
+    "estimate": -0.3704385635767904,
+    "exact_two_sided_sign_flip_p_value": 0.000030517578125,
+    "student_t_95_percent_interval": [
+      -0.39038264721931054,
+      -0.35049447993427024
+    ]
+  },
+  "schema_version": "stratummia.evidence_registry.v4"
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "stratummia.model_run.v1",
+  "model_spec_id": "tiny_random_gpt2_high_exposure_v1",
+  "study_id": "stratummia_positive_control_high_exposure_v1",
+  "role": "positive_control",
+  "base_model_id": "hf-internal-testing/tiny-random-gpt2",
+  "base_model_revision": "71034c5d8bde858ff824298bdedc65515b97d2b9",
+  "tokenizer_id": "hf-internal-testing/tiny-random-gpt2",
+  "tokenizer_revision": "71034c5d8bde858ff824298bdedc65515b97d2b9",
+  "device": "cpu",
+  "dtype": "float32",
+  "training_seed": 33031,
+  "epochs": 10,
+  "batch_size": 8,
+  "gradient_accumulation_steps": 1,
+  "learning_rate": 0.001,
+  "max_sequence_tokens": 320,
+  "checkpoint_each_epoch": false
+}
