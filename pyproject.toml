@@ -24,6 +24,7 @@ stratummia-synthesize-pilot = "stratummia.pilot_synthesis:main"
 stratummia-compare-mitigation = "stratummia.mitigation_analysis:main"
 stratummia-empirical-power = "stratummia.empirical_power:main"
 stratummia-build-pilot-report = "stratummia.pilot_reporting:main"
+fairbench-build-candidate-universe = "stratummia.candidate_universe:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}

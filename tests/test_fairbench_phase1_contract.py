@@ -34,7 +34,7 @@ class FairBenchPhase1ContractTests(unittest.TestCase):
         self.assertFalse(self.phase1["confirmatory_runs_authorized"])
 
     def test_literature_amendment_promotes_extraction_without_overclaiming(self) -> None:
-        self.assertEqual(self.phase1["document_revision"], "1.1")
+        self.assertEqual(self.phase1["document_revision"], "1.2")
         primary = self.phase1["primary_candidate_estimand"]
         self.assertEqual(
             primary["name"], "unique_replacement_change_in_budgeted_exact_extraction"

@@ -6,8 +6,8 @@
 
 **Active phase:** Phase 2 validity implementation
 
-**Current milestone:** curation-to-model boundary complete; real development
-candidate-universe construction is next
+**Current milestone:** real development candidate universe complete; four-arm
+curation materialization and production uniqueness evidence are next
 
 **Confirmatory runs authorized:** no
 
@@ -113,7 +113,11 @@ Completed outcomes:
 
 ### P2.4 — Real development candidate universe
 
-**State:** `active`
+**State:** `complete`
+
+**Evidence:** `src/stratummia/candidate_universe.py`, the pinned specification
+under `studies/candidate_universe/`, and the immutable bundle under
+`studies/candidate_universes/fairbench_phase2_development_v1/`.
 
 Deliverables:
 
@@ -140,9 +144,27 @@ Exit gates:
   disjoint where required;
 - no model is loaded during candidate construction.
 
+Observed development artifact:
+
+- Pythia-14M tokenizer pinned to immutable revision
+  `cf967c0a9a04383db6f7b1108d86b2962634b4ac`;
+- 72 evaluation candidates in 36 matched pairs across the three families;
+- 300 held-out calibration nonmembers, sufficient to test the candidate 1%
+  zero-false-positive calibration objective;
+- 1,152 balanced membership rows across four arms and four paired run indices;
+- 96 disjoint utility reservations and 384 disjoint replacement-pool records;
+- zero cross-record exact target-span collisions at 25, 50, or 100 tokenizer
+  IDs, plus prompt-target cue-overlap, low-entropy, sequence-length, boundary,
+  round-trip, and tamper gates;
+- tokenizer loaded, model weights not loaded, and no model seed executed.
+
+The checked-in bundle is explicitly exploratory and records a dirty source
+tree because it was constructed as part of this implementation milestone. It
+is a development input, not confirmatory evidence.
+
 ### P2.5 — Four curation arms and real uniqueness evidence
 
-**State:** `blocked` by P2.4
+**State:** `active`
 
 Deliverables:
 
@@ -165,7 +187,7 @@ Exit gates:
 
 ### P2.6 — Real generation and extraction adapter
 
-**State:** `blocked` by P2.4 and model/tokenizer selection
+**State:** `blocked` by P2.5 and a verified development model run
 
 Deliverables:
 
@@ -256,15 +278,15 @@ bundle fails verification, or any budget/tokenizer/provenance gate fails.
 
 ## Immediate execution queue
 
-| Priority | Work item | Output | Depends on |
-|---|---|---|---|
-| 1 | Candidate-universe schema completion and deterministic builder | Versioned development candidate bundle | P2.3 |
-| 2 | Frozen development tokenizer/model specification | Pinned model spec and environment lock | Compute/runtime availability |
-| 3 | Balanced membership and calibration split generator | Audited assignment matrix | Candidate universe |
-| 4 | Repeated and unique-replacement bundle builders | Two verified development curation bundles | Candidate universe, embedding validator |
-| 5 | General utility corpus freeze | Independent utility bundle and proposed margin workflow | Source/provenance review |
-| 6 | Generation adapter | Immutable attempt and extraction bundles | Development model run |
-| 7 | Small sensitivity/null matrix | Phase 2 exit evidence | All preceding Phase 2 artifacts |
+| Priority | State | Work item | Output | Depends on |
+|---|---|---|---|---|
+| 1 | `complete` | Candidate-universe schema completion and deterministic builder | Versioned development candidate bundle | P2.3 |
+| 2 | `complete` | Frozen development tokenizer/model specification | Pinned model spec and environment lock | Compute/runtime availability |
+| 3 | `complete` | Balanced membership and calibration split generator | Audited assignment matrix | Candidate universe |
+| 4 | `active` | Repeated and unique-replacement bundle builders | Two verified development curation bundles | Candidate universe, embedding validator |
+| 5 | `planned` | General utility corpus freeze | Independent utility bundle and proposed margin workflow | Source/provenance review |
+| 6 | `blocked` | Generation adapter | Immutable attempt and extraction bundles | Development model run |
+| 7 | `blocked` | Small sensitivity/null matrix | Phase 2 exit evidence | All preceding Phase 2 artifacts |
 
 Deletion-only and identifier-replacement arms must exist before Phase 2 exits,
 but repeated versus unique replacement is the first end-to-end development path

@@ -1,0 +1,22 @@
+{
+  "base_model_id": "EleutherAI/pythia-14m",
+  "base_model_revision": "cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+  "batch_size": 16,
+  "checkpoint_each_epoch": true,
+  "checkpoint_epochs": [
+    1
+  ],
+  "device": "cuda",
+  "dtype": "bfloat16",
+  "epochs": 1,
+  "gradient_accumulation_steps": 1,
+  "learning_rate": 0.0001,
+  "max_sequence_tokens": 256,
+  "model_spec_id": "fairbench_phase2_pythia14m_development_v1",
+  "role": "pilot",
+  "schema_version": "stratummia.model_run.v1",
+  "study_id": "fairbench_curation_phase2_development_v1",
+  "tokenizer_id": "EleutherAI/pythia-14m",
+  "tokenizer_revision": "cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+  "training_seed": 62001
+}

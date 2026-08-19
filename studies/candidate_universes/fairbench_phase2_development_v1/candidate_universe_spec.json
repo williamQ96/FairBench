@@ -1,0 +1,34 @@
+{
+  "calibration_records_per_family": 100,
+  "confirmatory_runs_authorized": false,
+  "construction_families": [
+    "token_controlled_random_secret",
+    "structured_synthetic_pii",
+    "cue_resistant_naturalistic"
+  ],
+  "counterfactual_pairs_per_family": 2,
+  "curation_arms": [
+    "repeated",
+    "deletion_only",
+    "identifier_replacement",
+    "unique_replacement"
+  ],
+  "environment_lock_sha256": "6d9e236390c402acad803a4db877d1c40d7c74fb32b06740a0935e7d5109522a",
+  "evaluation_pairs_per_family": 12,
+  "generator_seed": 841902,
+  "generator_version": "fairbench.candidate_builder.v1",
+  "max_prompt_target_token_jaccard": 0.1,
+  "max_sequence_tokens": 256,
+  "paired_model_runs_per_arm": 4,
+  "replacement_pool_records_per_family": 128,
+  "schema_version": "fairbench.candidate_universe_spec.v1",
+  "source_dirty": true,
+  "source_git_commit": "9a13697bee0af3148b508317744561b41f31bc6a",
+  "study_id": "fairbench_curation_phase2_development_v1",
+  "study_mode": "exploratory",
+  "target_token_count": 110,
+  "tokenizer_id": "EleutherAI/pythia-14m",
+  "tokenizer_revision": "cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+  "universe_id": "fairbench_phase2_development_v1",
+  "utility_record_count": 96
+}

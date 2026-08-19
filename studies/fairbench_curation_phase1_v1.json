@@ -1,6 +1,6 @@
 {
   "schema_version": "fairbench.curation_phase1.v1",
-  "document_revision": "1.1",
+  "document_revision": "1.2",
   "phase": 1,
   "status": "complete_research_definition_not_preregistered",
   "completed_on": "2026-08-18",
@@ -220,16 +220,24 @@
       "verified_curation_bundle_enforced_before_model_loading",
       "runtime_tokenizer_and_budget_revalidation",
       "source_curation_hash_linked_model_manifest",
+      "pinned_development_tokenizer_and_model_contract",
+      "immutable_three_family_development_candidate_universe",
+      "balanced_four_arm_development_membership_matrix",
+      "three_hundred_disjoint_calibration_nonmembers",
+      "low_entropy_cue_overlap_and_cross_record_span_collision_gates",
       "immutable_extraction_bundle"
     ],
     "remaining_validity_work": [
-      "materialize_three_family_candidate_universe_and_four_curation_arms",
+      "materialize_four_curation_arms_from_frozen_candidate_universe",
       "execute_production_embedding_uniqueness_gate",
       "run_real_model_positive_and_null_sensitivity_controls",
       "build_scalable_whole_corpus_exact_index",
       "freeze_independent_utility_corpus_and_margin",
       "validate_free_form_blinded_annotation"
     ],
+    "candidate_universe_data_card": "docs/fairbench/candidate_universe_development_v1.md",
+    "candidate_universe_manifest": "studies/candidate_universes/fairbench_phase2_development_v1/candidate_universe_manifest.json",
+    "candidate_universe_manifest_sha256": "d626566e659db0503b703ed9f9a616ff6a6285cc635c336d805e46610d548d37",
     "implementation_audit": "docs/fairbench/phase2_validity_implementation.md",
     "development_extraction_protocol": "studies/protocols/fairbench_extraction_phase2_development_v1.json"
   },

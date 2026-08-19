@@ -49,8 +49,9 @@ The active system has one evidence path:
 The Phase 2 implementation extends this path with tokenizer-audited exact
 matching, stochastic attack curves, held-out near-match calibration,
 cue-resistant reconstruction, and adaptive-prompt interfaces. Verified curation
-bundles are now enforced before runtime/model loading; an on-disk corpus index
-remains optional engineering work for larger candidate universes.
+bundles are now enforced before runtime/model loading. A pinned, immutable
+development candidate universe is checked in; an on-disk corpus index remains
+optional engineering work if later universes outgrow the in-memory index.
 
 Persistent stratum identities are opaque and fixed across rerandomization.
 Treatments are assigned with randomized balanced Latin squares. Member and
@@ -72,6 +73,18 @@ Install the exact CPU model runtime used for retained controls:
 ```powershell
 python -m pip install -r requirements/model-runtime.lock.txt
 ```
+
+Verify or reproduce the Phase 2 development candidate universe (the builder
+refuses to overwrite an existing immutable output):
+
+```powershell
+python -m stratummia.candidate_universe `
+  --spec studies/candidate_universe/fairbench_phase2_development_v1.json `
+  --output-dir experiments/runs/fairbench_phase2/candidate_universe_rebuild
+```
+
+This step loads only the pinned Pythia-14M tokenizer. It does not load model
+weights or execute a training seed.
 
 Build and verify the exploratory factorial design:
 
@@ -108,9 +121,9 @@ python -m stratummia.run_model `
   --output-dir experiments/runs/fairbench_phase2/models/dev_run_0
 ```
 
-The paths above describe the interface; the real candidate universe, curation
-bundles, and matching development model specification are the next data-build
-deliverables and are not yet checked in.
+The candidate universe and matching development model specification are checked
+in. Four verified curation bundles derived from that universe are the next
+data-build deliverables; none has yet been trained.
 
 Analysis requires the exact number of verified attack bundles declared by the
 study. The canonical local report is generated from one inclusion/exclusion
@@ -151,6 +164,8 @@ python -m stratummia.calibration --study-spec studies/pilot_factorial_v1.json
 - [FairBench Phase 2 validity implementation audit](docs/fairbench/phase2_validity_implementation.md)
 - [FairBench research and engineering roadmap](docs/fairbench/roadmap.md)
 - [FairBench structured research/development log](docs/fairbench/research_dev_log.md)
+- [Phase 2 development candidate-universe data card](docs/fairbench/candidate_universe_development_v1.md)
+- [Immutable Phase 2 development candidate universe](studies/candidate_universes/fairbench_phase2_development_v1/candidate_universe_manifest.json)
 - [Phase 2 development extraction protocol](studies/protocols/fairbench_extraction_phase2_development_v1.json)
 - [Extraction-testing literature integration](docs/fairbench/extraction_testing_literature_integration_2026.md)
 - [Machine-readable literature evidence registry](studies/literature_evidence_registry_v1.json)

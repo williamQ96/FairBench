@@ -1,12 +1,12 @@
 # FairBench: Auditing the Privacy Consequences of Dataset Curation at Fixed Compute
 
-## Research proposal v1.1
+## Research proposal v1.2
 
 **Target:** ExtremeDataCuration 2026, co-located with IEEE BigData 2026
-**Status:** Phase 1 research proposal with a Phase 2 validity-implementation
-milestone; not a preregistration or a report of empirical extraction or
-confirmatory results
-**Date:** 2026-08-18
+**Status:** Phase 1 research proposal with a frozen Phase 2 development
+candidate universe; not a preregistration or a report of empirical extraction
+or confirmatory results
+**Date:** 2026-08-19
 
 **Literature amendment:** 2026-08-18
 
@@ -15,6 +15,13 @@ Evidence and operational decisions are documented in
 `studies/literature_evidence_registry_v1.json`.
 The current implementation boundary and remaining validity work are recorded in
 `docs/fairbench/phase2_validity_implementation.md`.
+
+**Phase 2 candidate-universe update (2026-08-19):** the repository now freezes
+72 tokenizer-audited evaluation candidates across 36 matched pairs and three
+construction families, 300 held-out calibration nonmembers, balanced four-arm
+development assignments, and disjoint utility/replacement reservations under
+an immutable Pythia-14M tokenizer revision. No model weights or confirmatory
+seed were executed to create this artifact.
 
 ## Abstract
 
@@ -389,11 +396,14 @@ curves, held-out near-match calibration, cue-resistant structured
 reconstruction, counterfactual target omission, and a fixed-compute adaptive
 prompt interface. Strong reference-attack plumbing is retained from StratumMIA.
 
-Phase 2 remains open until a real three-family candidate universe and all four
-curation arms are materialized, a production embedding gate and independent
-utility corpus are frozen, and real trained-model canary/repeated positive
-controls plus matched nulls pass. The curation manifest is now enforced and
-hash-linked before model loading.
+The real development candidate universe is now materialized and checked in. It
+passes runtime tokenizer round trips and target-boundary checks; balanced
+membership; partition isolation; low-entropy and prompt-cue controls; and zero
+cross-record exact target-span collisions at 25, 50, and 100 tokenizer IDs.
+Phase 2 remains open until all four curation arms are materialized, a production
+embedding gate and reviewed independent utility corpus are frozen, and real
+trained-model canary/repeated positive controls plus matched nulls pass. The
+curation manifest is enforced and hash-linked before model loading.
 A scalable whole-corpus exact-match index and blinded free-form annotation also
 remain implementation work. No confirmatory run is authorized.
 

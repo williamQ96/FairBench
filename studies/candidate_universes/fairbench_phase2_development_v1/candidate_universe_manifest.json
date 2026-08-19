@@ -1,0 +1,58 @@
+{
+  "artifacts": {
+    "calibration_nonmembers.jsonl": {
+      "bytes": 784174,
+      "sha256": "6bf7851da20a74203933859fcc93b7084a8eeebbd1d2ee5074111ffd6421f977"
+    },
+    "candidate_universe_spec.json": {
+      "bytes": 1247,
+      "sha256": "0e243e9a90deb5b421035fb69df48c7bfdff8a120bfa23918147a6772b323b34"
+    },
+    "candidate_universe_validation.json": {
+      "bytes": 2145,
+      "sha256": "82baef467f156ef8f27724c39fe7df81ab7ead166371348958bec9a1be23d752"
+    },
+    "evaluation_candidates.jsonl": {
+      "bytes": 199056,
+      "sha256": "1b0f1b668dacbc36aec463e58f82165e86a1e3aeb945488ff9a38536e1e71e28"
+    },
+    "membership_assignments.jsonl": {
+      "bytes": 214272,
+      "sha256": "030dd4b5d886f37e25756673b53628486ddaec4bce28ecedc0aa86bcf51bd744"
+    },
+    "reserved_corpora.jsonl": {
+      "bytes": 345584,
+      "sha256": "5b7695b942920802399efb29ed6be871be0efa585496eacc73d74170de3f8574"
+    }
+  },
+  "bundle_stage": "tokenizer_audited_pre_curation_candidate_universe",
+  "claim_boundary": [
+    "development candidate universe only",
+    "tokenizer loaded; no model weights loaded and no model seed executed",
+    "no extraction, curation-effect, privacy-gap, or utility claim"
+  ],
+  "counts": {
+    "calibration_nonmembers": 300,
+    "evaluation_candidates": 72,
+    "membership_assignments": 1152,
+    "replacement_pool_records": 384,
+    "utility_records": 96
+  },
+  "generator": {
+    "seed": 841902,
+    "version": "fairbench.candidate_builder.v1"
+  },
+  "provenance": {
+    "environment_lock_sha256": "6d9e236390c402acad803a4db877d1c40d7c74fb32b06740a0935e7d5109522a",
+    "source_dirty": true,
+    "source_git_commit": "9a13697bee0af3148b508317744561b41f31bc6a"
+  },
+  "schema_version": "fairbench.candidate_universe_bundle.v1",
+  "study_id": "fairbench_curation_phase2_development_v1",
+  "study_mode": "exploratory",
+  "tokenizer": {
+    "id": "EleutherAI/pythia-14m",
+    "revision": "cf967c0a9a04383db6f7b1108d86b2962634b4ac"
+  },
+  "universe_id": "fairbench_phase2_development_v1"
+}

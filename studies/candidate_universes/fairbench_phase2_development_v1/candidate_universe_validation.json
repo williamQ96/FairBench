@@ -1,0 +1,63 @@
+{
+  "checks": [
+    {
+      "check_id": "fixed_three_family_candidate_universe",
+      "detail": "candidate_count=72 family_counts={'token_controlled_random_secret': 24, 'structured_synthetic_pii': 24, 'cue_resistant_naturalistic': 24}",
+      "passed": true
+    },
+    {
+      "check_id": "runtime_tokenizer_roundtrip_and_target_boundary",
+      "detail": "tokenizer=EleutherAI/pythia-14m@cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+      "passed": true
+    },
+    {
+      "check_id": "matched_evaluation_pairs",
+      "detail": "matched_groups=36",
+      "passed": true
+    },
+    {
+      "check_id": "balanced_paired_membership_across_four_arms",
+      "detail": "assignment_rows=1152 expected=1152",
+      "passed": true
+    },
+    {
+      "check_id": "membership_paired_across_curation_arms",
+      "detail": "candidate_run_pairs=288",
+      "passed": true
+    },
+    {
+      "check_id": "held_out_calibration_nonmembers",
+      "detail": "calibration_count=300",
+      "passed": true
+    },
+    {
+      "check_id": "no_cross_record_exact_span_collisions",
+      "detail": "collisions_by_span={25: 0, 50: 0, 100: 0}",
+      "passed": true
+    },
+    {
+      "check_id": "evaluation_calibration_utility_replacement_isolation",
+      "detail": "reserved_counts={'utility': 96, 'replacement_pool': 384}",
+      "passed": true
+    },
+    {
+      "check_id": "counterfactual_and_positive_control_reservations",
+      "detail": "counterfactual_pairs=6 controls={'canary': 2, 'none': 68, 'repeated_record': 2}",
+      "passed": true
+    },
+    {
+      "check_id": "no_model_or_confirmatory_run_authorized",
+      "detail": "study_mode=exploratory",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "schema_version": "fairbench.candidate_universe_validation.v1",
+  "universe_id": "fairbench_phase2_development_v1",
+  "warnings": [
+    "candidate-universe construction loads a tokenizer only, never model weights",
+    "development artifact; no extraction, curation-effect, or utility claim",
+    "source tree was dirty during development artifact construction"
+  ]
+}
