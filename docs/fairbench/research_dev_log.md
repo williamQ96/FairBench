@@ -101,8 +101,8 @@ Every entry uses these fields:
   result exists.
 - **Next authorized work:** Enforce a verified curated dataset at the model
   execution boundary.
-- **Git context:** based on `2b6a54b`; included in the Phase 2 milestone commit
-  that also records the next entry.
+- **Git context:** implementation milestone commit `869e028` (based on
+  `2b6a54b`).
 
 ### RDL-2026-08-19-01 — Verified curation-to-model boundary
 
@@ -131,5 +131,5 @@ Every entry uses these fields:
   generation evidence, and real sensitivity/null controls remain.
 - **Next authorized work:** Build and freeze the real development candidate
   universe, membership/calibration matrix, and pinned tokenizer/model contract.
-- **Git context:** branch `codex/fairbench-curation-separation`; baseline
-  `2b6a54b`; finalized in the repository commit containing this log entry.
+- **Git context:** branch `codex/fairbench-curation-separation`; implementation,
+  roadmap, and initial log commit `869e028`.
