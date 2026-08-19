@@ -1,8 +1,12 @@
 # FairBench
 
-FairBench is a privacy-aware dataset curation audit framework. Its current
-executable engine, StratumMIA, measures how controlled training-data treatments
-affect language-model memorization and membership-inference risk.
+FairBench is a privacy-aware dataset curation audit framework. Its research
+target is to measure how controlled training-data treatments affect budgeted
+exact and calibrated near extraction across data strata. The current executable
+engine, StratumMIA, already provides causal data construction, independent model
+runs, token-score evidence, membership attacks, and run-level inference. Phase 2
+must add the extraction and matched-negative calibration layers. Existing loss
+and MIA results remain mechanism evidence, not completed extraction evidence.
 
 Status: **exploratory 8x pilot complete; not publish-ready**. Sixteen independent
 Pythia-14M runs establish a strong 8x exposure signal, and a 16-run paired
@@ -15,7 +19,9 @@ engine for **FairBench**, a privacy-aware dataset curation audit framework. The
 [research proposal](manuscript/fairbench_privacy_aware_curation_proposal_v1.md)
 and [Phase 1 design contract](docs/fairbench/phase1_research_definition_v1.md)
 freeze the new question and validity requirements without authorizing
-confirmatory runs.
+confirmatory runs. The
+[extraction-testing literature integration](docs/fairbench/extraction_testing_literature_integration_2026.md)
+records the source-verified endpoint hierarchy and missing capabilities.
 
 ## Architecture
 
@@ -29,6 +35,10 @@ The active system has one evidence path:
 6. deterministic membership-attack bundles;
 7. assignment-level causal analysis;
 8. one canonical results object and generated report.
+
+The Phase 2 target extends this path with corpus-indexed exact matching,
+stochastic attack curves, held-out near-match calibration, cue-resistant
+reconstruction, and adaptive-prompt interfaces.
 
 Persistent stratum identities are opaque and fixed across rerandomization.
 Treatments are assigned with randomized balanced Latin squares. Member and
@@ -110,6 +120,8 @@ python -m stratummia.calibration --study-spec studies/pilot_factorial_v1.json
 - [FairBench privacy-aware curation proposal](manuscript/fairbench_privacy_aware_curation_proposal_v1.md)
 - [FairBench Phase 1 research definition](docs/fairbench/phase1_research_definition_v1.md)
 - [Machine-readable FairBench Phase 1 specification](studies/fairbench_curation_phase1_v1.json)
+- [Extraction-testing literature integration](docs/fairbench/extraction_testing_literature_integration_2026.md)
+- [Machine-readable literature evidence registry](studies/literature_evidence_registry_v1.json)
 - [Phase 1 design](docs/stratummia/phase1_design_foundation.md)
 - [Phase 2 inference](docs/stratummia/phase2_statistical_foundation.md)
 - [Phase 3 raw model evidence](docs/stratummia/phase3_model_evidence_foundation.md)

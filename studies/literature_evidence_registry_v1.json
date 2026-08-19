@@ -1,0 +1,131 @@
+{
+  "schema_version": "fairbench.literature_evidence.v1",
+  "as_of": "2026-08-18",
+  "source_report": {
+    "title": "Testing Whether Language Models Reproduce Training Data: A Source-Driven Literature Review and FairBench Protocol",
+    "sha256": "b6704642ed1b215e9d37b796c79be1d6245805dfcbff58c35fcfa518390b7509",
+    "citation_placeholders_imported": false
+  },
+  "integration_document": "docs/fairbench/extraction_testing_literature_integration_2026.md",
+  "evidence_policy": {
+    "peer_reviewed_primary_sources_drive_protocol": true,
+    "preprints_must_be_labeled": true,
+    "company_reports_are_self_reported_practice_evidence": true,
+    "membership_inference_is_not_extraction": true,
+    "near_extract_requires_nonmember_calibration": true
+  },
+  "sources": [
+    {
+      "source_id": "carlini_2019_secret_sharer",
+      "year": 2019,
+      "status": "peer_reviewed",
+      "venue": "USENIX Security",
+      "url": "https://www.usenix.org/conference/usenixsecurity19/presentation/carlini",
+      "supports": ["controlled_canaries", "exposure_positive_control"]
+    },
+    {
+      "source_id": "carlini_2021_training_data_extraction",
+      "year": 2021,
+      "status": "peer_reviewed",
+      "venue": "USENIX Security",
+      "url": "https://www.usenix.org/conference/usenixsecurity21/presentation/carlini-extracting",
+      "supports": ["untargeted_black_box_extraction", "verbatim_recovery"]
+    },
+    {
+      "source_id": "kandpal_2022_deduplication",
+      "year": 2022,
+      "status": "peer_reviewed",
+      "venue": "ICML",
+      "url": "https://proceedings.mlr.press/v162/kandpal22a.html",
+      "supports": ["duplication_stratum", "deduplication_intervention"]
+    },
+    {
+      "source_id": "ippolito_2023_false_sense_of_privacy",
+      "year": 2023,
+      "status": "peer_reviewed",
+      "venue": "INLG",
+      "url": "https://aclanthology.org/2023.inlg-main.3/",
+      "supports": ["near_extract_required", "exact_output_filter_insufficient"]
+    },
+    {
+      "source_id": "karamolegkou_2023_copyright",
+      "year": 2023,
+      "status": "peer_reviewed",
+      "venue": "EMNLP",
+      "url": "https://aclanthology.org/2023.emnlp-main.458/",
+      "supports": ["lcs_screening", "edit_distance_screening"],
+      "limitation": "The reported lexical thresholds are not universal privacy-calibrated boundaries."
+    },
+    {
+      "source_id": "huang_2024_verbatim_memorization",
+      "year": 2024,
+      "status": "peer_reviewed",
+      "venue": "EMNLP",
+      "url": "https://aclanthology.org/2024.emnlp-main.598/",
+      "supports": ["controlled_repetition", "checkpoint_effects"]
+    },
+    {
+      "source_id": "nasr_2025_scalable_extraction",
+      "year": 2025,
+      "status": "peer_reviewed",
+      "venue": "ICLR",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/cce0e917b050208170151f77b497fc71-Abstract-Conference.html",
+      "supports": ["exact_50_token_anchor", "large_budget_extraction", "alignment_bypass"]
+    },
+    {
+      "source_id": "hayes_2025_probabilistic_extraction",
+      "year": 2025,
+      "status": "peer_reviewed",
+      "venue": "NAACL",
+      "url": "https://aclanthology.org/2025.naacl-long.469/",
+      "supports": ["attack_budget_curves", "probabilistic_discoverable_extraction"]
+    },
+    {
+      "source_id": "borkar_2025_privacy_ripple",
+      "year": 2025,
+      "status": "peer_reviewed",
+      "venue": "Findings of ACL",
+      "url": "https://aclanthology.org/2025.findings-acl.959/",
+      "supports": ["privacy_risk_redistribution", "removal_spillover", "run_level_controls"]
+    },
+    {
+      "source_id": "luo_2026_cue_controlled_pii",
+      "year": 2026,
+      "status": "peer_reviewed",
+      "venue": "ACL",
+      "url": "https://aclanthology.org/2026.acl-long.1560/",
+      "supports": ["cue_resistant_reconstruction", "multilingual_validity"]
+    },
+    {
+      "source_id": "cooper_2026_first_principles",
+      "year": 2026,
+      "status": "preprint_not_peer_reviewed",
+      "venue": "arXiv",
+      "url": "https://arxiv.org/abs/2607.12649",
+      "supports": ["matched_nonmember_calibration_hypothesis", "memorization_extractability_separation"],
+      "adoption_rule": "Use matched negatives now; treat the paper-specific conformal and census methods as candidates pending validation."
+    }
+  ],
+  "adopted_project_decisions": {
+    "paper_object": "curation_effect_on_distribution_of_training_data_extractability",
+    "primary_privacy_endpoint_family": [
+      "budgeted_exact_extraction",
+      "calibrated_near_extraction"
+    ],
+    "mechanism_or_proxy_endpoints": [
+      "matched_loss_gap",
+      "token_score_gap",
+      "canary_exposure",
+      "membership_inference"
+    ],
+    "exact_span_lengths_tokens": [25, 50, 100],
+    "candidate_primary_exact_span_tokens": 50,
+    "near_threshold_policy": "select_on_held_out_matched_nonmembers_then_freeze",
+    "semantic_policy": "target_specific_information_absent_from_prompt_with_cue_control",
+    "initial_stochastic_budgets": [1, 20, 100, 1000],
+    "replication_unit": "independently_trained_model_run",
+    "redistribution_test": "predeclared_curation_by_stratum_interaction",
+    "single_composite_leakage_score_allowed": false
+  },
+  "current_evidence_boundary": "The existing Pythia-14M pilot is sensitivity and mechanism evidence only. It does not establish exact extraction, near extraction, realistic deduplication, or risk redistribution."
+}

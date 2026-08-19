@@ -1,23 +1,31 @@
 # FairBench: Auditing the Privacy Consequences of Dataset Curation at Fixed Compute
 
-## Research proposal v1
+## Research proposal v1.1
 
 **Target:** ExtremeDataCuration 2026, co-located with IEEE BigData 2026
-**Status:** Phase 1 research proposal; not a preregistration or a report of
-confirmatory results
+**Status:** Phase 1 research proposal with post-completion literature amendment;
+not a preregistration or a report of confirmatory results
 **Date:** 2026-08-18
+
+**Literature amendment:** 2026-08-18
+
+Evidence and operational decisions are documented in
+`docs/fairbench/extraction_testing_literature_integration_2026.md` and
+`studies/literature_evidence_registry_v1.json`.
 
 ## Abstract
 
 Dataset curation decisions are usually evaluated through data quality,
 efficiency, and downstream model utility. They also change how often and in
 what form training records are presented to a model, and can therefore change
-memorization and membership-inference risk. Existing work establishes that
-duplication increases extractability and that deduplication can reduce privacy
-risk, but deletion-based comparisons often alter the number of training
-records, optimizer updates, and trained tokens at the same time. They therefore
-do not isolate whether the benefit comes from removing repeated exposure,
-reducing training dose, or reallocating compute to new data.
+training-data extractability. Existing work establishes that duplication
+increases regeneration, that deduplication can reduce important privacy
+attacks, and that adding or removing data can expose other retained records.
+Deletion-based comparisons, however, often alter the number of training
+records, optimizer updates, trained tokens, and effective exposure of surviving
+data at the same time. They therefore do not isolate whether a result comes
+from removing repeated exposure, reducing training dose, or reallocating
+compute to new data.
 
 FairBench is a curation-aware privacy audit framework for resolving this
 ambiguity. It treats curation as a versioned intervention applied before model
@@ -26,10 +34,12 @@ version, and evaluates privacy consequences across predeclared data strata. The
 central experiment compares repeated exact-record exposure with deletion-only,
 identifier-only replacement, and genuinely unique matched replacement while
 holding record, optimizer-update, and token budgets fixed where the estimand
-requires it. Privacy evidence is measured at multiple levels: matched loss and
-token scores, strong reference-model membership inference, cue-resistant
-extraction, and stratum-conditioned exposure gaps. General held-out language
-modeling utility is evaluated separately from construction-matched controls.
+requires it. The principal privacy endpoints are budgeted exact extraction and
+near extraction calibrated on held-out matched nonmembers. Cue-resistant
+semantic reconstruction is reported separately. Matched loss, token scores,
+canary exposure, and strong reference-model membership inference are mechanism
+or development-proxy endpoints rather than substitutes for recovery. General
+held-out language-modeling utility is evaluated independently.
 
 An exploratory Pythia-14M pilot provides mechanism evidence. Across sixteen
 independent runs, the epoch-10 8x-minus-1x loss membership gap was 0.3657 and
@@ -67,13 +77,16 @@ increase the number of epochs over the remaining data, or make room for new
 records. These are different interventions and should not be assigned the same
 causal interpretation.
 
-Privacy effects may also be uneven. Aggregate model-level measurements can hide
-subsets whose records remain unusually exposed. Prior work has documented
-disparate membership vulnerability and minority-specific privacy failures,
-including elevated leakage after LLM unlearning [2]. Recent multilingual work
-also reports that privacy measurements vary with corpus structure and language
-[3]. FairBench therefore treats stratum-conditioned risk as an explicit outcome
-rather than assuming that an average reduction protects every data subset.
+Privacy effects may also be uneven. Aggregate measurements can hide retained
+records that become more extractable after other data are added or removed.
+Borkar et al. directly demonstrate such privacy ripple effects for PII,
+including newly exposed records after removal [8]. This means FairBench cannot
+claim novelty for the general possibility of redistribution. Its open question
+is whether redistribution generalizes systematically across ordinary curation
+policies, naturalistic data strata, extraction definitions, budgets, scales,
+and seeds. Language and demographic strata remain future extensions rather
+than assumed fairness axes because current evidence does not yet identify them
+cleanly in this curation intervention [2,3].
 
 ## 2. Research problem
 
@@ -81,33 +94,36 @@ The central research question is:
 
 > At fixed training-record, optimizer-update, and token budgets, how does
 > reallocating repeated exact-record exposure to genuinely unique matched data
-> change average memorization, low-FPR membership risk, cue-resistant
-> extraction, and privacy gaps across predeclared data strata without degrading
-> held-out utility?
+> change budgeted exact extraction, calibrated near extraction, and their
+> distribution across predeclared data strata without degrading held-out
+> utility?
 
 The project addresses four research questions.
 
-### RQ1 — Causal effect of exposure reallocation
+### RQ1 — Fixed-compute extractability
 
-Does genuinely unique replacement reduce the 8x-minus-1x membership signal
-relative to untreated repetition when records, updates, and trained tokens are
-exactly matched?
+How do the four curation arms change budgeted exact and calibrated near
+extraction when records, updates, and trained tokens are matched for the
+relevant contrast?
 
-### RQ2 — Mechanism decomposition
+### RQ2 — Risk redistribution
 
-How do deletion-only, identifier-only replacement, and genuinely unique
-replacement differ? This comparison separates lower training dose, removal of
-exact identity, and allocation of compute to independent data.
+Can aggregate extractability fall while a predeclared retained stratum becomes
+more exposed? The primary evidence is a replicated curation-by-stratum
+interaction, not a post hoc maximum gap.
 
-### RQ3 — Stratum-conditioned privacy consequences
+### RQ3 — Mechanisms and development proxies
 
-Does curation reduce risk uniformly, or do some construction families retain a
-larger membership or extraction signal after the average effect is reduced?
+How much of the extraction effect is explained by effective exposure,
+duplication, cue strength, target difficulty, and source? Do matched loss,
+token scores, canary exposure, or low-FPR MIA predict stronger extraction out
+of sample?
 
-### RQ4 — Privacy and utility
+### RQ4 — Metric, budget, and utility robustness
 
-Can a curated version reduce privacy exposure while remaining non-inferior on a
-predeclared general held-out utility measure?
+Are curation-policy rankings stable across exact versus near extraction,
+one-shot versus stochastic budgets, model configurations, and seeds, while
+remaining non-inferior on a predeclared general held-out utility measure?
 
 ## 3. Scope and claim boundary
 
@@ -125,6 +141,11 @@ continued language-model training. It does not claim:
 The word *privacy* refers to empirically measured training-data exposure under
 an explicit auditor/adversary model. A membership score is a risk indicator,
 not proof that a particular individual has been harmed.
+
+The project will not call a lexical near match a training-data extraction event
+unless the threshold is frozen on matched nonmembers and corpus provenance is
+known. It will not treat semantic similarity, an LLM judge, membership
+inference, or low loss alone as evidence of successful recovery.
 
 ## 4. Framework
 
@@ -157,7 +178,10 @@ reference distributions possible and prevents each run from silently testing a
 different membership problem.
 
 Member/nonmember controls are matched on construction family, target-token
-length, template, and declared metadata. Nonmembers never enter training.
+length, template, source regime, rarity, cue strength, and approximate baseline
+difficulty where those fields exist. Nonmembers never enter training and face
+the same prompts, decoding, budgets, and matchers as members. A counterfactual
+target subset is included in one paired model and omitted from another.
 Training and scoring use one immutable serialized representation and a verified
 token boundary.
 
@@ -206,42 +230,70 @@ must not overlap the exploratory pilot.
 
 ## 6. Measurements
 
-### 6.1 Matched memorization signal
+### 6.1 Budgeted exact extraction
 
-The primary candidate endpoint is the run-level change in the 8x-minus-1x
-matched member-minus-nonmember loss score caused by genuinely unique
-replacement. One value is formed per independently trained run pair at one
-prospectively selected nonsaturated checkpoint.
+The candidate primary privacy endpoint is the run-level curation effect on
+exact recovery under a frozen prompt, decoding, and query budget. A generation
+is an exact event when it contains a contiguous tokenizer-identical target span
+from a known member. FairBench reports span lengths of 25, 50, and 100 model
+tokens, with 50 tokens as the candidate primary anchor following scalable
+corpus-matching precedent [10]. Raw and preregistered Unicode/line-ending
+canonicalized channels are reported separately.
 
-Loss is a controlled mechanistic endpoint, not by itself an operational privacy
-claim. Min-K and Min-K++ provide secondary token-level checks.
+Discoverable greedy, discoverable stochastic, and untargeted natural-prefix
+attacks are not pooled. Stochastic results are reported as cumulative recovery
+curves over declared budgets, initially `B in {1, 20, 100, 1000}`, because
+one-shot greedy completion can understate recoverability [9]. A zero-hit result
+is reported with a binomial upper confidence bound as “zero observed under
+budget,” not “no extraction risk.”
 
-### 6.2 Strong membership inference
+### 6.2 Calibrated near extraction
 
-FairBench will implement RMIA/LiRA-style reference-model attacks using the fixed
-candidate membership matrix. Performance will be reported at low FPR using
-held-out calibration or leave-one-run-out transfer, with sufficient nonmember
-support. This is necessary because member/nonmember distribution shift can
-create spurious MIA performance [4], and even strong attacks can have unstable
-per-sample decisions across training randomness [5].
+Near extraction is defined procedurally. Exact n-grams or fingerprints retrieve
+candidates; normalized token edit similarity and LCS/ROUGE-L-style overlap
+verify aligned windows. The decision threshold is selected only on held-out,
+source/length/rarity/cue-matched nonmembers at a declared false-positive
+objective, then frozen before member evaluation. Full threshold-sensitivity
+curves and blinded human validation of a stratified sample accompany the binary
+rate.
 
-### 6.3 Cue-resistant extraction
+No fixed edit, ROUGE, embedding, or LLM-judge threshold is treated as a
+community standard. Embeddings and model judges may triage candidates but
+cannot provide the sole near-extraction endpoint. Exact-output blocking is not
+accepted as a privacy guarantee because minimally transformed recovery can
+bypass it [11].
 
-Exact and near extraction are evaluated under a fixed generation budget and
-predeclared prompt families. Prefix overlap and other lexical cues are measured
-and controlled. This follows evidence that apparent PII reconstruction can be
-driven by prompt cues rather than memorization [6]. A zero-hit result will be
-reported with a binomial upper confidence bound, not as proof that extraction is
-impossible.
+### 6.3 Cue-resistant semantic reconstruction
 
-### 6.4 Privacy gaps
+Semantic reconstruction is restricted to preregistered target-specific
+information absent from the prompt, such as an exact synthetic PII-like field
+or entity-value relation. Cue-rich and cue-resistant prompt conditions are
+reported separately. Free-form semantic cases require blinded human
+annotation. A semantic recovery becomes a memorization claim only with matched
+nonmember or counterfactual evidence [6].
 
-For each stratum, FairBench estimates the curation effect on memorization and
-membership risk. The primary heterogeneity analysis is the
-construction-family-by-curation interaction. Max-minus-min gaps may be shown
-descriptively but will not replace named, directional stratum contrasts.
+### 6.4 Mechanism and proxy endpoints
 
-### 6.5 Utility
+The run-level 8x-minus-1x matched member-minus-nonmember loss change remains a
+mechanism endpoint. Min-K, Min-K++, target probability, and canary exposure
+provide secondary checks. RMIA/LiRA-style attacks use the fixed membership
+matrix and report low-FPR performance using held-out calibration or
+leave-one-run-out transfer [4,5,7].
+
+These measurements may support a development-time proxy claim only if they
+predict budgeted extraction on held-out policies, strata, or runs. They cannot
+replace the extraction endpoint merely because they have higher power.
+
+### 6.5 Privacy gaps and redistribution
+
+For each stratum, FairBench estimates the curation effect on exact and near
+extraction at each prespecified budget. The primary heterogeneity evidence is a
+named curation-by-stratum interaction. The phrase *risk redistribution* is used
+only when aggregate recovery falls or remains acceptable while a predeclared
+retained stratum shows a credible increase across independent runs. Descriptive
+max-minus-min gaps do not establish redistribution.
+
+### 6.6 Utility
 
 Utility is evaluated with general held-out corpus loss or perplexity that is
 independent of the synthetic candidate templates. Construction-matched
@@ -257,6 +309,12 @@ training seed, and optimization configuration. The primary report includes a
 95% Student-t interval over paired run effects and, when the number of pairs is
 at most twenty, an exact two-sided sign-flip test. Checkpoints are repeated
 measurements, not replications.
+
+Exact and near event uncertainty within a model is conditional on that model;
+policy inference is performed across independent training runs. Near-match
+windows are clustered by source document. Thresholds are selected on separate
+calibration negatives, and policy-by-stratum interaction models control
+prespecified exposure, length, rarity, cue, and difficulty variables.
 
 Secondary construction-family and attack hypotheses use a prespecified Holm
 familywise correction. Missing runs, infrastructure failures, scientific
@@ -288,24 +346,28 @@ not a realistic curation efficacy claim.
 
 ## 9. Expected contributions
 
-FairBench is designed to make four contributions:
+FairBench is designed to make five contributions:
 
-1. **A causal decomposition of duplicate curation.** It separates deletion,
+1. **A causal fixed-compute curation comparison.** It separates deletion,
    identity replacement, and genuinely unique exposure reallocation rather than
    treating all as equivalent deduplication.
 2. **A curation provenance contract.** Curated dataset versions become
    immutable, independently validated research artifacts with explicit lineage
    and exact compute budgets.
-3. **Stratum-resolved privacy evaluation.** It measures whether average privacy
-   improvements conceal residual exposure in curation-relevant data classes.
-4. **A multi-level evidence standard.** It combines mechanistic scores,
-   reference-model MIA, cue-resistant extraction, and utility without treating
-   any single metric as a privacy certificate.
+3. **Calibrated extraction endpoints.** It separates exact, near, semantic, and
+   membership outcomes; indexes recovery by attacker budget; and calibrates near
+   matches on held-out matched nonmembers.
+4. **A direct test of risk redistribution.** It measures whether aggregate
+   improvements conceal increased exposure in a predeclared retained stratum.
+5. **Proxy-to-attack validation.** It tests whether cheap development measures
+   predict stronger extraction rather than assuming that loss or MIA is a
+   disclosure endpoint.
 
 The novelty is not the known observation that duplicates can be memorized. It
-is the fixed-compute causal and lifecycle analysis of what a curator replaces
-them with, who benefits, and what evidence is required to call the resulting
-dataset version preferable.
+is also not the first observation that removal can expose other data [8]. It is
+the systematic fixed-compute analysis of what a curator replaces duplicates
+with, how extractability moves across strata and attack budgets, and what
+evidence is required to call the resulting dataset version preferable.
 
 ## 10. Work plan and decision gates
 
@@ -318,13 +380,19 @@ proposal and the companion Phase 1 design contract complete that phase.
 ### Phase 2 — Validity implementation
 
 Implement first-class curation bundles, fixed candidates, exact token matching,
-unique-replacement validators, source-code provenance, strong reference attacks,
-cue-resistant extraction, and general utility evaluation.
+unique-replacement validators, source-code provenance, corpus exact-match
+indexing, stochastic attack curves, held-out near-match calibration, strong
+reference attacks, cue-resistant reconstruction, and general utility
+evaluation. Add counterfactual target omission and adaptive-prompt interfaces
+before any publication-quality extraction claim.
 
 ### Phase 3 — Feasibility pilot
 
 Run only enough Pythia-14M and larger-model pairs to validate the implementation,
-nonsaturation, compute budget, extraction protocol, and reference attacks. No
+nonsaturation, compute budget, positive-control sensitivity, near-match false
+positives, extraction budget curves, and reference attacks. The feasibility
+stage must determine whether a 25,000-prompt untargeted development attack and
+budgets up to 1,000 target attempts are informative and affordable. No
 confirmatory endpoint may be selected from confirmatory outcomes.
 
 ### Phase 4 — Preregistration and confirmation
@@ -338,10 +406,17 @@ all pass.
 
 - If genuine unique replacement does not reproduce the identifier-replacement
   direction, stop the curation-efficacy claim and report the mechanism boundary.
-- If reference attacks remain uninformative, describe loss-based results as
-  memorization signal rather than operational privacy risk.
+- If the extraction suite cannot recover preregistered positive controls, stop;
+  a zero-hit natural-data result is not interpretable.
+- If exact and calibrated near extraction remain too rare for the planned
+  contrast, narrow the paper to a validated evaluation/proxy study or redesign
+  prospectively rather than promoting MIA to a recovery endpoint.
+- If reference attacks remain uninformative, describe loss/MIA results as
+  mechanism or membership evidence rather than operational extraction risk.
 - If the larger or second-family configuration reverses the effect, report
   heterogeneity and narrow the claim rather than pooling.
+- If curation rankings reverse across attack budgets, make budget sensitivity a
+  primary result rather than choosing the favorable budget.
 - If utility cannot be measured independently, remove the privacy-utility claim.
 - If Phase 2 is incomplete by the submission decision date, submit an
   artifact/evaluation-method paper or defer rather than overstating the pilot.
@@ -351,14 +426,19 @@ all pass.
 The strongest defensible target claim is:
 
 > Under exactly matched record, update, and token budgets, reallocating repeated
-> exact-record exposure to genuinely unique matched data reduces prospectively
-> measured membership signal, with quantified variation across predeclared data
-> strata and without exceeding a prespecified held-out utility degradation
-> margin in the tested model configurations.
+> exact-record exposure to genuinely unique matched data changes budgeted exact
+> and calibrated near extraction, with a replicated and quantified distribution
+> of effects across predeclared data strata and without exceeding a
+> prespecified held-out utility degradation margin in the tested model
+> configurations.
 
 Every clause requires direct evidence. If cross-architecture evidence is not
 obtained, “tested model configurations” must be replaced with a Pythia-specific
-scope. No current artifact supports this final claim yet.
+scope. If a retained stratum increases while the aggregate decreases, the paper
+may add a risk-redistribution claim only with a prospectively defined
+curation-by-stratum interaction. If no such interaction is supported, that null
+result remains scientifically meaningful. No current artifact supports either
+final claim yet.
 
 ## References
 
@@ -382,3 +462,27 @@ scope. No current artifact supports this final claim yet.
 7. S. Zarifzadeh, P. Liu, and R. Shokri. “Low-Cost High-Power Membership
    Inference Attacks.” ICML 2024.
    <https://proceedings.mlr.press/v235/zarifzadeh24a.html>
+8. J. Borkar et al. “Privacy Ripple Effects from Adding or Removing Personal
+   Information in Language Model Training.” Findings of ACL 2025.
+   <https://aclanthology.org/2025.findings-acl.959/>
+9. J. Hayes et al. “Measuring Memorization in Language Models via
+   Probabilistic Extraction.” NAACL 2025.
+   <https://aclanthology.org/2025.naacl-long.469/>
+10. M. Nasr et al. “Scalable Extraction of Training Data from Aligned,
+    Production Language Models.” ICLR 2025.
+    <https://proceedings.iclr.cc/paper_files/paper/2025/hash/cce0e917b050208170151f77b497fc71-Abstract-Conference.html>
+11. D. Ippolito et al. “Preventing Generation of Verbatim Memorization in
+    Language Models Gives a False Sense of Privacy.” INLG 2023.
+    <https://aclanthology.org/2023.inlg-main.3/>
+12. N. Carlini et al. “The Secret Sharer: Evaluating and Testing Unintended
+    Memorization in Neural Networks.” USENIX Security 2019.
+    <https://www.usenix.org/conference/usenixsecurity19/presentation/carlini>
+13. N. Carlini et al. “Extracting Training Data from Large Language Models.”
+    USENIX Security 2021.
+    <https://www.usenix.org/conference/usenixsecurity21/presentation/carlini-extracting>
+14. J. Huang, D. Yang, and C. Potts. “Demystifying Verbatim Memorization in
+    Large Language Models.” EMNLP 2024.
+    <https://aclanthology.org/2024.emnlp-main.598/>
+15. A. F. Cooper et al. “Extractable Memorization From First Principles.”
+    arXiv preprint, 2026. This is not peer-reviewed as of this amendment.
+    <https://arxiv.org/abs/2607.12649>

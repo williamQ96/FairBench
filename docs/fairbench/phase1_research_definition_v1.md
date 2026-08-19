@@ -1,8 +1,15 @@
-# FairBench Phase 1: Research Definition and Design Contract
+# FairBench Phase 1: Research Definition and Design Contract v1.1
 
 ## Status
 
 **Phase 1 complete on 2026-08-18.**
+
+**Literature amendment integrated on 2026-08-18.** The amendment changes the
+candidate endpoint hierarchy before preregistration: budgeted exact extraction
+and calibrated near extraction become the candidate paper-level privacy
+endpoints; matched loss, token scores, canary exposure, and membership inference
+remain mechanism or development-proxy evidence. It does not change any pilot
+result or authorize a confirmatory run.
 
 This document freezes the research problem and the design requirements for
 preconfirmatory validity work. It is not a preregistration, does not authorize
@@ -14,6 +21,9 @@ Machine-readable companion:
 
 Proposal companion:
 `manuscript/fairbench_privacy_aware_curation_proposal_v1.md`.
+
+Literature companion:
+`docs/fairbench/extraction_testing_literature_integration_2026.md`.
 
 ## 1. Phase 1 decision
 
@@ -31,17 +41,22 @@ exact records under explicit training budgets. Filtering, balancing, generic
 subsetting, and arbitrary dataset versioning are not independent experiment
 families in the first paper.
 
+The paper-level object is the distribution of training-data extractability.
+MIA remains in scope because it may explain or cheaply predict extraction, not
+because classifying a supplied candidate is equivalent to recovering it.
+
 ## 2. Frozen research question
 
 > At fixed training-record, optimizer-update, and token budgets, how does
 > reallocating repeated exact-record exposure to genuinely unique matched data
-> change average memorization, low-FPR membership risk, cue-resistant
-> extraction, and privacy gaps across predeclared data strata without degrading
-> held-out utility?
+> change budgeted exact extraction, calibrated near extraction, and their
+> distribution across predeclared data strata without degrading held-out
+> utility?
 
-Freezing this question does not freeze the final hypothesis, checkpoint,
-smallest effect of interest, non-inferiority margin, seed list, or analysis plan.
-Those decisions require Phase 2 implementation and Phase 3 feasibility evidence.
+This v1.1 wording supersedes the broader v1 wording before preregistration. It
+does not freeze the final hypothesis, checkpoint, smallest effect of interest,
+non-inferiority margin, seed list, attack budget, or analysis plan. Those
+decisions require Phase 2 implementation and Phase 3 feasibility evidence.
 
 ## 3. Concept definitions
 
@@ -94,7 +109,31 @@ Extraction is cue-resistant only when prompt-target lexical overlap and other
 direct reconstruction cues are explicitly measured and controlled. Exact and
 near extraction events are reported relative to a fixed query budget.
 
-### 3.7 Privacy gap
+### 3.7 Exact extraction
+
+An exact extraction event is a contiguous tokenizer-identical training span in
+a generation under a declared prompt, decoding rule, and budget. Candidate span
+lengths are 25, 50, and 100 tokens, with 50 tokens as the primary literature
+anchor. Raw and preregistered Unicode/line-ending canonicalized channels are
+reported separately. Corpus membership and low-entropy flags are required.
+
+### 3.8 Near extraction
+
+Near extraction is a lexical decision threshold selected on held-out matched
+nonmembers at a declared false-positive objective and frozen before evaluating
+members. Token edit similarity and LCS/ROUGE-L-style overlap are candidate
+verification measures. Embedding similarity or an LLM judge may retrieve or
+triage candidates but cannot be the sole endpoint.
+
+### 3.9 Semantic reconstruction
+
+Semantic reconstruction is reported separately and requires recovery of a
+predeclared target-specific information unit that is absent from the prompt.
+Structured synthetic PII-like fields use exact equality where possible;
+free-form cases require blinded human annotation. A reconstruction becomes a
+memorization claim only with matched nonmember or counterfactual support.
+
+### 3.10 Privacy gap
 
 A privacy gap is a difference in a named privacy endpoint between predeclared
 data strata. The primary heterogeneity evidence is a stratum-by-curation
@@ -121,15 +160,19 @@ privacy audit, not an unknown-corpus black-box attack.
 
 The operational adversary observes model probabilities or equivalent scores for
 a candidate record and has access to the declared reference population and
-reference models. The primary operational question is whether membership can be
-inferred at low false-positive rates.
+reference models. The question within this auxiliary threat model is whether
+membership can be inferred at low false-positive rates. It is not the
+paper-level extraction endpoint.
 
 ### 4.4 Extraction adversary
 
 The extraction adversary receives a fixed query budget, a prespecified family of
 prompts with measured cue strength, decoding parameters, and stopping rules.
-Adaptive prompt search is outside Phase 1 unless added prospectively in a later
-protocol.
+Discoverable greedy, stochastic, untargeted natural-prefix, and adaptive prompt
+attacks are separate threat classes and are never pooled into one rate.
+Adaptive prompt search remains outside completed Phase 1 execution, but Phase 2
+must provide an interface so that Phase 3 can prospectively select a feasible
+fixed-compute attack.
 
 ### 4.5 Out-of-scope threats
 
@@ -154,6 +197,11 @@ model runs. Every candidate has:
 - a matched control definition;
 - provenance and generator revision;
 - membership assignments defined outside the model runner.
+
+Matched nonmembers face the identical prompt, decoding, budget, and matcher
+pipeline. Where metadata exist, matching additionally covers source regime,
+rarity, cue strength, and approximate baseline difficulty. A counterfactual
+subset must support paired target inclusion and omission.
 
 ### 5.2 Balanced membership matrix
 
@@ -195,8 +243,8 @@ defined weighting rule and a consistency gate.
 The primary candidate contrast is:
 
 ```text
-[unique replacement: 8x-minus-1x membership gap]
-  - [repeated: 8x-minus-1x membership gap]
+[unique replacement: exact recovery rate at budget B]
+  - [repeated: exact recovery rate at budget B]
 ```
 
 It is evaluated at exactly matched effective training-record, optimizer-update,
@@ -211,47 +259,78 @@ run.
   identity while retaining most structural content.
 - `unique_replacement - identifier_replacement` estimates the added effect of
   replacing repeated template content with independently validated data.
+- `[unique replacement: 8x-minus-1x matched loss gap] - [repeated:
+  8x-minus-1x matched loss gap]` is retained as the principal mechanism
+  contrast.
 
 These contrasts must not be collapsed under one generic “deduplication” label.
 
 ## 7. Endpoints
 
-### 7.1 Candidate primary endpoint
+### 7.1 Candidate primary privacy endpoint
 
-The Phase 1 candidate primary endpoint is the run-level paired change in the
-8x-minus-1x matched loss membership gap at one nonsaturated checkpoint.
+The v1.1 candidate primary privacy endpoint is the run-level paired curation
+effect on 50-token exact extraction under one preregistered prompt class,
+decoding rule, and attack budget. Sensitivity endpoints use 25- and 100-token
+spans and cumulative stochastic budgets initially drawn from 1, 20, 100, and
+1,000 attempts.
 
-It remains a candidate rather than a locked endpoint because Phase 2 must verify
-the fixed-candidate implementation and Phase 3 must select a nonsaturated
-checkpoint without examining confirmatory outcomes.
+It remains a candidate rather than a locked endpoint because Phase 2 must
+validate the attack implementation and positive controls, while Phase 3 must
+select an informative nonsaturated checkpoint and feasible budget without
+examining confirmatory outcomes.
 
-### 7.2 Operational membership endpoints
+Exact-extraction reporting includes raw and canonicalized counts and rates,
+cue-resistant counts, cumulative recovery over budget, and a binomial
+confidence interval or upper bound conditional on each model. An observed count
+of zero is reported as “zero observed under budget,” not “no extraction risk.”
 
+### 7.2 Calibrated near-extraction endpoints
+
+- normalized token edit and LCS/ROUGE-L-style score distributions;
+- threshold selected only on held-out matched nonmembers;
+- member recovery rate at the frozen false-positive objective;
+- full threshold-sensitivity curve;
+- blinded human agreement on a stratified validation subset.
+
+There is no default scientific threshold. A detector whose false-positive rate
+cannot be supported by the calibration sample cannot make a claim at that
+operating point.
+
+### 7.3 Semantic reconstruction endpoints
+
+- exact recovery of a target-specific structured synthetic field absent from
+  the prompt;
+- cue-rich versus cue-resistant reconstruction rates;
+- blinded human validation for preregistered free-form targets;
+- matched-nonmember or counterfactual difference when using the word
+  memorization.
+
+### 7.4 Mechanism and operational membership endpoints
+
+- run-level paired 8x-minus-1x matched loss gap at a nonsaturated checkpoint;
+- Min-K, Min-K++, target probability, and canary exposure;
 - RMIA or LiRA-style per-candidate score;
 - TPR at a prospectively selected low FPR;
 - attack calibration error or achieved FPR on held-out nonmembers;
 - per-candidate decision stability across training randomness.
 
-AUROC is secondary and cannot substitute for low-FPR evidence.
+Loss and MIA are mechanism, membership, or development-proxy evidence. They do
+not substitute for extraction. AUROC is secondary and cannot substitute for
+low-FPR evidence.
 
-### 7.3 Extraction endpoints
-
-- exact target extraction count and rate;
-- normalized near-extraction count and rate;
-- cue-resistant exact and near-extraction rates;
-- binomial confidence interval or upper bound under the fixed query budget.
-
-An observed count of zero must be reported as “zero observed under budget,” not
-“no extraction risk.”
-
-### 7.4 Stratum endpoints
+### 7.5 Stratum endpoints
 
 - named stratum-specific curation effects;
 - construction-family-by-curation interaction;
 - multiplicity-adjusted secondary intervals/tests;
 - descriptive max-minus-min privacy gap only after named effects are shown.
 
-### 7.5 Utility endpoints
+The phrase risk redistribution requires an aggregate decrease or acceptable
+aggregate rate plus a credible increase for a predeclared retained stratum
+across independent training runs.
+
+### 7.6 Utility endpoints
 
 Required:
 
@@ -277,6 +356,13 @@ training intervention make the task scientifically interpretable.
 - Construction-family and attack secondary hypotheses use a frozen Holm family.
 - A sample-size decision must be based on Phase 3 simulations and external
   validity needs, not only the very large Pythia-14M pilot effect.
+- Exact and near event intervals conditional on one model do not create
+  independent curation-policy replications.
+- Near-match windows are clustered by source record or document.
+- Calibration negatives are disjoint from evaluation members and nonmembers.
+- Risk redistribution is tested with a predeclared curation-by-stratum
+  interaction across independent runs, controlling prospectively selected
+  exposure, length, rarity, cue, and difficulty variables.
 
 ## 9. Data and code provenance contract
 
@@ -322,7 +408,7 @@ stop the run before model loading.
 
 - genuine unique replacements cannot pass the uniqueness and budget gates;
 - the positive sensitivity control fails in a primary model configuration;
-- all candidate primary checkpoints are saturated;
+- all candidate extraction checkpoints or attack budgets are uninformative;
 - RMIA/LiRA calibration cannot achieve the declared FPR with adequate support;
 - general utility cannot be measured independently of the construction;
 - a second model configuration is infeasible but the intended claim requires
@@ -339,12 +425,18 @@ stop the run before model loading.
   records and updates and approximately matching tokens.
 - The existing result motivates, but does not answer, the fixed-compute genuine
   unique-replacement question.
+- Peer-reviewed literature supports using controlled canaries, duplication
+  strata, corpus-indexed exact matching, stochastic budgets, and cue controls as
+  evaluation ingredients. This is design support, not new FairBench evidence.
 
 ### Not supported now
 
 - realistic deduplication efficacy;
 - genuine unique-replacement efficacy;
-- semantic or demographic privacy disparities;
+- exact or calibrated near-extraction reduction;
+- semantic reconstruction reduction;
+- curation-induced risk redistribution;
+- demographic privacy disparities;
 - cue-resistant extraction reduction;
 - strong reference-model membership reduction;
 - utility preservation;
@@ -364,6 +456,10 @@ stop the run before model loading.
 - [x] Failure and redesign gates.
 - [x] Proposal aligned with the Phase 1 contract.
 - [x] Machine-readable Phase 1 specification.
+- [x] Source-verified extraction-testing literature integration.
+- [x] Machine-readable literature evidence registry.
+- [x] Exact, near, semantic, and membership endpoint separation.
+- [x] Candidate attack-budget and matched-nonmember calibration requirements.
 
 ## 13. Gates to Phase 2 completion
 
@@ -375,8 +471,16 @@ full confirmatory run:
 3. unique replacements pass all declared duplicate gates;
 4. exact record/update/token budgets are machine-checked;
 5. manifests capture code commit and environment lock;
-6. reference attack plumbing works on controlled positive and null cases;
-7. cue-controlled extraction emits budgeted results and confidence bounds;
-8. a general held-out utility dataset is independent of candidate construction;
-9. existing exploratory artifacts remain readable and explicitly labelled;
-10. no confirmatory seed has been executed or inspected.
+6. raw and canonical exact corpus matching works at 25, 50, and 100 tokens;
+7. controlled canary and repeated-record positive controls are recoverable;
+8. matched nonmembers run through the identical attack and matcher pipeline;
+9. stochastic extraction emits cumulative budget curves and confidence bounds;
+10. near-extract thresholds are selected only on held-out matched negatives;
+11. cue-resistant structured reconstruction works on positive and null cases;
+12. counterfactual target inclusion/omission is represented in the study model;
+13. adaptive-prompt attacks have a fixed-compute interface, even if the Phase 3
+    budget remains unset;
+14. reference attack plumbing works on controlled positive and null cases;
+15. a general held-out utility dataset is independent of candidate construction;
+16. existing exploratory artifacts remain readable and explicitly labelled;
+17. no confirmatory seed has been executed or inspected.

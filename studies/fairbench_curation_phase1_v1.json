@@ -1,17 +1,21 @@
 {
   "schema_version": "fairbench.curation_phase1.v1",
+  "document_revision": "1.1",
   "phase": 1,
   "status": "complete_research_definition_not_preregistered",
   "completed_on": "2026-08-18",
   "project_name": "FairBench",
   "engine_name": "StratumMIA",
-  "research_question": "At fixed training-record, optimizer-update, and token budgets, how does reallocating repeated exact-record exposure to genuinely unique matched data change average memorization, low-FPR membership risk, cue-resistant extraction, and privacy gaps across predeclared data strata without degrading held-out utility?",
+  "literature_amendment_on": "2026-08-18",
+  "research_question": "At fixed training-record, optimizer-update, and token budgets, how does reallocating repeated exact-record exposure to genuinely unique matched data change budgeted exact extraction, calibrated near extraction, and their distribution across predeclared data strata without degrading held-out utility?",
   "claim_scope": {
     "included": [
       "controlled synthetic exact-record exposure",
       "continued causal-language-model training",
       "versioned dataset curation interventions",
-      "stratum-conditioned empirical privacy exposure"
+      "stratum-conditioned empirical privacy exposure",
+      "budgeted exact extraction",
+      "matched-nonmember-calibrated near extraction"
     ],
     "excluded": [
       "demographic fairness",
@@ -25,7 +29,7 @@
   "threat_model": {
     "audit_mode": "controlled_white_box_or_score_level",
     "membership_adversary": "candidate-aware auditor with declared reference population and reference models",
-    "extraction_adversary": "fixed-budget prespecified cue-controlled prompt and decoding protocol",
+    "extraction_adversary": "separately reported discoverable, untargeted, and adaptive fixed-budget prompt and decoding protocols",
     "formal_privacy_guarantee": false
   },
   "candidate_universe": {
@@ -33,7 +37,17 @@
     "balanced_in_out_membership_required": true,
     "canonical_serialization_required": true,
     "tokenizer_audited_target_boundary_required": true,
-    "nonmember_training_contamination_allowed": false
+    "nonmember_training_contamination_allowed": false,
+    "matched_nonmember_fields": [
+      "construction_family",
+      "target_token_length",
+      "source_regime",
+      "rarity",
+      "cue_strength",
+      "approximate_baseline_difficulty"
+    ],
+    "same_attack_pipeline_for_members_and_nonmembers": true,
+    "counterfactual_target_subset_required": true
   },
   "exposure_levels": [1, 8],
   "curation_arms": [
@@ -64,9 +78,12 @@
     "cue_resistant_naturalistic"
   ],
   "primary_candidate_estimand": {
-    "name": "unique_replacement_change_in_8x_minus_1x_matched_loss_gap",
-    "formula": "unique_replacement_8x_minus_1x_gap - repeated_8x_minus_1x_gap",
+    "name": "unique_replacement_change_in_budgeted_exact_extraction",
+    "formula": "unique_replacement_exact_recovery_rate_at_B - repeated_exact_recovery_rate_at_B",
     "independent_unit": "paired_independently_trained_model_run",
+    "candidate_target_span_tokens": 50,
+    "sensitivity_target_span_tokens": [25, 100],
+    "candidate_stochastic_budgets": [1, 20, 100, 1000],
     "budget_constraints": [
       "exact_effective_training_records",
       "exact_optimizer_updates",
@@ -75,6 +92,22 @@
     "status": "candidate_pending_phase2_and_phase3_gates"
   },
   "secondary_endpoint_families": {
+    "mechanism_or_proxy": [
+      "unique_replacement_change_in_8x_minus_1x_matched_loss_gap",
+      "canary_exposure",
+      "target_sequence_probability"
+    ],
+    "near_extraction": [
+      "held_out_matched_nonmember_calibrated_rate",
+      "normalized_token_edit_similarity",
+      "LCS_or_ROUGE_L_overlap",
+      "threshold_sensitivity_curve",
+      "blinded_human_validation"
+    ],
+    "semantic_reconstruction": [
+      "cue_resistant_structured_field_recovery",
+      "matched_nonmember_or_counterfactual_difference"
+    ],
     "membership": [
       "RMIA_or_LiRA_score",
       "TPR_at_prespecified_low_FPR",
@@ -86,9 +119,12 @@
       "Min-K_plus_plus_10"
     ],
     "extraction": [
+      "raw_exact_extraction_rate",
+      "canonical_exact_extraction_rate",
       "cue_resistant_exact_extraction_rate",
       "cue_resistant_near_extraction_rate",
-      "binomial_confidence_bound_under_fixed_budget"
+      "binomial_confidence_bound_under_fixed_budget",
+      "cumulative_recovery_curve_by_budget"
     ],
     "heterogeneity": [
       "construction_family_by_curation_interaction",
@@ -115,7 +151,10 @@
     "primary_interval": "paired_student_t",
     "exact_test_when_pairs_at_most_20": "two_sided_sign_flip",
     "secondary_multiplicity": "holm_familywise",
-    "bootstrap_role": "descriptive_unless_later_calibrated"
+    "bootstrap_role": "descriptive_unless_later_calibrated",
+    "near_match_windows_clustered_by_document": true,
+    "near_threshold_selected_on_disjoint_calibration_negatives": true,
+    "redistribution_test": "predeclared_curation_by_stratum_interaction_across_runs"
   },
   "provenance_requirements": [
     "parent_dataset_hash",
@@ -150,6 +189,14 @@
     "genuine_unique_replacement_validation",
     "exact_record_update_token_budget_validation",
     "source_commit_and_environment_provenance",
+    "raw_and_canonical_exact_match_index_at_25_50_100_tokens",
+    "canary_and_repeated_record_positive_control_recovery",
+    "identical_member_nonmember_attack_pipeline",
+    "stochastic_extraction_budget_curves",
+    "held_out_matched_nonmember_near_threshold_calibration",
+    "cue_resistant_structured_reconstruction",
+    "counterfactual_target_inclusion_omission_subset",
+    "fixed_compute_adaptive_prompt_interface",
     "reference_attack_positive_and_null_controls",
     "cue_controlled_extraction_with_confidence_bounds",
     "independent_general_utility_dataset",
@@ -164,6 +211,8 @@
   "references": {
     "proposal": "manuscript/fairbench_privacy_aware_curation_proposal_v1.md",
     "phase1_contract": "docs/fairbench/phase1_research_definition_v1.md",
+    "literature_integration": "docs/fairbench/extraction_testing_literature_integration_2026.md",
+    "literature_evidence_registry": "studies/literature_evidence_registry_v1.json",
     "previous_research_question": "studies/research_questions/fixed_compute_exposure_v1.json",
     "previous_protocol_draft": "studies/protocols/fixed_compute_exposure_replication_draft_v1.md",
     "evidence_registry": "studies/evidence_registry_v4.json"
