@@ -133,3 +133,49 @@ Every entry uses these fields:
   universe, membership/calibration matrix, and pinned tokenizer/model contract.
 - **Git context:** branch `codex/fairbench-curation-separation`; implementation,
   roadmap, and initial log commit `869e028`.
+
+### RDL-2026-08-19-02 — Frozen development candidate universe
+
+- **Stage:** Phase 2 / real development data contracts
+- **Type:** implementation + failure correction + gate
+- **Question:** Can FairBench freeze a concrete three-family candidate,
+  membership, calibration, utility, and replacement universe before any model
+  is trained, with enough negative support and without target leakage caused by
+  its own templates?
+- **Decision / action:** Pinned the Pythia-14M tokenizer and development model
+  contract to revision `cf967c0a9a04383db6f7b1108d86b2962634b4ac`.
+  Added a deterministic tokenizer-aware builder, strict semantic bundle reader,
+  immutable writer, balanced four-arm membership matrix, 300 held-out
+  calibration nonmembers, independent utility/replacement reservations, and
+  canary, repeated-record, and counterfactual reservations. Initial audit found
+  that repeated `context` padding created low-entropy shared target spans; the
+  artifact was discarded and rebuilt with record-specific deterministic filler
+  plus explicit low-entropy, prompt-target cue-overlap, sequence-length, and
+  cross-record 25/50/100-token collision gates.
+- **Evidence:** `src/stratummia/candidate_universe.py`;
+  `studies/candidate_universe/fairbench_phase2_development_v1.json`;
+  `studies/candidate_universes/fairbench_phase2_development_v1/`;
+  `docs/fairbench/candidate_universe_development_v1.md`; candidate-universe
+  unit and fault-injection tests; strict reload using the pinned real tokenizer.
+- **Result:** The immutable development bundle contains 72 evaluation
+  candidates in 36 matched pairs, 1,152 membership assignments, 300 calibration
+  nonmembers, 96 utility reservations, and 384 replacement-pool records. All
+  ten semantic gates pass, including zero shared exact target spans at 25, 50,
+  and 100 tokenizer IDs. The full active suite passes 88 tests. Construction
+  loaded a tokenizer only; no model weights or model seed were executed.
+- **Claim impact:** FairBench now has a concrete, balanced, tokenizer-audited
+  development universe suitable as the immutable parent of Phase 2.5 curation
+  arms. It remains synthetic exploratory infrastructure and supports no claim
+  about memorization, extraction, privacy gaps, curation effects, or utility.
+- **Open risks:** The checked artifact records `source_dirty=true`; replacement
+  pools have not passed a production embedding gate; utility records are
+  reservations without a non-inferiority margin; no curation arm has been
+  trained; real positive/null recovery and generation accounting remain absent.
+- **Next authorized work:** Materialize all four development curation arms from
+  this exact universe, starting with the repeated versus unique-replacement
+  end-to-end path; execute and pin real embedding evidence; freeze retained,
+  removed, introduced, duplicate-cluster, and budget ledgers. Do not run
+  confirmation.
+- **Git context:** branch `codex/fairbench-curation-separation`; implementation,
+  bundle, proposal, and roadmap milestone commit
+  `5462a21b440af149e6c2fdcbb51e635daee3e72a`.
