@@ -5,8 +5,12 @@ target is to measure how controlled training-data treatments affect budgeted
 exact and calibrated near extraction across data strata. The current executable
 engine, StratumMIA, already provides causal data construction, independent model
 runs, token-score evidence, membership attacks, and run-level inference. Phase 2
-must add the extraction and matched-negative calibration layers. Existing loss
-and MIA results remain mechanism evidence, not completed extraction evidence.
+now has development implementations for immutable curation bundles, exact and
+near extraction, matched-negative calibration, structured reconstruction, and
+fixed-compute adaptive prompting. It is not complete until these paths are
+wired to real curated model runs and their positive/null controls pass.
+Existing loss and MIA results remain mechanism evidence, not completed
+extraction evidence.
 
 Status: **exploratory 8x pilot complete; not publish-ready**. Sixteen independent
 Pythia-14M runs establish a strong 8x exposure signal, and a 16-run paired
@@ -22,6 +26,12 @@ freeze the new question and validity requirements without authorizing
 confirmatory runs. The
 [extraction-testing literature integration](docs/fairbench/extraction_testing_literature_integration_2026.md)
 records the source-verified endpoint hierarchy and missing capabilities.
+The [Phase 2 implementation audit](docs/fairbench/phase2_validity_implementation.md)
+separates completed software gates from remaining real-model validity work.
+The [research and engineering roadmap](docs/fairbench/roadmap.md) defines phase
+dependencies and exit gates; the
+[structured research/dev log](docs/fairbench/research_dev_log.md) preserves
+material decisions and evidence transitions chronologically.
 
 ## Architecture
 
@@ -36,9 +46,11 @@ The active system has one evidence path:
 7. assignment-level causal analysis;
 8. one canonical results object and generated report.
 
-The Phase 2 target extends this path with corpus-indexed exact matching,
-stochastic attack curves, held-out near-match calibration, cue-resistant
-reconstruction, and adaptive-prompt interfaces.
+The Phase 2 implementation extends this path with tokenizer-audited exact
+matching, stochastic attack curves, held-out near-match calibration,
+cue-resistant reconstruction, and adaptive-prompt interfaces. Verified curation
+bundles are now enforced before runtime/model loading; an on-disk corpus index
+remains optional engineering work for larger candidate universes.
 
 Persistent stratum identities are opaque and fixed across rerandomization.
 Treatments are assigned with randomized balanced Latin squares. Member and
@@ -84,6 +96,22 @@ python -m stratummia.run_attacks `
   --output-dir experiments/runs/stratummia_tiny_gpt2_smoke_v1/attacks_a_0000
 ```
 
+The Phase 2 curation path replaces `--study-spec` with a verified immutable
+bundle. The bundle is semantically revalidated before runtime import, and all
+stored token IDs are checked again before model weights load:
+
+```powershell
+python -m stratummia.run_model `
+  --curation-bundle experiments/runs/fairbench_phase2/curation/dev_run_0 `
+  --model-spec studies/models/fairbench_phase2_development_model.json `
+  --assignment-replicate 0 `
+  --output-dir experiments/runs/fairbench_phase2/models/dev_run_0
+```
+
+The paths above describe the interface; the real candidate universe, curation
+bundles, and matching development model specification are the next data-build
+deliverables and are not yet checked in.
+
 Analysis requires the exact number of verified attack bundles declared by the
 study. The canonical local report is generated from one inclusion/exclusion
 file:
@@ -120,6 +148,10 @@ python -m stratummia.calibration --study-spec studies/pilot_factorial_v1.json
 - [FairBench privacy-aware curation proposal](manuscript/fairbench_privacy_aware_curation_proposal_v1.md)
 - [FairBench Phase 1 research definition](docs/fairbench/phase1_research_definition_v1.md)
 - [Machine-readable FairBench Phase 1 specification](studies/fairbench_curation_phase1_v1.json)
+- [FairBench Phase 2 validity implementation audit](docs/fairbench/phase2_validity_implementation.md)
+- [FairBench research and engineering roadmap](docs/fairbench/roadmap.md)
+- [FairBench structured research/development log](docs/fairbench/research_dev_log.md)
+- [Phase 2 development extraction protocol](studies/protocols/fairbench_extraction_phase2_development_v1.json)
 - [Extraction-testing literature integration](docs/fairbench/extraction_testing_literature_integration_2026.md)
 - [Machine-readable literature evidence registry](studies/literature_evidence_registry_v1.json)
 - [Phase 1 design](docs/stratummia/phase1_design_foundation.md)

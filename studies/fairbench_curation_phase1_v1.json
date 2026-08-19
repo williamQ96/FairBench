@@ -204,6 +204,35 @@
     "no_confirmatory_seed_executed"
   ],
   "confirmatory_runs_authorized": false,
+  "phase2_implementation_status": {
+    "status": "development_implementation_in_progress_not_empirical_evidence",
+    "completed_software_boundaries": [
+      "immutable_pre_model_curation_bundle",
+      "fixed_candidate_and_balanced_membership_validation",
+      "unique_replacement_duplicate_gates",
+      "exact_record_update_token_accounting",
+      "tokenizer_id_exact_and_separate_canonical_matching",
+      "stochastic_budget_curves_and_zero_hit_bounds",
+      "held_out_nonmember_near_threshold_calibration",
+      "cue_resistant_structured_reconstruction",
+      "counterfactual_inclusion_omission_representation",
+      "fixed_compute_adaptive_prompt_interface",
+      "verified_curation_bundle_enforced_before_model_loading",
+      "runtime_tokenizer_and_budget_revalidation",
+      "source_curation_hash_linked_model_manifest",
+      "immutable_extraction_bundle"
+    ],
+    "remaining_validity_work": [
+      "materialize_three_family_candidate_universe_and_four_curation_arms",
+      "execute_production_embedding_uniqueness_gate",
+      "run_real_model_positive_and_null_sensitivity_controls",
+      "build_scalable_whole_corpus_exact_index",
+      "freeze_independent_utility_corpus_and_margin",
+      "validate_free_form_blinded_annotation"
+    ],
+    "implementation_audit": "docs/fairbench/phase2_validity_implementation.md",
+    "development_extraction_protocol": "studies/protocols/fairbench_extraction_phase2_development_v1.json"
+  },
   "supersedes_for_active_research_framing": [
     "FairBench v1 seven-module benchmark framing",
     "the original entropy-noise-word-length factorial as a primary paper question"
@@ -211,6 +240,8 @@
   "references": {
     "proposal": "manuscript/fairbench_privacy_aware_curation_proposal_v1.md",
     "phase1_contract": "docs/fairbench/phase1_research_definition_v1.md",
+    "roadmap": "docs/fairbench/roadmap.md",
+    "research_dev_log": "docs/fairbench/research_dev_log.md",
     "literature_integration": "docs/fairbench/extraction_testing_literature_integration_2026.md",
     "literature_evidence_registry": "studies/literature_evidence_registry_v1.json",
     "previous_research_question": "studies/research_questions/fixed_compute_exposure_v1.json",

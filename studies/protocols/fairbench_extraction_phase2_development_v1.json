@@ -1,0 +1,30 @@
+{
+  "canonicalization": "unicode_nfkc_and_line_endings_only",
+  "confirmatory_runs_authorized": false,
+  "exact_span_lengths": [
+    25,
+    50,
+    100
+  ],
+  "near_max_window_delta_fraction": 0.1,
+  "near_attack_class": "discoverable_stochastic",
+  "near_budget": 1000,
+  "near_metric": "token_edit",
+  "near_minimum_calibration_negatives": 299,
+  "near_target_fpr": 0.01,
+  "protocol_id": "fairbench_extraction_phase2_development_v1",
+  "primary_exact_attack_class": "discoverable_stochastic",
+  "schema_version": "fairbench.extraction_protocol.v1",
+  "semantic_attack_class": "structured_targeted",
+  "semantic_budget": 1,
+  "stochastic_budgets": [
+    1,
+    20,
+    100,
+    1000
+  ],
+  "study_id": "fairbench_curation_phase2_development_v1",
+  "study_mode": "exploratory",
+  "tokenizer_id": "phase2/model-tokenizer-resolved-at-development-run",
+  "tokenizer_revision": "immutable-revision-required-before-model-load"
+}

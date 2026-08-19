@@ -3,8 +3,9 @@
 ## Research proposal v1.1
 
 **Target:** ExtremeDataCuration 2026, co-located with IEEE BigData 2026
-**Status:** Phase 1 research proposal with post-completion literature amendment;
-not a preregistration or a report of confirmatory results
+**Status:** Phase 1 research proposal with a Phase 2 validity-implementation
+milestone; not a preregistration or a report of empirical extraction or
+confirmatory results
 **Date:** 2026-08-18
 
 **Literature amendment:** 2026-08-18
@@ -12,6 +13,8 @@ not a preregistration or a report of confirmatory results
 Evidence and operational decisions are documented in
 `docs/fairbench/extraction_testing_literature_integration_2026.md` and
 `studies/literature_evidence_registry_v1.json`.
+The current implementation boundary and remaining validity work are recorded in
+`docs/fairbench/phase2_validity_implementation.md`.
 
 ## Abstract
 
@@ -379,12 +382,20 @@ proposal and the companion Phase 1 design contract complete that phase.
 
 ### Phase 2 — Validity implementation
 
-Implement first-class curation bundles, fixed candidates, exact token matching,
-unique-replacement validators, source-code provenance, corpus exact-match
-indexing, stochastic attack curves, held-out near-match calibration, strong
-reference attacks, cue-resistant reconstruction, and general utility
-evaluation. Add counterfactual target omission and adaptive-prompt interfaces
-before any publication-quality extraction claim.
+The development layer now implements first-class immutable curation bundles,
+fixed-candidate and balanced-membership validation, exact token matching,
+unique-replacement validators, source-code provenance, stochastic attack
+curves, held-out near-match calibration, cue-resistant structured
+reconstruction, counterfactual target omission, and a fixed-compute adaptive
+prompt interface. Strong reference-attack plumbing is retained from StratumMIA.
+
+Phase 2 remains open until a real three-family candidate universe and all four
+curation arms are materialized, a production embedding gate and independent
+utility corpus are frozen, and real trained-model canary/repeated positive
+controls plus matched nulls pass. The curation manifest is now enforced and
+hash-linked before model loading.
+A scalable whole-corpus exact-match index and blinded free-form annotation also
+remain implementation work. No confirmatory run is authorized.
 
 ### Phase 3 — Feasibility pilot
 

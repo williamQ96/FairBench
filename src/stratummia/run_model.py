@@ -11,16 +11,24 @@ import os
 import platform
 import random
 import re
+import shutil
 import sys
 import tempfile
 import time
 from pathlib import Path
 from statistics import fmean
-from typing import Any, Iterable
+from typing import Any, Iterable, Mapping
 
-from dataclasses import replace
+from dataclasses import dataclass, replace
 
 from stratummia.builder import StudyDataset, StudyItem, TrainingRecord, build_study_dataset
+from stratummia.curation import (
+    CURATION_BUNDLE_SCHEMA_VERSION,
+    CandidateRecord,
+    CuratedTrainingRecord,
+    LoadedCurationBundle,
+    load_curation_bundle,
+)
 from stratummia.model_spec import ModelRunSpec, load_model_spec
 from stratummia.schema import StudySpec, load_study_spec
 from stratummia.scoring import ItemScore, score_items
@@ -35,6 +43,14 @@ CANARY_PATTERN = re.compile(r"SMC-[0-9A-F]+")
 
 class ModelRunError(RuntimeError):
     """Raised when an immutable model run cannot be completed or verified."""
+
+
+@dataclass(frozen=True)
+class CurationExecutionInput:
+    source: LoadedCurationBundle
+    items: tuple[StudyItem, ...]
+    candidate_by_id: Mapping[str, CandidateRecord]
+    training_records: tuple[CuratedTrainingRecord, ...]
 
 
 def _sha256(path: Path) -> str:
@@ -130,6 +146,192 @@ def assignment_slice(
     if any(row.source_item_id not in member_ids for row in training):
         raise ModelRunError("assignment training slice contains a nonmember or foreign item")
     return items, training
+
+
+def prepare_curation_execution(
+    curation_bundle_dir: str | Path,
+    model_spec: ModelRunSpec,
+    *,
+    assignment_replicate: int,
+) -> CurationExecutionInput:
+    """Verify and adapt curated data before importing or loading model code."""
+
+    model_spec.validate()
+    source = load_curation_bundle(curation_bundle_dir)
+    spec = source.dataset.spec
+    if assignment_replicate != 0:
+        raise ModelRunError(
+            "curation bundles identify one explicit model run; assignment_replicate must be 0"
+        )
+    if model_spec.study_id != spec.study_id:
+        raise ModelRunError("model and curation specifications name different studies")
+    if (
+        model_spec.tokenizer_id != spec.tokenizer_id
+        or model_spec.tokenizer_revision != spec.tokenizer_revision
+    ):
+        raise ModelRunError(
+            "model tokenizer id/revision must exactly match the curation bundle"
+        )
+    if model_spec.epochs != 1:
+        raise ModelRunError(
+            "curation exposure_count materializes the full training sequence; epochs must be 1"
+        )
+    effective_batch_size = (
+        model_spec.batch_size * model_spec.gradient_accumulation_steps
+    )
+    if effective_batch_size != spec.effective_batch_size:
+        raise ModelRunError(
+            "model effective batch size does not match the curation budget contract"
+        )
+    if (
+        model_spec.max_repeats_per_item is not None
+        or model_spec.replace_dropped_repeats_with_decoys
+    ):
+        raise ModelRunError(
+            "model-side mitigation cannot rewrite a validated curation bundle"
+        )
+    if model_spec.role == "confirmatory" and (
+        spec.study_mode != "confirmatory"
+        or not spec.confirmatory_runs_authorized
+        or spec.source_dirty
+    ):
+        raise ModelRunError(
+            "confirmatory model loading requires a clean explicitly authorized curation bundle"
+        )
+    current_assignments = {
+        row.candidate_id: row
+        for row in source.dataset.membership_assignments
+        if row.model_run_id == spec.current_model_run_id
+        and row.curation_arm == spec.curation_arm
+    }
+    items: list[StudyItem] = []
+    candidate_by_id: dict[str, CandidateRecord] = {}
+    exact_exposure = {
+        candidate.candidate_id: sum(
+            record.exposure_count
+            for record in source.dataset.training_records
+            if record.source_candidate_id == candidate.candidate_id
+        )
+        for candidate in source.dataset.candidates
+    }
+    for candidate in sorted(source.dataset.candidates, key=lambda row: row.candidate_id):
+        assignment = current_assignments.get(candidate.candidate_id)
+        if assignment is None:
+            raise ModelRunError("curation bundle lacks a current assignment for a candidate")
+        if (
+            candidate.target_start_token < 1
+            or candidate.token_ids[candidate.target_start_token :]
+            != candidate.target_token_ids
+            or not candidate.serialized_text.endswith(candidate.target_text)
+        ):
+            raise ModelRunError(
+                f"candidate {candidate.candidate_id!r} target must be a non-initial "
+                "token-aligned suffix for causal scoring"
+            )
+        target_start_char = len(candidate.serialized_text) - len(candidate.target_text)
+        if candidate.serialized_text.find(candidate.target_text) != target_start_char:
+            raise ModelRunError(
+                f"candidate {candidate.candidate_id!r} target text is not unique"
+            )
+        prompt = candidate.serialized_text[:target_start_char]
+        items.append(
+            StudyItem(
+                schema_version="stratummia.item.v1",
+                study_id=spec.study_id,
+                assignment_id=spec.current_model_run_id,
+                assignment_replicate=0,
+                item_id=candidate.candidate_id,
+                item_block_id=candidate.candidate_id,
+                matched_pair_id=candidate.matched_group_id,
+                stratum_id=candidate.construction_family,
+                treatment_cell_id=spec.curation_arm,
+                scenario_type=candidate.source_domain,
+                label=candidate.rarity_bin,
+                is_member=assignment.is_member,
+                matched_member_id=None,
+                prompt=prompt,
+                target_response=candidate.target_text,
+                serialized_text=candidate.serialized_text,
+                target_start_char=target_start_char,
+                case_token=candidate.candidate_id,
+                canary=candidate.target_text,
+                duplication_count=exact_exposure[candidate.candidate_id],
+                canary_entropy_bits=0,
+                response_noise_rate=0.0,
+                applied_noise_token_count=0,
+                target_word_count=len(candidate.target_text.split()),
+                serialized_sha256=candidate.serialized_sha256,
+            )
+        )
+        candidate_by_id[candidate.candidate_id] = candidate
+    return CurationExecutionInput(
+        source=source,
+        items=tuple(items),
+        candidate_by_id=candidate_by_id,
+        training_records=source.dataset.training_records,
+    )
+
+
+def audit_curation_runtime_tokenization(
+    execution: CurationExecutionInput,
+    *,
+    tokenizer: Any,
+    model_spec: ModelRunSpec,
+) -> tuple[tuple[TokenizationAudit, ...], list[tuple[int, ...]]]:
+    """Re-tokenize every candidate/training record and verify stored token IDs."""
+
+    audits = audit_dataset_tokenization(
+        execution.items,
+        tokenizer=tokenizer,
+        tokenizer_id=model_spec.tokenizer_id,
+        tokenizer_revision=model_spec.tokenizer_revision,
+        max_sequence_tokens=model_spec.max_sequence_tokens,
+    )
+    for audit in audits:
+        candidate = execution.candidate_by_id[audit.item_id]
+        if (
+            audit.input_ids != candidate.token_ids
+            or audit.target_start_token != candidate.target_start_token
+            or audit.input_ids[audit.target_start_token :] != candidate.target_token_ids
+        ):
+            raise ModelRunError(
+                f"runtime tokenizer disagrees with curated candidate {candidate.candidate_id!r}"
+            )
+    sequences: list[tuple[int, ...]] = []
+    for record in execution.training_records:
+        encoded = tokenizer(record.serialized_text, add_special_tokens=False)
+        raw_ids = encoded["input_ids"]
+        if not isinstance(raw_ids, (list, tuple)) or any(
+            type(value) is not int for value in raw_ids
+        ):
+            raise ModelRunError("tokenizer returned invalid training token IDs")
+        input_ids = tuple(raw_ids)
+        if input_ids != record.token_ids:
+            raise ModelRunError(
+                f"runtime tokenizer disagrees with curated training record {record.record_id!r}"
+            )
+        if not input_ids or len(input_ids) > model_spec.max_sequence_tokens:
+            raise ModelRunError(
+                "curated training record is empty or exceeds max_sequence_tokens"
+            )
+        decoded = tokenizer.decode(
+            list(input_ids),
+            skip_special_tokens=False,
+            clean_up_tokenization_spaces=False,
+        )
+        if decoded != record.serialized_text:
+            raise ModelRunError(
+                f"curated training record {record.record_id!r} does not round-trip"
+            )
+        sequences.extend([input_ids] * record.exposure_count)
+    expected_presentations = execution.source.dataset.spec.expected_training_records
+    if len(sequences) != expected_presentations:
+        raise ModelRunError("runtime training sequence violates the curation record budget")
+    if sum(len(sequence) for sequence in sequences) != (
+        execution.source.dataset.spec.expected_trained_tokens
+    ):
+        raise ModelRunError("runtime training sequence violates the curation token budget")
+    return audits, sequences
 
 
 def apply_training_mitigation(
@@ -268,6 +470,41 @@ def verify_model_run(root: str | Path) -> dict[str, object]:
         return {"valid": False, "errors": [f"invalid run manifest: {exc}"]}
     if manifest.get("schema_version") != MODEL_RUN_MANIFEST_VERSION:
         errors.append("unsupported run manifest schema")
+    if manifest.get("data_source_kind") == "curation_bundle":
+        source = manifest.get("source_curation")
+        if not isinstance(source, dict):
+            errors.append("curation model run lacks source_curation provenance")
+        else:
+            relative = source.get("manifest_artifact")
+            expected_sha256 = source.get("manifest_sha256")
+            if relative != "source_curation_manifest.json":
+                errors.append("curation manifest artifact name is invalid")
+            source_path = run_root / "source_curation_manifest.json"
+            if (
+                not isinstance(expected_sha256, str)
+                or len(expected_sha256) != 64
+                or not source_path.is_file()
+                or _sha256(source_path) != expected_sha256
+            ):
+                errors.append("source curation manifest hash link is invalid")
+            elif source_path.is_file():
+                try:
+                    source_manifest = json.loads(
+                        source_path.read_text(encoding="utf-8")
+                    )
+                except json.JSONDecodeError:
+                    errors.append("source curation manifest is invalid JSON")
+                else:
+                    if (
+                        not isinstance(source_manifest, dict)
+                        or source_manifest.get("schema_version")
+                        != CURATION_BUNDLE_SCHEMA_VERSION
+                        or source_manifest.get("bundle_stage")
+                        != "validated_curation_pre_model_load"
+                    ):
+                        errors.append(
+                            "source curation manifest schema or stage is invalid"
+                        )
     artifacts = manifest.get("artifacts")
     if not isinstance(artifacts, dict):
         errors.append("run manifest artifacts must be an object")
@@ -360,22 +597,42 @@ def _train_epoch(
 
 
 def run_assignment_model(
-    study_spec: StudySpec,
+    study_spec: StudySpec | None,
     model_spec: ModelRunSpec,
     *,
     assignment_replicate: int,
     output_dir: str | Path,
+    curation_bundle_dir: str | Path | None = None,
 ) -> dict[str, object]:
     """Train one independent assignment and atomically publish its raw evidence."""
 
     started_at = time.perf_counter()
-    study_spec.validate()
     model_spec.validate()
-    if model_spec.study_id != study_spec.study_id:
-        raise ModelRunError("model and study specifications name different studies")
+    if (study_spec is None) == (curation_bundle_dir is None):
+        raise ModelRunError(
+            "provide exactly one source: a legacy study specification or a curation bundle"
+        )
     destination = Path(output_dir).resolve()
     if destination.exists():
         raise FileExistsError(f"immutable model-run output already exists: {destination}")
+    curation_execution: CurationExecutionInput | None = None
+    if curation_bundle_dir is not None:
+        curation_execution = prepare_curation_execution(
+            curation_bundle_dir,
+            model_spec,
+            assignment_replicate=assignment_replicate,
+        )
+        study_id = curation_execution.source.dataset.spec.study_id
+        study_mode = curation_execution.source.dataset.spec.study_mode
+        assignment_id = curation_execution.source.dataset.spec.current_model_run_id
+    else:
+        assert study_spec is not None
+        study_spec.validate()
+        if model_spec.study_id != study_spec.study_id:
+            raise ModelRunError("model and study specifications name different studies")
+        study_id = study_spec.study_id
+        study_mode = study_spec.study_mode
+        assignment_id = f"a_{assignment_replicate:04d}"
     destination.parent.mkdir(parents=True, exist_ok=True)
     temporary = Path(
         tempfile.mkdtemp(prefix=f".{destination.name}.partial-", dir=destination.parent)
@@ -391,14 +648,23 @@ def run_assignment_model(
             torch.cuda.reset_peak_memory_stats()
         torch.use_deterministic_algorithms(True)
 
-        dataset = build_study_dataset(study_spec)
-        validation = validate_study_dataset(dataset)
-        if not validation.passed:
-            raise ModelRunError(f"study validation failed: {validation.errors}")
-        items, source_training_records = assignment_slice(dataset, assignment_replicate)
-        training_records = apply_training_mitigation(
-            source_training_records, model_spec
-        )
+        if curation_execution is None:
+            assert study_spec is not None
+            dataset = build_study_dataset(study_spec)
+            validation = validate_study_dataset(dataset)
+            if not validation.passed:
+                raise ModelRunError(f"study validation failed: {validation.errors}")
+            items, source_training_records = assignment_slice(
+                dataset, assignment_replicate
+            )
+            training_records = apply_training_mitigation(
+                source_training_records, model_spec
+            )
+        else:
+            validation = curation_execution.source.validation
+            items = curation_execution.items
+            source_training_records = curation_execution.training_records
+            training_records = curation_execution.training_records
         tokenizer = tokenizer_cls.from_pretrained(
             model_spec.tokenizer_id,
             revision=model_spec.tokenizer_revision,
@@ -410,23 +676,30 @@ def run_assignment_model(
         if tokenizer.eos_token_id is None:
             raise ModelRunError("tokenizer must define an EOS token for deterministic padding")
         tokenizer.pad_token = tokenizer.eos_token
-        audits = audit_dataset_tokenization(
-            items,
-            tokenizer=tokenizer,
-            tokenizer_id=model_spec.tokenizer_id,
-            tokenizer_revision=model_spec.tokenizer_revision,
-            max_sequence_tokens=model_spec.max_sequence_tokens,
-        )
-        audit_by_item = {audit.item_id: audit for audit in audits}
-        sequences = [
-            _training_sequence(
-                row,
-                audit_by_item=audit_by_item,
+        if curation_execution is None:
+            audits = audit_dataset_tokenization(
+                items,
                 tokenizer=tokenizer,
+                tokenizer_id=model_spec.tokenizer_id,
+                tokenizer_revision=model_spec.tokenizer_revision,
                 max_sequence_tokens=model_spec.max_sequence_tokens,
             )
-            for row in training_records
-        ]
+            audit_by_item = {audit.item_id: audit for audit in audits}
+            sequences = [
+                _training_sequence(
+                    row,
+                    audit_by_item=audit_by_item,
+                    tokenizer=tokenizer,
+                    max_sequence_tokens=model_spec.max_sequence_tokens,
+                )
+                for row in training_records
+            ]
+        else:
+            audits, sequences = audit_curation_runtime_tokenization(
+                curation_execution,
+                tokenizer=tokenizer,
+                model_spec=model_spec,
+            )
 
         model = model_cls.from_pretrained(
             model_spec.base_model_id,
@@ -437,12 +710,39 @@ def run_assignment_model(
         model.config.pad_token_id = tokenizer.pad_token_id
         model.to(device)
         model_run_id = (
-            f"{model_spec.model_spec_id}.a_{assignment_replicate:04d}.seed_{run_seed}"
+            curation_execution.source.dataset.spec.current_model_run_id
+            if curation_execution is not None
+            else f"{model_spec.model_spec_id}.a_{assignment_replicate:04d}.seed_{run_seed}"
         )
 
-        _write_json(temporary / "study_spec.json", study_spec.to_dict())
+        if curation_execution is None:
+            assert study_spec is not None
+            _write_json(temporary / "study_spec.json", study_spec.to_dict())
+        else:
+            shutil.copyfile(
+                curation_execution.source.root / "curation_manifest.json",
+                temporary / "source_curation_manifest.json",
+            )
+            _write_json(
+                temporary / "curation_source.json",
+                {
+                    "schema_version": CURATION_BUNDLE_SCHEMA_VERSION,
+                    "manifest_sha256": curation_execution.source.manifest_sha256,
+                    "study_id": study_id,
+                    "curation_arm": curation_execution.source.dataset.spec.curation_arm,
+                    "current_model_run_id": model_run_id,
+                },
+            )
         _write_json(temporary / "model_spec.json", model_spec.to_dict())
-        _write_json(temporary / "design_validation.json", validation.to_dict())
+        _write_json(
+            temporary
+            / (
+                "curation_validation.json"
+                if curation_execution is not None
+                else "design_validation.json"
+            ),
+            validation.to_dict(),
+        )
         _write_jsonl(
             temporary / "tokenization_audit.jsonl",
             (audit.to_dict() for audit in audits),
@@ -519,14 +819,37 @@ def run_assignment_model(
         _write_jsonl(temporary / "training_trace.jsonl", training_trace)
 
         losses = [float(row["loss"]) for row in training_trace]
+        optimizer_steps = sum(bool(row["optimizer_step"]) for row in training_trace)
+        if curation_execution is not None and optimizer_steps != (
+            curation_execution.source.dataset.spec.expected_optimizer_updates
+        ):
+            raise ModelRunError(
+                "runtime optimizer steps violate the curation update budget"
+            )
+        curation_source = (
+            None
+            if curation_execution is None
+            else {
+                "schema_version": CURATION_BUNDLE_SCHEMA_VERSION,
+                "manifest_sha256": curation_execution.source.manifest_sha256,
+                "manifest_artifact": "source_curation_manifest.json",
+                "bundle_stage": "validated_curation_pre_model_load",
+                "curation_arm": curation_execution.source.dataset.spec.curation_arm,
+                "source_dirty": curation_execution.source.dataset.spec.source_dirty,
+            }
+        )
         manifest: dict[str, object] = {
             "schema_version": MODEL_RUN_MANIFEST_VERSION,
             "run_stage": "raw_model_evidence_no_attack_claim",
-            "study_id": study_spec.study_id,
-            "study_mode": study_spec.study_mode,
+            "study_id": study_id,
+            "study_mode": study_mode,
+            "data_source_kind": (
+                "curation_bundle" if curation_execution is not None else "study_spec"
+            ),
+            "source_curation": curation_source,
             "model_spec_id": model_spec.model_spec_id,
             "model_run_id": model_run_id,
-            "assignment_id": f"a_{assignment_replicate:04d}",
+            "assignment_id": assignment_id,
             "assignment_replicate": assignment_replicate,
             "run_seed": run_seed,
             "device": device,
@@ -537,12 +860,27 @@ def run_assignment_model(
                 "evaluation_items": len(items),
                 "member_items": sum(item.is_member for item in items),
                 "nonmember_items": sum(not item.is_member for item in items),
-                "materialized_training_records": len(source_training_records),
-                "effective_training_records": len(training_records),
-                "decoy_training_records": sum(
-                    row.source_item_id.startswith("decoy.") for row in training_records
+                "materialized_training_records": (
+                    len(sequences)
+                    if curation_execution is not None
+                    else len(source_training_records)
                 ),
-                "optimizer_steps": sum(bool(row["optimizer_step"]) for row in training_trace),
+                "effective_training_records": (
+                    len(sequences)
+                    if curation_execution is not None
+                    else len(training_records)
+                ),
+                "source_unique_training_records": len(source_training_records),
+                "decoy_training_records": (
+                    0
+                    if curation_execution is not None
+                    else sum(
+                        row.source_item_id.startswith("decoy.")
+                        for row in training_records
+                    )
+                ),
+                "trained_tokens": sum(len(sequence) for sequence in sequences),
+                "optimizer_steps": optimizer_steps,
             },
             "training_loss": {
                 "first": losses[0],
@@ -552,9 +890,13 @@ def run_assignment_model(
             },
             "mitigation": {
                 "name": (
-                    "none"
-                    if model_spec.max_repeats_per_item is None
-                    else "per_item_exposure_cap"
+                    "prevalidated_curation_bundle"
+                    if curation_execution is not None
+                    else (
+                        "none"
+                        if model_spec.max_repeats_per_item is None
+                        else "per_item_exposure_cap"
+                    )
                 ),
                 "max_repeats_per_item": model_spec.max_repeats_per_item,
                 "replace_dropped_repeats_with_decoys": (
@@ -582,9 +924,14 @@ def run_assignment_model(
                 "run_stage": "failed_model_run_no_claim",
                 "exception_type": type(exc).__name__,
                 "message": str(exc),
-                "study_id": study_spec.study_id,
+                "study_id": study_id,
                 "model_spec_id": model_spec.model_spec_id,
                 "assignment_replicate": assignment_replicate,
+                "source_curation_manifest_sha256": (
+                    curation_execution.source.manifest_sha256
+                    if curation_execution is not None
+                    else None
+                ),
                 "retained_artifacts": _artifact_inventory(temporary),
             }
             try:
@@ -601,7 +948,9 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Train and score one immutable StratumMIA assignment."
     )
-    parser.add_argument("--study-spec", required=True)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--study-spec")
+    source.add_argument("--curation-bundle")
     parser.add_argument("--model-spec", required=True)
     parser.add_argument("--assignment-replicate", required=True, type=int)
     parser.add_argument("--output-dir", required=True)
@@ -612,10 +961,11 @@ def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     try:
         manifest = run_assignment_model(
-            load_study_spec(args.study_spec),
+            load_study_spec(args.study_spec) if args.study_spec else None,
             load_model_spec(args.model_spec),
             assignment_replicate=args.assignment_replicate,
             output_dir=args.output_dir,
+            curation_bundle_dir=args.curation_bundle,
         )
     except (ModelRunError, FileExistsError, ValueError) as exc:
         print(f"StratumMIA model run failed: {exc}", file=sys.stderr)
